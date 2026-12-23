@@ -1,0 +1,106 @@
+[
+ {
+  "checked_at": "2026-12-23T04:20:10.702205Z",
+  "clear_since": null,
+  "cleared_at": null,
+  "finding": {
+   "advice": "Ask the owner of pod/gpu-blocker (queue unknown) whether it still needs the GPU",
+   "benefit": "Frees 1 GPU for other work. A g6.xlarge costs $0.8048 per hour (ADR-0010) for as long as the node runs, used or not",
+   "change": null,
+   "evidence": [
+    {
+     "source": {
+      "prometheus": "max_over_time(DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"dcgm-exporter\"}[10m])"
+     },
+     "value": {
+      "metric": {
+       "DCGM_FI_SYSTEM_DRIVER_VERSION": "580.196.11",
+       "UUID": "GPU-f034beac-6817-db48-264c-87a3e9334cb5",
+       "container": "sleep",
+       "device": "nvidia0",
+       "gpu": "0",
+       "hostname": "ip-10-42-18-46.ec2.internal",
+       "instance": "10.42.21.161:9400",
+       "job": "dcgm-exporter",
+       "modelName": "NVIDIA L4",
+       "namespace": "default",
+       "node": "ip-10-42-18-46.ec2.internal",
+       "pci_bus_id": "00000000:31:00.0",
+       "pod": "gpu-blocker"
+      },
+      "value": [
+       1797999611.05,
+       "0"
+      ]
+     }
+    }
+   ],
+   "problem": "default/gpu-blocker held 1 GPU for 10 min without using it",
+   "risks": [],
+   "rule": "R1",
+   "status": "firing",
+   "target": "pod/gpu-blocker",
+   "thresholds": {
+    "utilization_below": 0.05,
+    "window_minutes": 10.0
+   }
+  },
+  "id": 2,
+  "opened_at": "2026-12-23T04:10:28.361506Z"
+ },
+ {
+  "checked_at": "2026-12-23T04:20:10.702205Z",
+  "clear_since": null,
+  "cleared_at": null,
+  "finding": {
+   "advice": null,
+   "benefit": "Frees 1 GPU for other work. A g6.xlarge costs $0.8048 per hour (ADR-0010) for as long as the node runs, used or not",
+   "change": {
+    "deployment": "bench-bf16",
+    "kind": "scale_serving",
+    "replicas": 1
+   },
+   "evidence": [
+    {
+     "source": {
+      "prometheus": "max_over_time(DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"dcgm-exporter\"}[10m])"
+     },
+     "value": {
+      "metric": {
+       "DCGM_FI_SYSTEM_DRIVER_VERSION": "580.196.11",
+       "UUID": "GPU-1f85c97f-5828-7466-dedc-ea03da88fb5a",
+       "app_kubernetes_io_name": "bench-bf16",
+       "container": "vllm",
+       "device": "nvidia0",
+       "gpu": "0",
+       "hostname": "ip-10-42-29-120.ec2.internal",
+       "instance": "10.42.30.109:9400",
+       "job": "dcgm-exporter",
+       "kueue_x_k8s_io_queue_name": "serving",
+       "modelName": "NVIDIA L4",
+       "namespace": "serving",
+       "node": "ip-10-42-29-120.ec2.internal",
+       "pci_bus_id": "00000000:31:00.0",
+       "pod": "bench-bf16-6c98458848-mjtp8"
+      },
+      "value": [
+       1797999611.05,
+       "0"
+      ]
+     }
+    }
+   ],
+   "problem": "serving/bench-bf16-6c98458848-mjtp8 held 1 GPU for 10 min without using it",
+   "risks": [],
+   "rule": "R1",
+   "status": "firing",
+   "target": "deployment/bench-bf16",
+   "thresholds": {
+    "utilization_below": 0.05,
+    "window_minutes": 10.0
+   }
+  },
+  "id": 1,
+  "opened_at": "2026-12-23T04:09:57.558154Z"
+ }
+]

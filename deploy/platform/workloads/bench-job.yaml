@@ -1,0 +1,45 @@
+# One benchmark run: `vllm bench serve` from the servers' image, on the system node,
+# never beside a server. scripts/run-benchmarks.py fills the __UPPER__ values; nothing else varies between runs.
+# The tokenizer is downloaded at the model's pinned revision because the client has no revision flag.
+# The result JSON is printed after a marker so the script can read it from the Job's log.
+# --ready-check-timeout-sec: the tool skips the check by default and reports all-failed runs as 0 ms (kind, 2026-12-21).
+# --temperature 0: v0.35.0 no longer sends greedy by default, so the manifest would not say what sampling ran.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: __NAME__
+  namespace: serving
+  labels:
+    atlas.dev/role: benchmark-client
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        atlas.dev/role: benchmark-client
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        atlas.dev/pool: system
+      containers:
+        - name: bench
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+          command: [sh, -ec]
+          args:
+            - |
+              python3 -c "from huggingface_hub import snapshot_download as d; d('__MODEL__', revision='__REVISION__', local_dir='/tok', allow_patterns=['tokenizer*', 'vocab.json', 'merges.txt', '*config.json'])"
+              vllm bench serve --base-url http://__SERVER__:8000 --model __MODEL__ --served-model-name __SERVED__ --tokenizer /tok \
+                --dataset-name random --random-input-len 512 --random-output-len 128 --ignore-eos --temperature 0 --seed __SEED__ \
+                --max-concurrency __CONCURRENCY__ --request-rate inf --num-prompts __PROMPTS__ --num-warmups 10 \
+                --percentile-metrics ttft,itl,e2el --metric-percentiles 50,95,99 --label __NAME__ \
+                --ready-check-timeout-sec 120 \
+                --save-result --result-dir /tmp/result --result-filename result.json --disable-tqdm
+              echo "=== atlas result.json ==="
+              cat /tmp/result/result.json
+          resources:
+            requests:
+              cpu: 500m # the system node (2 vCPU) has ~0.56 free after the platform; no CPU limit, so the client can use more
+              memory: 2Gi
+            limits:
+              memory: 4Gi

@@ -1,0 +1,46 @@
+{
+ "hardware": {
+  "node": "ip-10-42-20-25.ec2.internal",
+  "instance_type": "g6.xlarge",
+  "ami_id": "ami-06cbd68e90158f1e7",
+  "gpu": "NVIDIA L4",
+  "gpu_driver": "580.196.11"
+ },
+ "software": {
+  "kubernetes": "v1.36.7-eks-609cc31",
+  "image": "vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+  "image_id": "docker.io/vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+  "benchmark_tool": "vllm bench serve (same image)"
+ },
+ "model": {
+  "name": "Qwen/Qwen3-8B-FP8",
+  "revision": "220b46e3b2180893580a4454f21f22d3ebb187d3",
+  "served_name": "qwen3-8b-fp8",
+  "precision": "fp8",
+  "server_args": [
+   "Qwen/Qwen3-8B-FP8",
+   "--revision=220b46e3b2180893580a4454f21f22d3ebb187d3",
+   "--served-model-name=qwen3-8b-fp8",
+   "--max-model-len=4096",
+   "--gpu-memory-utilization=0.90",
+   "--port=8000"
+  ]
+ },
+ "workload": {
+  "dataset": "random",
+  "input_len": 512,
+  "output_len": 128,
+  "ignore_eos": true,
+  "seed": 0,
+  "warmups": 10,
+  "concurrency": 32,
+  "prompts": 320
+ },
+ "run": {
+  "id": "r1-fp8-c32",
+  "repeat": 1,
+  "commit": "8eab7a43b5bb5774a36b69c5708afc44ab042f8f",
+  "started": "2026-12-22T02:42:11.554106+00:00",
+  "finished": "2026-12-22T02:44:57+00:00"
+ }
+}

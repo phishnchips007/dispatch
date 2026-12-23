@@ -1,0 +1,100 @@
+# Kueue configuration (ADR-0004): two teams share 2 × L4 through a cohort.
+#
+#   cohort "atlas"
+#     ClusterQueue serving : nominal 1 GPU   (inference)
+#     ClusterQueue batch   : nominal 1 GPU   (batch jobs, benchmarks that need a GPU)
+#
+# A queue may borrow the other's idle GPU. When the owner needs it back, Kueue reclaims it by
+# preempting the borrower (reclaimWithinCohort). Within a queue, higher priority preempts lower.
+# These quotas are accounting, not physical capacity: Kueue can admit a workload the scheduler
+# still cannot place, which is exactly the difference Atlas explains.
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata:
+  name: l4
+spec:
+  nodeLabels:
+    node.kubernetes.io/instance-type: g6.xlarge
+  # Admitted pods get this toleration, so workloads need not know about the GPU node taint.
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: serving
+spec:
+  cohortName: atlas
+  namespaceSelector:
+    matchLabels:
+      atlas.dev/team: serving
+  preemption:
+    reclaimWithinCohort: Any
+    withinClusterQueue: LowerPriority
+  resourceGroups:
+    - coveredResources: [cpu, memory, nvidia.com/gpu]
+      flavors:
+        - name: l4
+          resources:
+            - name: cpu
+              nominalQuota: "3"
+            - name: memory
+              nominalQuota: 12Gi
+            - name: nvidia.com/gpu
+              nominalQuota: 1
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: batch
+spec:
+  cohortName: atlas
+  namespaceSelector:
+    matchLabels:
+      atlas.dev/team: batch
+  preemption:
+    reclaimWithinCohort: Any
+    withinClusterQueue: LowerPriority
+  resourceGroups:
+    - coveredResources: [cpu, memory, nvidia.com/gpu]
+      flavors:
+        - name: l4
+          resources:
+            - name: cpu
+              nominalQuota: "3"
+            - name: memory
+              nominalQuota: 12Gi
+            - name: nvidia.com/gpu
+              nominalQuota: 1
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata:
+  name: serving
+  namespace: serving
+spec:
+  clusterQueue: serving
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata:
+  name: batch
+  namespace: batch
+spec:
+  clusterQueue: batch
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: WorkloadPriorityClass
+metadata:
+  name: serving-high
+value: 1000
+description: Online inference. May preempt batch work in the same queue.
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: WorkloadPriorityClass
+metadata:
+  name: batch-low
+value: 100
+description: Batch jobs and experiments. First to be preempted.

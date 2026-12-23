@@ -1,0 +1,10 @@
+{
+ "captured_at": "2026-12-23T04:21:10.153434+00:00",
+ "cluster": "atlas",
+ "hardware": "EKS, 2 x g6.xlarge (1 NVIDIA L4 each)",
+ "scenario": "repeated-evictions",
+ "schema_version": 1,
+ "versions": {
+  "atlas": "0.1.0"
+ }
+}

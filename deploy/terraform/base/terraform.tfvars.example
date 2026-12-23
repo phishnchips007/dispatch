@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+budget_email        = "you@example.com"
+github_oidc_subject = "repo:OWNER/atlas:ref:refs/heads/main"

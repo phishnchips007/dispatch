@@ -1,0 +1,42 @@
+[
+ {
+  "metadata": {
+   "annotations": {},
+   "creationTimestamp": "2026-12-21T03:57:13Z",
+   "labels": {
+    "app.kubernetes.io/name": "vllm-hello"
+   },
+   "name": "vllm-hello",
+   "namespace": "serving",
+   "resourceVersion": "4864",
+   "uid": "b51126fd-738e-4e34-b25b-c793390519a9"
+  },
+  "spec": {
+   "clusterIP": "172.20.168.175",
+   "clusterIPs": [
+    "172.20.168.175"
+   ],
+   "internalTrafficPolicy": "Cluster",
+   "ipFamilies": [
+    "IPv4"
+   ],
+   "ipFamilyPolicy": "SingleStack",
+   "ports": [
+    {
+     "name": "http",
+     "port": 8000,
+     "protocol": "TCP",
+     "targetPort": "http"
+    }
+   ],
+   "selector": {
+    "app.kubernetes.io/name": "vllm-hello"
+   },
+   "sessionAffinity": "None",
+   "type": "ClusterIP"
+  },
+  "status": {
+   "loadBalancer": {}
+  }
+ }
+]

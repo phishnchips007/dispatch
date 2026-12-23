@@ -1,0 +1,179 @@
+[
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1"
+   },
+   "creationTimestamp": "2026-12-21T03:57:13Z",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/name": "vllm-hello",
+    "kueue.x-k8s.io/priority-class": "serving-high",
+    "kueue.x-k8s.io/queue-name": "serving"
+   },
+   "name": "vllm-hello",
+   "namespace": "serving",
+   "resourceVersion": "6663",
+   "uid": "af755f2c-ff6b-4d88-bed8-6e7f318a82c4"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/name": "vllm-hello"
+    }
+   },
+   "strategy": {
+    "type": "Recreate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "kueue.x-k8s.io/pod-suspending-parent": "deployment",
+      "prometheus.io/path": "/metrics",
+      "prometheus.io/port": "8000",
+      "prometheus.io/scrape": "true"
+     },
+     "labels": {
+      "app.kubernetes.io/name": "vllm-hello",
+      "kueue.x-k8s.io/managed": "true",
+      "kueue.x-k8s.io/priority-class": "serving-high",
+      "kueue.x-k8s.io/queue-name": "serving"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "Qwen/Qwen3-0.6B",
+        "--revision=c1899de289a04d12100db370d81485cdf75e47ca",
+        "--served-model-name=qwen3-0.6b",
+        "--max-model-len=4096",
+        "--gpu-memory-utilization=0.85",
+        "--port=8000"
+       ],
+       "command": [
+        "vllm",
+        "serve"
+       ],
+       "image": "vllm/vllm-openai:v0.35.0",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/health",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 20,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "name": "vllm",
+       "ports": [
+        {
+         "containerPort": 8000,
+         "name": "http",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/health",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "memory": "10Gi",
+         "nvidia.com/gpu": "1"
+        },
+        "requests": {
+         "cpu": "2",
+         "memory": "8Gi",
+         "nvidia.com/gpu": "1"
+        }
+       },
+       "startupProbe": {
+        "failureThreshold": 90,
+        "httpGet": {
+         "path": "/health",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/root/.cache/huggingface",
+         "name": "hf-cache"
+        },
+        {
+         "mountPath": "/dev/shm",
+         "name": "dshm"
+        }
+       ]
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 30,
+     "volumes": [
+      {
+       "emptyDir": {
+        "sizeLimit": "20Gi"
+       },
+       "name": "hf-cache"
+      },
+      {
+       "emptyDir": {
+        "medium": "Memory",
+        "sizeLimit": "2Gi"
+       },
+       "name": "dshm"
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-21T04:04:14Z",
+     "lastUpdateTime": "2026-12-21T04:04:14Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-21T03:57:13Z",
+     "lastUpdateTime": "2026-12-21T04:04:14Z",
+     "message": "ReplicaSet \"vllm-hello-5c67979777\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ }
+]

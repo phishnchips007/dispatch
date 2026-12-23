@@ -1,0 +1,51 @@
+[
+ {
+  "checked_at": "2026-12-23T03:35:32.102081Z",
+  "clear_since": null,
+  "cleared_at": null,
+  "finding": {
+   "advice": "Ask the owner of job/forgotten-notebook (queue batch) whether it still needs the GPU",
+   "benefit": "Frees 1 GPU for other work. A g6.xlarge costs $0.8048 per hour (ADR-0010) for as long as the node runs, used or not",
+   "change": null,
+   "evidence": [
+    {
+     "source": {
+      "prometheus": "max_over_time(DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"dcgm-exporter\"}[10m])"
+     },
+     "value": {
+      "metric": {
+       "DCGM_FI_SYSTEM_DRIVER_VERSION": "580.196.11",
+       "UUID": "GPU-f034beac-6817-db48-264c-87a3e9334cb5",
+       "container": "sleep",
+       "device": "nvidia0",
+       "gpu": "0",
+       "hostname": "ip-10-42-18-46.ec2.internal",
+       "instance": "10.42.21.161:9400",
+       "job": "dcgm-exporter",
+       "modelName": "NVIDIA L4",
+       "namespace": "batch",
+       "node": "ip-10-42-18-46.ec2.internal",
+       "pci_bus_id": "00000000:31:00.0",
+       "pod": "forgotten-notebook-m4gl2"
+      },
+      "value": [
+       1797996932.42,
+       "0"
+      ]
+     }
+    }
+   ],
+   "problem": "batch/forgotten-notebook-m4gl2 held 1 GPU for 10 min without using it",
+   "risks": [],
+   "rule": "R1",
+   "status": "firing",
+   "target": "job/forgotten-notebook",
+   "thresholds": {
+    "utilization_below": 0.05,
+    "window_minutes": 10.0
+   }
+  },
+  "id": 1,
+  "opened_at": "2026-12-23T03:35:32.102081Z"
+ }
+]

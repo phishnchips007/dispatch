@@ -1,0 +1,58 @@
+{
+  "name": "job-gpu-smoke-97gwt-92d2c",
+  "spec": {
+    "active": true,
+    "priority": 100,
+    "priorityClassRef": {
+      "group": "kueue.x-k8s.io",
+      "kind": "WorkloadPriorityClass",
+      "name": "batch-low"
+    },
+    "queueName": "batch"
+  },
+  "admission": {
+    "clusterQueue": "batch",
+    "podSetAssignments": [
+      {
+        "count": 1,
+        "flavors": {
+          "cpu": "l4",
+          "memory": "l4",
+          "nvidia.com/gpu": "l4"
+        },
+        "name": "main",
+        "resourceUsage": {
+          "cpu": "100m",
+          "memory": "128Mi",
+          "nvidia.com/gpu": "1"
+        }
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "type": "QuotaReserved",
+      "status": "True",
+      "reason": "QuotaReserved",
+      "message": "Quota reserved in ClusterQueue batch"
+    },
+    {
+      "type": "Admitted",
+      "status": "True",
+      "reason": "Admitted",
+      "message": "The workload is admitted"
+    },
+    {
+      "type": "Finished",
+      "status": "True",
+      "reason": "Succeeded",
+      "message": "Reached expected number of succeeded pods"
+    },
+    {
+      "type": "PodsReady",
+      "status": "True",
+      "reason": "Started",
+      "message": "All pods reached readiness and the workload is running"
+    }
+  ]
+}

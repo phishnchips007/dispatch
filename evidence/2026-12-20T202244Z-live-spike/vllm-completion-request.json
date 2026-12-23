@@ -1,0 +1,6 @@
+{
+  "model": "qwen3-0.6b",
+  "prompt": "The capital of France is",
+  "max_tokens": 16,
+  "temperature": 0
+}

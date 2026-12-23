@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<!-- The Dispatch page (docs/DESIGN.md). One file, no build step. Cluster data is only ever set as text, never parsed as HTML. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Direction: a pressure map. One surface is the cluster. It rises with waiting time and sinks under GPU memory in use.
+   Orange is a problem or the next action, blue is serving, sand is batch work.
+   Heights, depths and figures come from the API; positions and the speed of motion are illustration. */
+:root { --bg: #0b0d12; --ink: #f1efe9; --soft: #a0a6b3; --line: #2a303b; --hot: #ff7a3c; --cool: #8fc3d9; --sand: #dcc08a; --font: "Instrument Sans", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { min-height: 100vh; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+body.scene { height: 100vh; min-height: 600px; }
+h1:focus { outline: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; padding: 14px 40px; position: relative; z-index: 2; }
+.name { font-weight: 600; font-size: 20px; padding: 0; }
+nav { display: flex; gap: 20px; }
+nav button { padding: 4px 0; color: var(--soft); border-bottom: 2px solid transparent; }
+nav button[aria-current="page"] { color: var(--ink); border-color: var(--hot); }
+.rec { margin-left: auto; color: var(--soft); font-size: 14px; }
+main { position: relative; min-height: 0; }
+#stage { position: absolute; inset: -58px 0 0; touch-action: pan-y; cursor: grab; }
+#stage:active { cursor: grabbing; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#veil { position: absolute; inset: -58px auto 0 0; width: 46%; pointer-events: none; background: linear-gradient(90deg, var(--bg) 48%, transparent); }
+.panel { position: absolute; left: 40px; bottom: 20px; width: 412px; max-height: calc(100% - 20px); overflow-y: auto; scrollbar-width: thin; padding: 4px 12px 8px 0; display: grid; gap: 16px; }
+h1 { margin: 0; font-weight: 500; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0; color: var(--soft); text-wrap: pretty; }
+dl { margin: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+dl div { display: flex; flex-direction: column-reverse; }
+dt { color: var(--soft); font-size: 14px; }
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; } #measured { grid-template-columns: repeat(2, minmax(0, 1fr)); } dl div { justify-content: flex-end; } dl:empty { display: none; } dt { line-height: 1.35; }
+dd { margin: 0; font-size: 24px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.hot { color: var(--hot); } .cool { color: var(--cool); }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; } .acts:not(:has(button:not([hidden]))) { display: none; }
+.acts button { background: var(--hot); color: #190b04; border-radius: 4px; padding: 13px 22px; font-weight: 600; text-align: left; }
+.acts .plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--soft); } .acts button[disabled] { background: var(--line); color: var(--soft); cursor: default; }
+#steps { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; font-size: 14px; color: var(--soft); } #steps:empty { display: none; } #steps [aria-current] { color: var(--ink); font-weight: 600; }
+details { font-size: 14px; color: var(--soft); } summary { cursor: pointer; width: max-content; } #sources p { margin-top: 10px; } #sources b { color: var(--ink); font-weight: 500; } #sources code { display: block; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#loads { display: flex; gap: 6px; }
+#loads button { min-width: 46px; padding: 9px 0; border: 1px solid var(--line); border-radius: 4px; font-variant-numeric: tabular-nums; }
+#loads button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#note, #stop { font-size: 14px; } #note:empty { display: none; }
+#logbook { width: 100%; max-width: 1180px; margin: 0 auto; padding: 48px 40px; } #logbook > p { margin: 10px 0 28px; max-width: 60ch; }
+.entry { display: grid; grid-template-columns: 110px minmax(0, 1.3fr) minmax(0, 1fr) 90px; gap: 4px 28px; align-items: baseline; width: 100%; text-align: left; border-top: 1px solid var(--line); padding: 18px 0; color: var(--soft); }
+.entry b { font-weight: 500; font-size: 18px; color: var(--ink); } .entry time b { display: block; font-variant-numeric: tabular-nums; } .entry time { font-size: 14px; } button.entry:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.end { color: var(--ink); } .end.held { color: var(--cool); } .end.back { color: var(--hot); }
+footer { position: relative; z-index: 2; display: flex; align-items: stretch; justify-content: space-between; gap: 24px; padding: 0 40px; border-top: 1px solid var(--line); background: var(--bg); }
+#stories { display: flex; }
+#stories button { text-align: left; padding: 12px 26px 12px 0; color: var(--soft); font-size: 15px; white-space: nowrap; border-top: 2px solid transparent; margin-top: -1px; }
+#stories button[aria-current="true"] { color: var(--ink); border-color: var(--hot); }
+#stories b { display: block; font-weight: 500; font-variant-numeric: tabular-nums; }
+#key { align-self: center; font-size: 14px; color: var(--soft); text-align: right; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  body, body.scene { height: auto; min-height: 0; display: block; }
+  header, footer { padding-inline: 20px; } .rec { margin-left: 0; font-size: 13px; }
+  #stage { position: relative; inset: auto; height: 50vh; } #veil { display: none; }
+  .panel { position: static; width: auto; max-height: none; padding: 20px; } #logbook { padding: 28px 20px; } .entry { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 32px; }
+  footer { display: block; padding-bottom: 20px; } #stories { overflow-x: auto; } #stories button { flex: none; } #key { text-align: left; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body class="scene">
+<header>
+  <button class="name" id="home" aria-label="Dispatch, back to the start">Dispatch</button>
+  <nav aria-label="Places"><button data-place="now">Now</button><button data-place="logbook">Logbook</button><button data-place="capacity">Capacity</button></nav>
+  <span class="rec" id="recorded"></span>
+</header>
+<main>
+  <div id="map"><div id="stage"><canvas id="gl" role="img" aria-label="The cluster as a surface. It rises where requests wait and sinks under the GPU memory in use."></canvas><canvas id="over" aria-hidden="true"></canvas></div><div id="veil"></div></div>
+  <section class="panel" id="now"><ol id="steps"></ol><h1 id="title" tabindex="-1"></h1><p id="text" aria-live="polite"></p><dl id="figures"></dl>
+    <div class="acts"><button id="next" hidden></button><button id="approve" hidden>Approve this change</button><button class="plain" id="reject" hidden>Leave it as it is</button></div>
+    <p id="note" role="status"></p><details id="more"><summary>All readings and their sources</summary><div id="sources"></div></details></section>
+  <section class="panel" id="capacity" hidden><h1 id="carry"></h1><p id="means"></p><div id="loads" role="group" aria-label="Requests at once"></div><dl id="measured"></dl><p id="stop" aria-live="polite"></p></section>
+  <section id="logbook" hidden><h1>Logbook</h1><p>What happened, what was done and how it ended. Times are UTC. Choose a line to see it again.</p><div id="entries"></div></section>
+</main>
+<footer id="foot"><div id="stories"></div><div id="key"></div></footer>
+
+<script>
+const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(tag, props = {}, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v); e.append(...kids); return e; }
+
+/* ---------- Data. A Measured is {value, unit, source, observed_at, status}; missing is a dash, never 0 ---------- */
+const TARGET_S = 1;  // the R2-out rule's target
+const PATHS = ["meta", "fleet", "workloads", "serving", "benchmarks", "recommendations", "actions", "activity"];
+async function load(base) {
+  const D = {};
+  await Promise.all(PATHS.map(async p => {
+    try {
+      const r = await fetch(base + p), body = await r.json();
+      D[p] = r.ok ? body : { error: typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail) };
+    } catch (e) { D[p] = { error: `The server does not answer (${e.message}).` }; }
+  }));
+  return D;
+}
+const list = (D, p) => Array.isArray(D[p]) ? D[p] : [];
+const has = m => m && m.status !== "missing" && m.value != null;
+const number = v => Math.abs(v) >= 100 ? String(Math.round(v)) : String(Number(v.toPrecision(3)));
+const seconds = v => v === Infinity ? "too long to measure" : `${v < 1 ? v.toFixed(2) : Number(v.toFixed(1))} s`;
+const amount = (v, unit) => unit === "seconds" ? seconds(v) : unit === "ratio" ? `${number(v * 100)}%` : number(v);
+const said = m => has(m) ? (m.status === "above_range" ? "over " : "") + amount(m.value, m.unit) : "—";
+const origin = source => Object.entries(source ?? {}).map(([k, v]) => `${k}: ${v}`).join("\n");
+const minutesBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 60000);
+const plural = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const nth = n => ["", "a first", "a second", "a third"][n] ?? `a ${n}th`;
+
+/* Rule evidence keeps the raw Prometheus sample; name the ones we know. Each reading is [figure, label, source]. */
+const METRICS = [[/time_to_first_token/, "wait for the first word, 95th percentile", "seconds"], [/num_requests_waiting/, "requests waiting", "requests"], [/kv_cache_usage/, "of the model's working memory in use", "ratio"],
+  [/generation_tokens/, "tokens a second", "tokens/s"], [/GPU_UTIL/, "of the GPU used", "ratio"]];
+const sample = e => e.value.value[1] === "+Inf" ? Infinity : Number(e.value.value[1]);
+const sampleOf = (finding, pattern) => { const e = finding?.evidence.find(e => pattern.test(e.source.prometheus ?? "") && e.value?.value); return e && sample(e); };
+const readingsOf = finding => finding.evidence.flatMap(e => {
+  const known = e.value?.value && METRICS.find(([pattern]) => pattern.test(e.source.prometheus ?? ""));
+  if (known) { const over = e.source.prometheus.match(/^(min|max)_over_time[^]*\[(\d+)m(?::\d+s)?\]\)$/); return [[amount(sample(e), known[2]), known[1] + (over ? `, ${over[1] === "min" ? "lowest" : "highest"} in ${over[2]} minutes` : ""), origin(e.source)]]; }
+  if (e.value?.evictions) return [[String(e.value.evictions.reduce((n, x) => n + x.count, 0)), "times sent away", origin(e.source)]];
+  if (e.source.kubernetes === "ClusterQueues" && finding.rule === "R4") return Object.entries(e.value).map(([q, x]) => [String(x.reserved), `GPUs used by ${q}, which owns ${x.nominal}`, origin(e.source)]);
+  return [];
+});
+
+/* ---------- From cluster data to a story ---------- */
+const STEPS = ["What is wrong", "What to do", "Did it work"];
+const CLOSED = ["verified", "rolled_back", "failed", "rejected", "expired"];
+const firing = D => list(D, "recommendations").filter(r => !r.cleared_at && r.finding.status === "firing");
+const eventsOf = (D, a) => list(D, "activity").filter(e => e.action_id === a.id).sort((x, y) => y.id - x.id);
+const person = name => name === "scenario-script" ? "The test script" : name;
+const ownerName = w => w.owner.split("/").pop();
+
+/* The two GPUs and what is on them. `bytes` is the memory in use there, null when nobody measured it. */
+const gb = bytes => `${bytes ? (bytes / 1e9).toFixed(1) : 0} GB`;
+function onGpus(D) {
+  // without readings per GPU (the local cluster's fake GPUs) we know how many are in use, not which: fill them in order
+  const holders = list(D, "workloads").filter(w => w.state !== "pending").map(w => `${w.queue}/${ownerName(w)}-`);
+  const counted = n => Array.from({ length: n.gpus_allocatable.value }, (_, i) => ({ uuid: `${n.name} ${i}`, pods: i < (n.gpus_requested.value ?? 0) ? [holders[i] ?? "unknown/unknown"] : [] }));
+  const gpus = list(D, "fleet").filter(n => n.gpus_allocatable.value > 0).flatMap(n => n.gpus.length ? n.gpus : counted(n)).sort((a, b) => a.uuid.localeCompare(b.uuid));
+  let copy = 0;
+  return gpus.slice(0, 2).map((g, line) => {
+    if (!g.pods.length) return null;
+    const [ns, pod] = g.pods[0].split("/"), server = ns === "serving" && list(D, "serving").find(s => pod.startsWith(s.name + "-")), at = { line, bytes: has(g.memory_used) ? g.memory_used.value : null, memory: g.memory_used };
+    if (server) { copy++; return { ...at, key: `model-${copy}`, kind: "model", name: `Copy ${copy}`, server: server.name, state: server.ready_replicas.value ? "" : "loading" }; }
+    const job = list(D, "workloads").filter(w => w.owner.startsWith("Job/")).map(ownerName).find(n => pod.startsWith(n + "-"));
+    return { ...at, key: job ?? pod, kind: job ? "job" : "other", name: job ?? pod };
+  });
+}
+/* What a frame draws. `marks` puts words on a GPU: {line: [words, isBad]}. `wait` is in seconds. */
+const LANE = { s0: 2, s1: 3, b1: 4, b0: 5 };  // which stretch of route leads from serving or batch to GPU 1 or 2
+function picture(standing, { marks = {}, held, wait = 0, flow = false, lanes = {}, own, ring, ripple, view } = {}) {
+  const way = t => (t.kind === "model" ? "s" : "b") + t.line, items = standing.filter(Boolean).map(t => ({ key: t.key, kind: t.kind, bytes: t.bytes, place: way(t) })), tones = {};
+  for (const t of [...standing].sort((a, b) => (a?.state === "loading" ? 0 : 1) - (b?.state === "loading" ? 0 : 1))) if (t && t.kind !== "other") { const model = t.kind === "model"; tones[model ? 0 : 1] = tones[LANE[way(t)]] = model ? (wait > TARGET_S && t.state !== "loading" ? "h" : "c") : "s"; }
+  if (held) { items.push({ key: held.key, kind: held.kind, bytes: 0, place: held.place }); for (const lane of held.kind === "model" ? [LANE["s" + held.line]] : [4, 5]) tones[lane] = "h"; }
+  return { items, wait, flow: standing.map(t => flow && t?.kind === "model" && t.state !== "loading"), lanes: { ...tones, ...lanes }, ring, ripple, view: view ?? "wide",
+    own: own ?? [0, 1].map(i => ({ model: "s", job: "b" })[standing[i]?.kind] ?? "n"), held: held && { place: held.place, name: held.name, words: held.words },
+    gpus: standing.map((t, i) => {
+      if (!t) return ["Empty", false];
+      if (t.kind === "other") return [`Held by ${t.name}`, true];
+      const [words, bad] = marks[i] ?? [t.state, false];
+      return [`${t.name}, ${words || (t.bytes == null ? "not measured" : gb(t.bytes))}`, bad];
+    }) };
+}
+/* Memory is read once, when the data was taken, so the reading says when. */
+const memoryOf = standing => standing.filter(t => t && t.bytes != null).map(t => [gb(t.bytes), `memory in use on GPU ${t.line + 1}, read at ${t.memory.observed_at.slice(11, 16)}`, origin(t.memory.source)]);
+const capped = s => Number.isFinite(s) ? Math.min(s, 20) : s ? 20 : 0;  // the drawing stops at 20 s, the figure does not
+const borrowed = (standing, line, from) => standing.map((t, i) => (i === line ? from : t?.kind === "model" ? "serving" : "batch")[0]);
+
+function problemFrame(D, rec, standing) {
+  const f = rec.finding, base = { step: 0, time: rec.opened_at, readings: [...readingsOf(f), ...memoryOf(standing)], next: "Show me what to do" }, free = standing.findIndex(t => !t);
+  if (f.rule === "R2-out") {
+    const line = Math.max(0, standing.findIndex(t => t?.kind === "model"));
+    return { ...base, title: `GPU ${line + 1} has too much to do.`, text: `1 in 20 requests waits ${seconds(sampleOf(f, /time_to_first_token/)).replace(" s", " seconds")} or longer for its first word. The target is ${plural(f.thresholds.ttft_p95_target_s, "second")}${free >= 0 ? `, and GPU ${free + 1} is empty` : ""}.`,
+      ...picture(standing, { marks: { [line]: ["", true] }, wait: capped(sampleOf(f, /time_to_first_token/)), flow: true, view: "peak" }) };
+  }
+  if (f.rule === "R1") {
+    const name = f.target.split("/").pop(), line = standing.findIndex(t => t && (t.key === name || t.server === name));
+    return { ...base, title: `${line < 0 ? "A GPU" : `GPU ${line + 1}`} is taken, but nothing is happening on it.`, text: `${name} has held it for ${f.thresholds.window_minutes} minutes and used less than ${number(f.thresholds.utilization_below * 100)}% of it.`,
+      ...picture(standing, line < 0 ? {} : { marks: { [line]: ["not used", true] }, ring: line, view: "right" }) };
+  }
+  if (f.rule === "R4") {
+    const e = f.evidence.find(e => e.value?.evictions), w = list(D, "workloads").find(w => e?.source.kubernetes.endsWith("/" + w.name)), job = w ? ownerName(w) : "A job", times = e ? e.value.evictions.reduce((n, x) => n + x.count, 0) : 0;
+    const away = f.target.endsWith("batch") ? "serving" : "batch", line = standing.findIndex(t => t?.key === job);
+    return { ...base, title: `${job} has been sent away ${times === 2 ? "twice" : `${times} times`}.`, text: `It runs on a GPU borrowed from the ${away} team. Each time ${away} wants it back, the job loses its place.`,
+      ...picture(standing, line < 0 ? { view: "near" } : { marks: { [line]: [`borrowed from ${away}`, true] }, lanes: { [LANE["b" + line]]: "h" }, own: borrowed(standing, line, away), ring: line, view: "near" }) };
+  }
+  return { ...base, title: f.problem.replace(/\.?$/, "."), text: f.benefit ? f.benefit + "." : "", ...picture(standing) };
+}
+
+/* What each change means, before it is made. */
+function plan(change, before, free) {
+  if (change.kind === "scale_serving") {
+    const more = change.replicas > before.replicas, readings = [[`${before.replicas} to ${change.replicas}`, "copies of the model server", `deployment/${change.deployment}`]], done = `Went to ${change.replicas === 1 ? "1 copy" : `${change.replicas} copies`} of the model server.`;
+    if (!more) return { title: `Go down to ${plural(change.replicas, "copy").replace("copys", "copies")}.`, text: "That frees a GPU for other work.", readings, done };
+    return free >= 0 ? { title: `Run ${nth(change.replicas)} copy on GPU ${free + 1}.`, text: "The two copies can share the requests. If it does not help, Dispatch undoes it.", readings, done }
+      : { title: `Ask for ${nth(change.replicas)} copy.`, text: "Dispatch gives it 20 minutes to arrive, then undoes the change.", readings, done };
+  }
+  if (change.kind === "set_queue_gpu_quota") {
+    const [gains, gives] = change.batch > before.batch ? ["batch", "serving"] : ["serving", "batch"];
+    return { title: `Give that GPU to the ${gains} team.`, text: `Then ${gives} cannot take it back in the middle of a job. The cost: ${gives} has to wait if it needs a GPU.`, gains, gives, done: `Gave the GPU to the ${gains} team.`,
+      readings: ["serving", "batch"].map(q => [`${before[q]} to ${change[q]}`, `GPUs owned by ${q}`, `clusterqueue/${q}`]) };
+  }
+  return { title: `Set ${change.job} to ${change.priority_class}.`, text: "It may send away a running job with a lower priority, and putting it back does not undo that.", done: `Set ${change.job} to ${change.priority_class}.`, readings: [[`${before.priority_class} to ${change.priority_class}`, "priority", `job/${change.job}`]] };
+}
+
+const sceneOf = ({ items, wait, flow, lanes, ring, own, held, gpus }) => ({ items, wait, flow, lanes, ring, own, held, gpus, view: "wide" });
+function actionStory(D, a) {
+  const { change, observed: { before } } = a, live = D.meta.mode === "live", scaleOut = change.kind === "scale_serving" && change.replicas > before.replicas;
+  const now = onGpus(D), extra = scaleOut ? now.find(t => t?.kind === "model" && Number(t.key.slice(6)) > before.replicas) : null, was = now.map(t => t === extra ? null : t), free = was.findIndex(t => !t);
+  const rec = list(D, "recommendations").find(r => r.id === a.recommendation_id), last = eventsOf(D, a)[0], p = plan(change, before, free), frames = [];
+  const taken = scaleOut && free < 0 ? was.findIndex(t => t.kind !== "model") : -1;
+  if (rec) frames.push(problemFrame(D, rec, was));
+  else if (taken >= 0) frames.push({ step: 0, title: `GPU ${taken + 1} is already taken.`, text: `A program called ${was[taken].name} is on it. ${person(a.proposed_by)} asks for ${nth(change.replicas)} copy anyway.`, next: "See what happens", time: a.proposed_at, readings: [["0", "GPUs free", "kubernetes: Pods on each GPU node"]], ...picture(was) });
+  const start = frames[0] ? sceneOf(frames[0]) : picture(was), route = scaleOut && free >= 0 ? { lanes: { ...start.lanes, [LANE["s" + free]]: "p" }, gpus: start.gpus.map((g, i) => i === free ? ["Free for this copy", false] : g) } : {};
+
+  frames.push({ step: 1, title: p.title, text: p.text, readings: p.readings, time: a.proposed_at, action: a, ...start, ...route, ...(p.gains ? { view: "high", lanes: { ...start.lanes, [LANE["b" + (start.ring ?? 0)]]: "p" } } : {}),
+    note: !live ? "This is a recording. Approving plays back the approval given then." : D.meta.actor ? `You are ${D.meta.actor}. Nothing changes until you approve.` : "Set ATLAS_ACTOR to your name to approve changes." });
+
+  const coming = scaleOut && { key: `model-${change.replicas}`, kind: "model", name: `Copy ${change.replicas}` };
+  const arrives = coming && free >= 0 ? was.map((t, i) => i === free ? { ...coming, line: i, state: "loading", bytes: extra?.bytes ?? 0 } : t) : was;
+  const closed = CLOSED.includes(a.state), ended = closed ? last?.at : live ? new Date().toISOString() : D.meta.captured_at;
+  frames.push({ step: 2, title: taken >= 0 ? "The new copy cannot get in." : scaleOut ? "The new copy is moving in." : "Approved. Now Dispatch checks.", time: ended, running: true, auto: live ? 0 : scaleOut ? 5200 : 2200,
+    text: taken >= 0 ? "There is no free GPU for it. Dispatch gives it 20 minutes." : scaleOut ? "Loading a model takes minutes. Dispatch waits until the copy runs and nothing is waiting." : "It reads the cluster again to see that the change did what it should.",
+    ...(scaleOut ? picture(arrives, { held: taken >= 0 ? { ...coming, line: taken, place: "stop" + taken, words: "Cannot get in" } : undefined, wait: start.wait, flow: start.wait > 0, marks: rec ? { [was.findIndex(t => t?.kind === "model")]: ["", true] } : {}, view: taken >= 0 ? "right" : "load" })
+      : { ...start, view: p.gains ? "near" : "wide" }) });
+  if (closed) frames.push({ step: 2, time: ended, ...result(D, a, p, now, taken, last, start) });
+  const at = { proposed: "action", approved: "running", executing: "running", verifying: "running" }[a.state];
+  return { key: `action-${a.id}-${a.state}`, frames, at: live ? (at ? frames.findIndex(f => f[at] !== undefined) : frames.length - 1) : 0 };
+}
+
+function result(D, a, p, now, taken, last, start) {
+  const { change, observed: { before } } = a, server = list(D, "serving").find(s => s.name === change.deployment), took = a.approved_at && minutesBetween(a.approved_at, last?.at ?? a.approved_at);
+  const detail = last?.detail?.replace(/\{('[^}]*)\}/g, (_, values) => values.replaceAll("'", ""));  // the executor writes {'replicas': 1}
+  const recorded = detail ? [[a.state.replace("_", " "), detail, "activity log"]] : [];
+  const owners = [change.serving ? "serving" : "batch", change.batch ? "batch" : "serving"];
+  if (a.state === "verified") {
+    if (server && has(server.ttft_p95)) return { title: `It worked. The wait is now ${said(server.ttft_p95).replace(" s", " seconds")}.`, text: `${server.ready_replicas.value} copies are running and ${server.requests_waiting.value ? plural(server.requests_waiting.value, "request") + " waiting" : "no request is waiting"}. That took ${plural(took, "minute")} from the approval.`,
+      readings: [[server.ttft_p95, "wait for the first word, 95th percentile"], [server.requests_waiting, "requests waiting"], [server.generation_tokens_per_s, "tokens a second"]].map(([m, label]) => [said(m), label, origin(m.source)]).concat(memoryOf(now)),
+      ...picture(now, { wait: capped(server.ttft_p95.value), flow: true }) };
+    if (p.gains) return { title: change[p.gives] ? `The ${p.gains} team now owns ${plural(change[p.gains], "GPU")}.` : `Both GPUs belong to ${p.gains} now.`, text: `Dispatch confirmed it ${took ? `in ${plural(took, "minute")}` : "within a minute"}. ${p.gives} can no longer take that GPU back in the middle of a job.`.replace(/\. (\w)/, (_, c) => ". " + c.toUpperCase()),
+      readings: [...p.readings, ...recorded], ...picture(now, { marks: Object.fromEntries(now.flatMap((t, i) => t ? [[i, [`owned by ${owners[i]}`, false]]] : [])), own: owners.map(o => o[0]), ripple: start.ring ?? 0, view: "near" }) };
+    return { title: "It worked.", text: "Dispatch checked the change and kept it.", readings: recorded, ...picture(now) };
+  }
+  if (a.state === "rolled_back") return { title: taken >= 0 ? "It never got a GPU, so Dispatch put it back." : "It did not help, so Dispatch put it back.", text: `After ${plural(took, "minute")} everything was as before${before.replicas ? `, with ${before.replicas === 1 ? "one copy" : `${before.replicas} copies`} running` : ""}. Nobody had to step in.`, readings: recorded, ...picture(now) };
+  const [title, text] = { rejected: ["The change was turned down.", "Nothing was changed."], expired: ["Nobody approved it in time.", "Nothing was changed."] }[a.state] ?? ["The change failed.", "Read what happened below, and check the cluster."];
+  return { title, text, readings: recorded, ...picture(now) };
+}
+
+function adviceStory(D, rec) {
+  const f = rec.finding, standing = onGpus(D), first = problemFrame(D, rec, standing), scene = sceneOf(first), name = f.target.split("/").pop();
+  const second = { step: 1, time: rec.checked_at, ...scene };
+  if (f.change) {
+    const [title, text] = ["Dispatch can fix this.", f.benefit ? f.benefit + "." : "Look at the exact change first."];
+    Object.assign(second, { title, text, note: D.meta.actor ? "Nothing changes until you approve it on the next screen." : "Set ATLAS_ACTOR to your name to make changes.", propose: D.meta.actor && { change: f.change, recommendation_id: rec.id } });
+  } else if (f.rule === "R1") Object.assign(second, { title: "Ask its owner if they still need it.", text: "Dispatch does not stop anyone's work, on purpose. It names the job and leaves the rest to you.", readings: first.readings });
+  else Object.assign(second, { title: "This one needs a person.", text: (f.advice ?? "Nothing Dispatch can do fixes this").replace(/\.?$/, "."), readings: first.readings });
+  return { key: `rec-${rec.id}`, frames: [first, second], at: 0, name };
+}
+
+function pendingStory(D, w) {
+  const standing = onGpus(D), name = ownerName(w);
+  const [title, text, title2, text2] = { capacity: [`${name} is waiting because every GPU is taken.`, "It is allowed to run. There is just no GPU for it.", "Wait, or free a GPU.", "Changing who owns the GPUs would not help here, so Dispatch does not suggest it."],
+    quota: [`${name} is waiting for its team's turn.`, `The ${w.queue} team has used all the GPUs it may use.`, "Wait, or finish another job first.", "The job starts by itself when its team has a GPU again."],
+    placement: [`${name} is asking for a GPU that is not here.`, "No machine matches what it asks for.", "Change what the job asks for.", "Dispatch cannot edit somebody's job."] }[w.cause?.category] ?? [`${name} is waiting.`, "Dispatch does not recognise the reason.", "Look at the cluster's own words.", "They are in the readings below."];
+  const scene = picture(standing, { held: { key: name, kind: "job", name, place: "queue", words: "Waiting" }, view: "near" });
+  const readings = [[`${standing.filter(Boolean).length} of ${standing.length}`, "GPUs taken", "kubernetes: Pods on each GPU node"], ["1", `job waiting: ${w.cause?.reason ?? "no reason given"}`, (w.cause?.evidence ?? []).join("\n")]];
+  return { key: `pending-${w.name}`, at: 0, frames: [{ step: 0, title, text, next: "Show me what to do", time: D.meta.captured_at, readings, ...scene }, { step: 1, title: title2, text: text2, time: D.meta.captured_at, readings, ...scene }] };
+}
+
+const calm = D => { const s = list(D, "serving").find(s => has(s.ttft_p95)); return s ? { wait: capped(s.ttft_p95.value), flow: true } : {}; };
+function build(D) {
+  const broken = ["meta", "fleet"].map(p => D[p].error).find(Boolean);
+  if (broken) return { key: "broken", at: 0, frames: [{ title: "Dispatch cannot see the cluster.", text: broken, ...picture([null, null]) }] };
+  const live = D.meta.mode === "live", acts = [...list(D, "actions")].sort((a, b) => b.id - a.id), last = acts[0], open = acts.find(a => !CLOSED.includes(a.state));
+  const fresh = last && (!live || Date.now() - new Date(eventsOf(D, last)[0]?.at ?? last.proposed_at) < 5 * 60000);
+  const rec = firing(D).find(r => !acts.some(a => a.recommendation_id === r.id && a.state === "verified")), waiting = list(D, "workloads").find(w => w.state === "pending");
+  if (open || fresh) return actionStory(D, open ?? last);
+  if (rec) return adviceStory(D, rec);
+  if (waiting) return pendingStory(D, waiting);
+  return { key: "calm", at: 0, frames: [{ title: "Nothing needs you right now.", text: "Dispatch watches the GPUs and tells you when work is slow, stuck or holding a GPU for nothing.", ...picture(onGpus(D), calm(D)) }] };
+}
+
+/* The logbook: every change and every piece of advice that the data holds. */
+function logOf(D) {
+  const told = rec => problemFrame(D, rec, onGpus(D)).title, stamp = { verified: "Worked", rolled_back: "Put back", failed: "Failed", rejected: "Declined", expired: "Expired" };
+  const acts = list(D, "actions").map(a => { const rec = list(D, "recommendations").find(r => r.id === a.recommendation_id); return { at: a.approved_at ?? a.proposed_at, key: `action-${a.id}-${a.state}`, what: rec ? told(rec) : `${person(a.proposed_by)} asked for a change.`, done: ["verified", "rolled_back"].includes(a.state) ? plan(a.change, a.observed.before, -1).done : CLOSED.includes(a.state) && a.state !== "failed" ? "Nothing was changed." : plan(a.change, a.observed.before, -1).title, end: stamp[a.state] ?? "Open" }; });
+  const advice = list(D, "recommendations").filter(r => !list(D, "actions").some(a => a.recommendation_id === r.id)).map(r => ({ at: r.opened_at, key: `rec-${r.id}`, what: told(r), done: r.finding.change ? plan(r.finding.change, {}, -1).title : (r.finding.advice ?? "").replace(/\.?$/, "."), end: "Advice" }));
+  const waits = acts.length + advice.length ? [] : list(D, "workloads").filter(w => w.state === "pending").map(w => ({ at: D.meta.captured_at ?? new Date().toISOString(), key: `pending-${w.name}`, what: `${ownerName(w)} had to wait.`, done: w.cause?.reason ?? "", end: "Advice" }));
+  return [...acts, ...advice, ...waits];
+}
+
+/* ---------- The scene. S is what the current frame asks for; E eases towards it ---------- */
+const HOT = [1, .478, .235], COOL = [.56, .765, .85], SAND = [.863, .753, .541], INK = [.945, .937, .914], DIM = [.2, .235, .29], GREY = [.45, .47, .52];
+/* ---- the floor plan: two queues, two GPUs, and a crossover between them ---- */
+const G1 = [3.2, 1.4], G2 = [3.2, -1.6], Q2 = [-1.6, -1.6], PEAK = [-.9, 1.4];
+const SEG = [[-7.5, 1.4, -1.6, 1.4], [-7.5, -1.6, -1.6, -1.6], [-1.6, 1.4, 3.2, 1.4], [.3, 1.4, 2, -1.6], [-1.6, -1.6, 3.2, -1.6], [.3, -1.6, 2, 1.4], [3.2, 1.4, 7.5, 1.4], [3.2, -1.6, 7.5, -1.6]];
+const PATHS_TO = { s0: [[-7, 1.4], G1], s1: [[-7, 1.4], [.3, 1.4], [2, -1.6], G2], b0: [[-7, -1.6], [.3, -1.6], [2, 1.4], G1], b1: [[-7, -1.6], G2],
+  stop0: [[-7, 1.4], [.6, 1.4]], stop1: [[-7, 1.4], [.3, 1.4], [1.25, -.27]], queue: [[-7, -1.6], Q2] };
+const PER_S = 2.7 / 17.8, PER_GB = .62 / 20.6; // one scale for every story: height per second of wait, depth per GB in use
+const GPU = [G1, G2], TONE = { h: [...HOT, 1], c: [...COOL, .95], s: [...SAND, .9], p: [...INK, .75] };
+const VIEWS = { wide: { yaw: -.5, pitch: .56, dist: 15.5, at: [.6, -.1, .3] }, peak: { yaw: -.34, pitch: .46, dist: 13.6, at: [.35, .3, .6] }, right: { yaw: -.3, pitch: .66, dist: 11.8, at: [1.5, -.4, 0] }, high: { yaw: -.3, pitch: .9, dist: 13.6, at: [.9, 0, 0] }, load: { yaw: -.42, pitch: .56, dist: 15.2, at: [.9, -.1, .75] }, near: { yaw: -.42, pitch: .6, dist: 12.8, at: [.7, -.3, 0] }, cap: { yaw: -.5, pitch: .42, dist: 14.8, at: [.9, -.2, .9] } };
+let S = picture([null, null]), where = "now", now = 0, BENCH = [], LOADS = [], CAPZ = 1, chosen = 0;
+const capX = i => -3.6 + i * 8.5 / Math.max(1, LOADS.length - 1);
+const E = { wait: 0, gb: [0, 0], traffic: 0, cap: 0, sel: 0, cam: structuredClone(VIEWS.wide), own: [[...GREY], [...GREY]], lanes: SEG.map(() => [...DIM, .5]) };
+let rip = { at: G1, t: 99 }; const drag = { x: 0, y: 0, yaw: 0, pitch: 0, on: false }, items = new Map();
+function setScene(next, fresh) {
+  if (!fresh && S.wait > 3 && next.wait < 1.5) rip = { at: PEAK, t: 0 }; else if (!fresh && next.ripple != null && S.ripple == null) rip = { at: GPU[next.ripple], t: 0 };
+  S = next; if (fresh) items.clear();
+  const keep = new Set(next.items.map(i => i.key));
+  for (const [key, it] of items) if (!keep.has(key)) it.gone = true;
+  for (const i of next.items) { const o = items.get(i.key); if (!o || o.gone || o.place !== i.place) items.set(i.key, { ...i, t: fresh ? 1 : 0, a: 0 }); else Object.assign(o, i); }
+}
+$("stage").addEventListener("pointerdown", e => { drag.on = true; drag.x = e.clientX; drag.y = e.clientY; $("stage").setPointerCapture(e.pointerId); });
+$("stage").addEventListener("pointermove", e => { if (!drag.on) return; drag.yaw += (e.clientX - drag.x) * .004; drag.pitch = Math.max(-.35, Math.min(.5, drag.pitch + (e.clientY - drag.y) * .003)); drag.x = e.clientX; drag.y = e.clientY; if (still) draw(); });
+for (const t of ["pointerup", "pointercancel"]) $("stage").addEventListener(t, () => { drag.on = false; });
+
+/* ---- the surface: the same formula here and in the shader ---- */
+const sq = v => v * v;
+function height(x, y) {
+  if (E.cap > .5) return 0;
+  const pr = E.wait * PER_S * (1 + .018 * Math.sin(now * 2.1)) * Math.exp(-(sq((x - PEAK[0]) / 1.2) + sq((y - PEAK[1]) / .95)));
+  const well = (g, gb) => gb * PER_GB * Math.exp(-sq(sq((x - g[0]) / 1.4) + sq((y - g[1]) / 1.4)));
+  const r = Math.hypot(x - rip.at[0], y - rip.at[1]);
+  return pr - well(G1, E.gb[0]) - well(G2, E.gb[1]) + (rip.t < 5 ? .3 * Math.exp(-rip.t * .9 - r * .22) * Math.sin(r * 3.2 - rip.t * 7) * Math.min(1, Math.max(0, rip.t * 2.2 - r + 1)) : 0);
+}
+let NO3D = false;
+const gl = $("gl").getContext("webgl2", { antialias: true, alpha: false, preserveDrawingBuffer: true }), ov = $("over").getContext("2d");
+if (!gl) NO3D = true;
+const VS = `#version 300 es
+precision highp float; in vec2 p; uniform mat4 M; uniform vec4 pr, w1, w2, rp; uniform float flat_; out vec3 P; out vec3 N;
+float H(vec2 q){ if(flat_>.5) return 0.; vec2 a=(q-pr.xy)/vec2(1.2,.95); float z=pr.z*exp(-dot(a,a)); a=(q-w1.xy)/1.4; float d=dot(a,a); z-=w1.z*exp(-d*d); a=(q-w2.xy)/1.4; d=dot(a,a); z-=w2.z*exp(-d*d);
+ float r=distance(q,rp.xy); if(rp.z<5.) z+=.3*exp(-rp.z*.9-r*.22)*sin(r*3.2-rp.z*7.)*clamp(rp.z*2.2-r+1.,0.,1.); return z; }
+void main(){ float z=H(p), e=.03; N=normalize(vec3(z-H(p+vec2(e,0)), z-H(p+vec2(0,e)), e)); P=vec3(p,z); gl_Position=M*vec4(P,1.); }`;
+const FS = `#version 300 es
+precision highp float; in vec3 P; in vec3 N; uniform vec4 seg[8]; uniform vec4 lane[8]; uniform vec3 own1, own2; uniform vec2 g1, g2; uniform float flat_, perS; out vec4 o;
+const vec3 BG=vec3(.043,.051,.071);
+float ln(float v,float w){ float f=fwidth(v); return 1.-smoothstep(w*f,(w+1.)*f,abs(v)); }
+float grid(vec2 q,float s){ vec2 g=abs(fract(q/s-.5)-.5)*s, f=fwidth(q); vec2 l=1.-smoothstep(f*.4,f*1.4,g); return max(l.x,l.y); }
+float sd(vec2 p,vec4 s){ vec2 a=p-s.xy,b=s.zw-s.xy; return length(a-b*clamp(dot(a,b)/dot(b,b),0.,1.)); }
+float pad(vec2 q,float r){ vec2 a=abs(q); return max(a.x,a.y)-r; }
+void main(){
+ float up=max(P.z,0.), dn=max(-P.z,0.), s=up/perS, hot=smoothstep(.8,3.5,s);
+ float lit=.5+.5*max(dot(normalize(N),normalize(vec3(-.5,.35,.75))),0.);
+ vec3 warm=mix(vec3(.72,.24,.08),vec3(1.,.66,.36),smoothstep(3.,17.,s)), cold=vec3(.3,.56,.68);
+ vec3 c=BG*(.9+lit*.75)+warm*hot*(.1+.2*lit)+cold*smoothstep(0.,.62,dn)*.3*lit;
+ vec3 gc=mix(mix(vec3(.25,.29,.36),cold,smoothstep(.05,.6,dn)),warm,hot);
+ c=mix(c,gc,grid(P.xy,.4)*(.34+.42*hot+.3*smoothstep(.05,.6,dn)));
+ if(flat_<.5){
+  float cs=s/2.5, f=fwidth(cs); float cl=(1.-smoothstep(f*.5,f*1.6,abs(fract(cs-.5)-.5)))*step(.6,cs); c=mix(c,warm*1.15,cl*.6);
+  c=mix(c,vec3(1.,.93,.84),ln(s-1.,.8)*step(.02,up)*.85);
+  for(int i=0;i<8;i++){ float d=sd(P.xy,seg[i]); float a=lane[i].a; c=mix(c,lane[i].rgb,(1.-smoothstep(.028,.028+fwidth(d)*1.3,d))*a*.8); c+=lane[i].rgb*exp(-d*d*26.)*.13*max(a-.5,0.)*2.; }
+  float d1=pad(P.xy-g1,.76), d2=pad(P.xy-g2,.76);
+  c=mix(c,own1,ln(d1,.9)*.95); c+=own1*(1.-smoothstep(-.02,0.,d1))*.055; c=mix(c,own2,ln(d2,.9)*.95); c+=own2*(1.-smoothstep(-.02,0.,d2))*.055;
+ }
+ float fog=smoothstep(4.6,8.6,length((P.xy-vec2(.6,0.))*vec2(.92,1.25)));
+ o=vec4(mix(c,BG,fog),1.); }`;
+const VS2 = `#version 300 es
+in vec3 p; in vec4 c; uniform mat4 M; out vec4 C; void main(){ C=c; gl_Position=M*vec4(p,1.); }`, FS2 = `#version 300 es
+precision mediump float; in vec4 C; out vec4 o; void main(){ o=C; }`;
+function program(v, f) { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); return p; }
+let T, D, U = {}, mesh, idx, count, dyn, vaoT, vaoD;
+if (gl) {
+  T = program(VS, FS); D = program(VS2, FS2);
+  for (const n of ["M", "pr", "w1", "w2", "rp", "flat_", "seg", "lane", "own1", "own2", "g1", "g2", "perS"]) U[n] = gl.getUniformLocation(T, n); U.M2 = gl.getUniformLocation(D, "M");
+  const nx = 230, ny = 170, v = [], I = []; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v.push(-9 + 18 * i / nx, -7 + 14 * j / ny);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; I.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); } count = I.length;
+  vaoT = gl.createVertexArray(); gl.bindVertexArray(vaoT); mesh = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, mesh); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  let l = gl.getAttribLocation(T, "p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); idx = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(I), gl.STATIC_DRAW);
+  vaoD = gl.createVertexArray(); gl.bindVertexArray(vaoD); dyn = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dyn);
+  l = gl.getAttribLocation(D, "p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 28, 0); l = gl.getAttribLocation(D, "c"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 28, 12);
+  gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+}
+/* ---- camera ---- */
+let W = 1, H = 1, M = new Float32Array(16); const isWide = () => innerWidth > 900;
+function size() { const b = $("stage").getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; for (const c of [$("gl"), $("over")]) { c.width = W * d; c.height = H * d; } gl?.viewport(0, 0, W * d, H * d); ov.setTransform(d, 0, 0, d, 0, 0); }
+function camera() {
+  const c = E.cam, yaw = c.yaw + drag.yaw + (still ? 0 : Math.sin(now * .13) * .035), p = Math.max(.12, Math.min(1.4, c.pitch + drag.pitch)), dist = c.dist * (isWide() ? Math.max(1, 1.62 / (W / H)) : 1.45);
+  const f = [Math.sin(yaw) * -Math.cos(p), Math.cos(yaw) * Math.cos(p), -Math.sin(p)], eye = c.at.map((v, i) => v - f[i] * dist);
+  const r = [Math.cos(yaw), Math.sin(yaw), 0], u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]], dot = a => a[0] * eye[0] + a[1] * eye[1] + a[2] * eye[2];
+  const k = 1 / Math.tan(.3), n = .5, z = 60, a = (z + n) / (n - z), b = 2 * z * n / (n - z), sx = k / (W / H), ox = isWide() ? .27 : 0, oy = isWide() ? .06 : .1;
+  for (let i = 0; i < 3; i++) { M[i * 4] = sx * r[i] + ox * f[i]; M[i * 4 + 1] = k * u[i] + oy * f[i]; M[i * 4 + 2] = -a * f[i]; M[i * 4 + 3] = f[i]; }
+  M[12] = -sx * dot(r) - ox * dot(f); M[13] = -k * dot(u) - oy * dot(f); M[14] = a * dot(f) + b; M[15] = -dot(f);
+}
+const project = (x, y, z) => { const v = i => M[i] * x + M[i + 4] * y + M[i + 8] * z + M[i + 12], w = v(3); return [(v(0) / w + 1) * W / 2, (1 - v(1) / w) * H / 2]; };
+
+/* ---- requests, as 40 streaks of light: the number is illustration, the slowing down follows the measured wait ---- */
+const reqs = Array.from({ length: 40 }, (_, i) => ({ i, x: -7.5 + 15 * ((i * 17) % 40) / 40, g: 0, lane: ((i * 23) % 40) / 39 - .5 }));
+const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+function track(r, x) {
+  const fan = 1 - smooth((x + 6.4) / 3.8), hill = Math.min(1, E.wait / 9) * Math.exp(-sq((x - PEAK[0] + .2) / 1.15)), y1 = 1.4 + r.lane * (.5 + 3.4 * fan + 2.1 * hill) - .35 * hill, to = r.g ? smooth((x - .3) / 1.8) : 0;
+  return y1 - to * 3 + (x > 3.2 ? r.lane * (x - 3.2) * .5 : 0);
+}
+function move(dt) {
+  for (const r of reqs) { const jam = Math.min(1, E.wait / 12) * smooth((r.x + 3.6) / 1.2) * (1 - smooth((r.x - .1) / .6)); r.x += dt * 2.5 * (1 - .9 * jam); if (r.x > 7.5) { r.x = -7.5 - Math.random() * .4; } if (r.x < .1) r.g = S.flow[1] ? S.flow[0] ? r.i % 2 : 1 : 0; }
+}
+/* ---- everything that moves is triangles in one buffer ---- */
+let buf = []; const V = (p, c, a) => buf.push(p[0], p[1], p[2], c[0], c[1], c[2], a), quad = (a, b, c, d, col, al) => { V(a, col, al); V(b, col, al); V(c, col, al); V(a, col, al); V(c, col, al); V(d, col, al); };
+function box(cx, cy, z, r, h, col, al, glow) {
+  const P = (sx, sy, k) => [cx + sx * r, cy + sy * r, z + k * h], sh = m => col.map(v => v * m);
+  quad(P(-1, -1, 0), P(1, -1, 0), P(1, -1, 1), P(-1, -1, 1), sh(.3), al); quad(P(1, -1, 0), P(1, 1, 0), P(1, 1, 1), P(1, -1, 1), sh(.2), al); quad(P(-1, 1, 0), P(-1, -1, 0), P(-1, -1, 1), P(-1, 1, 1), sh(.24), al); quad(P(1, 1, 0), P(-1, 1, 0), P(-1, 1, 1), P(1, 1, 1), sh(.16), al);
+  quad(P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1), sh(.42 + glow * .4), al);
+  const e = .022; for (const [a, b] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) { const A = P(...a, 1), B = P(...b, 1), nx = (b[1] - a[1]) / 2 * e, ny = -(b[0] - a[0]) / 2 * e; quad([A[0] - nx, A[1] - ny, A[2] + .004], [B[0] - nx, B[1] - ny, B[2] + .004], [B[0] + nx, B[1] + ny, B[2] + .004], [A[0] + nx, A[1] + ny, A[2] + .004], col, al); }
+}
+const on = (path, t) => { const L = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), all = L.reduce((a, b) => a + b); let d = smooth(t) * all; for (let i = 0; i < L.length; i++) { if (d <= L[i] || i === L.length - 1) { const k = Math.min(1, d / L[i]); return [path[i][0] + (path[i + 1][0] - path[i][0]) * k, path[i][1] + (path[i + 1][1] - path[i][1]) * k]; } d -= L[i]; } };
+function solids() {
+  buf = [];
+  if (E.cap < .5) for (const [, it] of items) { const [x, y] = on(PATHS_TO[it.place], it.t), z = height(x, y) + .02, col = it.kind === "model" ? COOL : it.kind === "job" ? SAND : GREY; box(x, y, z, .5, it.kind === "model" ? .34 : .26, col, it.a, it.kind === "model" && S.flow[+it.place.at(-1)] ? .55 + .25 * Math.sin(now * 5) : 0); }
+  if (E.cap > .5) for (const b of BENCH) for (let i = 0; i < b.wait.length - 1; i++) for (let k = 0; k < 14; k++) {
+    const at = q => [capX(i + q), b.wait[i] + (b.wait[i + 1] - b.wait[i]) * q], [xa, wa] = at(k / 14), [xb, wb] = at((k + 1) / 14), c = wa > TARGET_S ? HOT : COOL, za = wa * CAPZ, zb = wb * CAPZ, m = .4 + .5 * Math.min(1, wa / 4);
+    quad([xa, b.y - .55, za], [xb, b.y - .55, zb], [xb, b.y + .55, zb], [xa, b.y + .55, za], c.map(v => v * m), 1); quad([xa, b.y - .55, 0], [xb, b.y - .55, 0], [xb, b.y - .55, zb], [xa, b.y - .55, za], c.map(v => v * .24), 1); quad([xa, b.y + .55, 0], [xb, b.y + .55, 0], [xb, b.y + .55, zb], [xa, b.y + .55, za], c.map(v => v * .16), 1);
+    if (i === b.wait.length - 2 && k === 13) quad([xb, b.y - .55, 0], [xb, b.y + .55, 0], [xb, b.y + .55, zb], [xb, b.y - .55, zb], c.map(v => v * .3), 1);
+  }
+}
+function lights() {
+  buf = [];
+  if (E.cap > .5) { if (!BENCH.length) return; const z = CAPZ * TARGET_S, a = capX(0) - .5, b = capX(LOADS.length - 1) + .5; quad([a, -2.6, z], [b, -2.6, z], [b, 2.6, z], [a, 2.6, z], INK, .1); const x = capX(E.sel); for (const s of [-.025, 0]) quad([x + s, -2.6, .02], [x + s + .025, -2.6, .02], [x + s + .025, 2.6, .02], [x + s, 2.6, .02], INK, .7); return; }
+  const a = Math.min(1, E.traffic); if (a > .02) for (const r of reqs) {
+    let u; const heat = Math.min(1, E.wait / 8); for (let k = 0; k <= 44; k++) { const x = -7.2 + 10 * k / 44, y = track(r, x), z = height(x, y) + .03, w = .009, c = INK.map((v, i) => v + ([1, .62, .4][i] - v) * heat), q = [[x, y - w, z], [x, y + w, z], .2 * a * smooth((x + 7) / 2)]; if (u) { V(u[0], c, u[2]); V(q[0], c, q[2]); V(q[1], c, q[2]); V(u[0], c, u[2]); V(q[1], c, q[2]); V(u[1], c, u[2]); } u = q; }
+    if (r.x > 2.7 && r.x < 3.7) continue; const n = 12, len = r.x > 3.2 ? .2 : .8, jam = r.x > -3.4 && r.x < .5 ? Math.min(1, E.wait / 8) : 0, col = INK.map((v, i) => v + ([1, .8, .62][i] - v) * jam), ends = .9 * a * smooth((r.x + 7.4) / 1.5) * (1 - smooth((r.x - 5.6) / 1.8));
+    let q; for (let k = 0; k <= n; k++) { const x = r.x - len * (1 - k / n), y = track(r, x), z = height(x, y) + .045, w = .03, p = [[x, y - w, z], [x, y + w, z], ends * sq(k / n)]; if (q) { V(q[0], col, q[2]); V(p[0], col, p[2]); V(p[1], col, p[2]); V(q[0], col, q[2]); V(p[1], col, p[2]); V(q[1], col, q[2]); } q = p; }
+  }
+  if (S.ring != null || S.held) for (const s of [0, .5]) { const t = (now * .55 + s) % 1, r = .62 + t * .75, [cx, cy] = S.held ? PATHS_TO[S.held.place].at(-1) : GPU[S.ring], w = .018; for (const [x1, y1, x2, y2] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) { const A = [cx + x1 * r, cy + y1 * r], B = [cx + x2 * r, cy + y2 * r], h = x1 === x2, z1 = height(...A) + .05, z2 = height(...B) + .05; quad([A[0] - (h ? w : 0), A[1] - (h ? 0 : w), z1], [B[0] - (h ? w : 0), B[1] - (h ? 0 : w), z2], [B[0] + (h ? w : 0), B[1] + (h ? 0 : w), z2], [A[0] + (h ? w : 0), A[1] + (h ? 0 : w), z1], HOT, .8 * (1 - t)); } }
+}
+function flush() { if (!buf.length) return; gl.useProgram(D); gl.uniformMatrix4fv(U.M2, false, M); gl.bindVertexArray(vaoD); gl.bindBuffer(gl.ARRAY_BUFFER, dyn); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(buf), gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, buf.length / 7); }
+
+/* ---- words on the scene ---- */
+const css = c => `rgb(${c.map(v => Math.round(v * 255))})`;
+function words(t, x, y, px, color, w = 400, al = "left") { ov.font = `${w} ${px}px "Instrument Sans", system-ui, sans-serif`; ov.textAlign = al; ov.textBaseline = "middle"; ov.lineWidth = 4; ov.lineJoin = "round"; ov.strokeStyle = "rgba(11,13,18,.85)"; ov.strokeText(t, x, y); ov.fillStyle = color; ov.fillText(t, x, y); }
+function pin(p, up, name, sub, color, flip) { const a = project(...p), b = project(p[0], p[1], p[2] + up), sw = isWide() ? 1 : .86; ov.beginPath(); ov.moveTo(...a); ov.lineTo(...b); ov.strokeStyle = color; ov.lineWidth = 1.2; ov.stroke(); ov.font = `400 ${14 * sw}px "Instrument Sans", system-ui, sans-serif`; const wide = Math.max(ov.measureText(sub).width, 90), left = flip || b[0] + wide + 16 > W; words(name, b[0] + (left ? -10 : 10), b[1] + 3, 17 * sw, "#f1efe9", 600, left ? "right" : "left"); words(sub, b[0] + (left ? -10 : 10), b[1] + 23, 14 * sw, color, 400, left ? "right" : "left"); }
+function labels() {
+  ov.clearRect(0, 0, W, H); const soft = "#a0a6b3", hot = css(HOT), white = "#f1efe9";
+  if (E.cap > .5) {
+    if (!BENCH.length) return; const end = LOADS.length - 1;
+    LOADS.forEach((n, i) => { const [x, y] = project(capX(i), -3.05, 0); words(String(n), x, y, 15, i === chosen ? white : soft, i === chosen ? 600 : 400, "center"); });
+    words("Requests at once", ...project(capX(end / 2), isWide() ? -3.7 : -4.6, 0), 14, soft, 400, "center");
+    for (const b of BENCH) {
+      b.wait.forEach((w, i) => { const [x, y] = project(capX(i), b.y, w * CAPZ); ov.beginPath(); ov.arc(x, y, i === chosen ? 6 : 3.5, 0, 7); ov.fillStyle = white; ov.fill(); if (i === chosen) words(w.toFixed(2) + " s", x, y - 20, 17, w > TARGET_S ? "#ffb48c" : "#c9e6f1", 600, "center"); });
+      const [x, y] = project(capX(end) + .35, b.y, b.wait[end] * CAPZ); isWide() ? words(b.name, x + 8, y, 15, white, 600) : words(b.name, W - 12, y - 20, 14, white, 600, "right");
+    }
+    const t = project(capX(end) + .5, -2.6, CAPZ * TARGET_S); isWide() ? words(`${TARGET_S} s target`, t[0] + 8, t[1], 14, white) : words(`${TARGET_S} s target`, ...project(capX(1), 3.1, CAPZ * TARGET_S), 14, white, 400, "center"); return;
+  }
+  if (E.wait > 3) {  // a ruler beside the mountain; the figure shows only while the surface stands at the measured height
+    const x = PEAK[0] + 1.75, y = PEAK[1] + 1.1, a = project(x, y, 0), b = project(x, y, E.wait * PER_S); ov.beginPath(); ov.moveTo(...a); ov.lineTo(...b); ov.strokeStyle = hot; ov.lineWidth = 1.5; ov.stroke();
+    for (const s of isWide() ? [0, 5, 10, 15] : [0, 5]) { if (s && s > E.wait - 3.5) continue; const p = project(x, y, s * PER_S); ov.beginPath(); ov.moveTo(p[0], p[1]); ov.lineTo(p[0] + 7, p[1]); ov.stroke(); words(s + " s", p[0] + 13, p[1], 13, soft); }
+    if (Math.abs(E.wait - S.wait) < .3) { words(S.wait < 20 ? seconds(S.wait) : "20 s or more", b[0] + 13, b[1] - 4, 20, "#ffd9c4", 600); words(isWide() ? "wait at the serving queue" : "wait", b[0] + 13, b[1] + 17, 14, hot); }
+  }
+  if (E.wait > 6) { const p = project(PEAK[0] + .3, PEAK[1] - 1.72, 0); words(`${TARGET_S} s target`, p[0], p[1] + 16, 14, white, 400, "center"); }
+  for (const [t, x, y, a] of [["Serving", -4.4, 1.4, S.lanes[0]], ["Batch", -3.6, -1.6, S.lanes[1]]]) { const p = project(x, y, 0); if (p[0] > (isWide() ? 470 : 10)) words(t, p[0], p[1] - 26, 15, a ? white : soft, 500); }
+  S.gpus.forEach(([sub, bad], i) => { const g = GPU[i], under = i === 1 && !isWide(); pin(under ? [g[0] - .7, g[1] - .7, 0] : [g[0] + .5, g[1] + .5, height(...g) + .3], under ? -.5 : i ? .9 : 1, `GPU ${i + 1}`, sub.length > 34 ? sub.slice(0, 33) + "…" : sub, bad ? hot : S.own[i] === "n" ? soft : css(E.own[i])); });
+  if (S.held) { const [x, y] = PATHS_TO[S.held.place].at(-1); pin([x, y, height(x, y) + .3], 1.1, S.held.name, S.held.words, hot, true); }
+}
+/* ---- time ---- */
+function advance(dt, snap) {
+  now += dt; const k = r => snap ? 1 : 1 - Math.exp(-dt * r), to = (a, b, r) => a + (b - a) * k(r), cap = where === "capacity";
+  const weight = [0, 0]; for (const it of items.values()) if (!it.gone && it.place.length === 2 && it.t > .97) weight[+it.place[1]] = (it.bytes ?? 0) / 1e9;  // a GPU sinks once its workload stands on it
+  E.gb = E.gb.map((v, i) => to(v, weight[i], weight[i] > v ? 1 : 2.2)); E.wait = to(E.wait, S.wait, 1.7); E.traffic = to(E.traffic, S.flow.some(Boolean) ? 1 : 0, 2); E.cap = cap ? 1 : 0; E.sel = to(E.sel, chosen, 7); rip.t += dt;
+  const c = cap ? VIEWS.cap : VIEWS[S.view]; for (const n of ["yaw", "pitch", "dist"]) E.cam[n] = to(E.cam[n], c[n], 1.5); E.cam.at = E.cam.at.map((v, i) => to(v, c.at[i], 1.5));
+  const team = { s: COOL, b: SAND, n: GREY }; E.own = E.own.map((o, g) => o.map((v, i) => to(v, team[S.own[g] ?? "n"][i], 1.6)));
+  E.lanes = E.lanes.map((l, i) => { const t = S.lanes[i] ? TONE[S.lanes[i]] : [...DIM, .7], pulse = S.lanes[i] === "p" && !snap ? .3 * Math.sin(now * 4) : 0; return l.map((v, j) => to(v, t[j] + (j === 3 ? pulse : 0), 4)); });
+  for (const [id, it] of items) { it.t = Math.min(1, it.t + (snap ? 1 : dt / 3)); it.a = to(it.a, it.gone ? 0 : 1, it.gone ? 3 : 2.5); if (it.gone && it.a < .03) items.delete(id); }
+  if (snap) rip.t = 99;
+}
+function draw() {
+  camera(); if (gl) {
+    gl.clearColor(.043, .051, .071, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(T); gl.bindVertexArray(vaoT);
+    gl.uniformMatrix4fv(U.M, false, M); gl.uniform4f(U.pr, ...PEAK, E.wait * PER_S * (1 + .018 * Math.sin(now * 2.1)), 0); gl.uniform4f(U.w1, ...G1, E.gb[0] * PER_GB, 0); gl.uniform4f(U.w2, ...G2, E.gb[1] * PER_GB, 0); gl.uniform4f(U.rp, ...rip.at, rip.t, 0);
+    gl.uniform1f(U.flat_, E.cap); gl.uniform1f(U.perS, PER_S); gl.uniform4fv(U.seg, SEG.flat()); gl.uniform4fv(U.lane, E.lanes.flat()); gl.uniform3f(U.own1, ...E.own[0]); gl.uniform3f(U.own2, ...E.own[1]); gl.uniform2f(U.g1, ...G1); gl.uniform2f(U.g2, ...G2);
+    gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
+    gl.enable(gl.BLEND); solids(); flush(); gl.depthMask(false); lights(); flush(); gl.depthMask(true); gl.disable(gl.BLEND);
+  } labels();
+}
+
+/* ---------- Showing one frame ---------- */
+let stories = [], story = -1, frame = 0, timer, busy = false;
+const current = () => stories[story].frames[frame];
+const figures = (box, rows) => box.replaceChildren(...rows.map(([value, label, tone = ""]) => el("div", {}, el("dt", {}, label), el("dd", { className: tone }, value))));
+
+/* Changes, live only. The server checks them again; the digest says which state of the cluster was approved. */
+async function post(path, body) {
+  if (busy) return;
+  busy = true; let problem = "";
+  try {
+    const r = await fetch("api/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), reply = await r.json();
+    if (!r.ok) problem = `Refused: ${typeof reply.detail === "string" ? reply.detail : JSON.stringify(reply.detail)}`;
+  } catch (e) { problem = `The server does not answer (${e.message}).`; }
+  busy = false; await refresh(); if (problem) $("note").textContent = problem;
+}
+const decide = verb => { const a = current().action; return post(`actions/${a.id}/${verb}`, { digest: a.digest }); };
+
+function show(s, f = 0) {
+  clearTimeout(timer);
+  const fresh = s !== story; if (fresh || f !== frame) drag.yaw = drag.pitch = 0;
+  story = s; frame = f;
+  const { frames, D, id } = stories[s], now = current(), live = D.meta.mode === "live", offered = now.action && (!live || now.action.state === "proposed"); place("now", `${id}/${f}`);
+  $("title").textContent = now.title; $("text").textContent = now.text; $("note").textContent = now.note ?? "";
+  const after = f + 1 === frames.length && stories.length > 1 ? (stories[s + 1] ? `Next: ${stories[s + 1].title}` : "Open the logbook") : null, label = now.propose ? "Show the exact change" : now.next ?? after;
+  $("next").hidden = !label; $("next").textContent = label ?? "";
+  $("approve").hidden = !offered; $("approve").disabled = live && !D.meta.actor; $("reject").hidden = !(live && offered && D.meta.actor);
+  $("steps").replaceChildren(...(now.step === undefined ? [] : STEPS.slice(0, Math.max(...frames.map(x => x.step ?? 0)) + 1).map((n, i) => { const li = el("li", {}, n); if (i === now.step) li.setAttribute("aria-current", "step"); return li; })));
+  const readings = now.readings ?? []; figures($("figures"), readings.filter(r => /^[\d—]/.test(r[0])).slice(0, 3).map(([value, label]) => [value, label.split(": ")[0]]));  // the rest is under the readings
+  $("more").hidden = !readings.some(r => r[2]); $("sources").replaceChildren(...readings.map(([value, label, source]) => el("p", {}, el("b", {}, value), ` ${label}`, el("code", {}, source ?? ""))));
+  const time = now.time && now.step !== undefined ? ` ${now.time.slice(11, 16)} UTC.` : "";
+  $("recorded").textContent = D.meta.error ? "No data." : live ? `${D.meta.source_label.replace(" · ", ", ")}. Prometheus ${D.meta.prometheus}.` : `${D.meta.source_label}.${time} Not live.`;
+  [...$("stories").children].forEach((b, i) => b.setAttribute("aria-current", String(i === s)));
+  setScene(now, fresh);
+  if (now.auto) timer = setTimeout(() => show(s, f + 1), still ? 2500 : now.auto);
+}
+$("next").onclick = async () => {
+  if (current().propose) await post("actions", current().propose);
+  else if (frame + 1 < stories[story].frames.length) show(story, frame + 1);
+  else if (stories[story + 1]) show(story + 1, stories[story + 1].at);
+  else return place("logbook");
+  $("title").focus({ preventScroll: true });
+};
+$("approve").onclick = async () => { if (stories[story].D.meta.mode === "live") await decide("approve"); else show(story, frame + 1); $("title").focus({ preventScroll: true }); };
+$("reject").onclick = () => decide("reject");
+$("home").onclick = () => show(0, stories.length > 1 ? 0 : stories[0].at);
+
+/* ---------- The three places ---------- */
+const PLACES = ["now", "logbook", "capacity"];
+function place(name, hash = name) {
+  where = name; for (const p of PLACES) $(p).hidden = p !== name;
+  const flat = name === "logbook", back = $("map").hidden && !flat; $("map").hidden = $("foot").hidden = flat; document.body.classList.toggle("scene", !flat); if (back) size();
+  if (name !== "now") { clearTimeout(timer); for (const b of $("stories").children) b.setAttribute("aria-current", "false"); }
+  document.querySelectorAll("nav button").forEach(b => b.dataset.place === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (name !== "now" && stories.length > 1) $("recorded").textContent = "Recorded on real GPUs. Not live.";
+  $("key").textContent = NO3D ? "This browser cannot draw the surface. The text and figures still work." : name === "now" ? "Height is waiting time. Depth is GPU memory in use." : `Height is waiting time. The glass sheet is the ${TARGET_S} second target.`;
+  history.replaceState(null, "", "#" + hash);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => b.dataset.place === "now" ? show(story, current().auto ? frame + 1 : frame) : place(b.dataset.place));
+
+function drawLogbook() {
+  const rows = stories.flatMap((s, i) => logOf(s.D).map(e => ({ ...e, open: e.key === s.key ? i : -1 }))).sort((a, b) => a.at.localeCompare(b.at));
+  const day = at => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  $("entries").replaceChildren(...rows.map(e => {
+    const cells = [el("time", { dateTime: e.at }, el("b", {}, e.at.slice(11, 16)), day(e.at)), el("b", {}, e.what), el("span", {}, e.done), el("span", { className: `end ${{ Worked: "held", "Put back": "back", Failed: "back" }[e.end] ?? ""}` }, e.end)];
+    return e.open < 0 ? el("div", { className: "entry" }, ...cells) : el("button", { className: "entry", onclick: () => { show(e.open, stories.length > 1 ? stories[e.open].at : 0); scrollTo(0, 0); } }, ...cells);
+  }));
+  if (!rows.length) $("entries").textContent = "Nothing yet. Every change and every piece of advice will be written here.";
+}
+
+/* Benchmarks: P95 wait at each number of requests at once, per version of the model. */
+function drawCapacity() {
+  const runs = list(stories[0].D, "benchmarks"), names = { bf16: "Full model", fp8: "Smaller version" };
+  if (!runs.length) { $("carry").textContent = "Nobody has measured this yet."; $("means").textContent = "There is no benchmark in this data."; $("loads").hidden = true; return; }
+  const wait = c => c.spread.ttft_p95.mean, groups = Object.entries(Object.groupBy(runs, c => c.precision)).slice(0, 2);
+  const carries = stops => { const late = stops.findIndex(c => wait(c) > TARGET_S); return stops[(late < 0 ? stops.length : late) - 1]?.concurrency ?? 0; };
+  LOADS = groups[0][1].map(c => c.concurrency); BENCH = groups.map(([precision, stops], i) => ({ name: names[precision] ?? precision, y: i ? -1.5 : 1.5, stops, wait: stops.map(wait) })); CAPZ = 2.7 / Math.max(...BENCH.flatMap(b => b.wait));
+  const [first, second] = BENCH;
+  $("carry").textContent = `One GPU carries ${carries(first.stops)} at a time.`;
+  $("means").textContent = `Past that, the full model breaks the ${TARGET_S} second target.${second ? ` A smaller version of the same model holds until ${carries(second.stops)}.` : ""} Choose how many requests arrive at once.`;
+  const pick = i => {
+    chosen = i; [...$("loads").children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    const at = BENCH.map(b => b.stops[i]).filter(Boolean), each = value => at.map(value).join(" and ");
+    figures($("measured"), [...at.map((c, n) => [`${wait(c).toFixed(2)} s`, `${BENCH[n].name.toLowerCase()}, 95th percentile wait`, wait(c) > TARGET_S ? "hot" : "cool"]), [each(c => number(c.spread.output_tokens_per_s.mean)), "tokens a second"], [each(c => `$${c.spread.usd_per_1m_output_tokens.mean.toFixed(2)}`), "per million tokens"]]);
+    $("stop").textContent = `Mean of ${plural(at[0].runs.length, "run")} on one ${at[0].setup["hardware.gpu"]}. Only the marked points were measured.${at.some(c => c.flags.length) ? ` Note: ${[...new Set(at.flatMap(c => c.flags))].join("; ")}.` : ""}`;
+  };
+  $("loads").replaceChildren(...LOADS.map((n, i) => el("button", { onclick: () => pick(i) }, String(n)))); pick(Math.max(0, LOADS.indexOf(carries(first.stops))));
+}
+
+/* ---------- Start ---------- */
+const INTRO = { title: "Keep AI models running on time.", next: "See what went wrong",
+  text: "AI needs GPUs, and there are never enough. This surface is a small GPU cluster. It rises where requests wait and sinks under the memory a workload uses. When something is wrong, Dispatch shows where, suggests a fix and asks you first." };
+async function refresh() {  // live: follow the cluster, but move the reader only when the state changed
+  const D = await load("api/"), was = stories[0]; stories[0] = { ...was, D, ...build(D) };
+  if (!$("now").hidden && JSON.stringify(was.frames) !== JSON.stringify(stories[0].frames)) show(0, was.key === stories[0].key ? Math.min(frame, stories[0].frames.length - 1) : stories[0].at);
+  drawLogbook();
+}
+let last = 0;
+function tick(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (where !== "logbook") { move(dt); advance(dt); draw(); } requestAnimationFrame(tick); }
+(async () => {
+  // Several recordings are served side by side by atlas.api.demo, each at its own address.
+  const several = await fetch("../api/recordings").then(r => r.ok ? r.json() : null).catch(() => null);
+  stories = await Promise.all((several ?? [{ id: "cluster" }]).map(async r => { const D = await load(several ? `../${r.id}/api/` : "api/"); return { ...r, D, ...build(D) }; }));
+  if (several) {
+    const s = stories[0], f = s.frames[0]; s.frames.unshift({ ...f, ...INTRO, step: undefined, readings: null, wait: 0, view: "wide", lanes: { 0: "c", 2: "c" }, gpus: f.gpus.map(([words]) => [words, false]) }); s.at = 1;
+    $("stories").replaceChildren(...stories.map((s, i) => el("button", { onclick: () => show(i, s.at) }, s.title[0].toUpperCase() + s.title.slice(1))));
+  }
+  drawLogbook(); drawCapacity(); size();
+  const [name, at] = decodeURIComponent(location.hash.slice(1)).split("/"), known = stories.findIndex(s => s.id === name);
+  show(Math.max(0, known), known < 0 ? (several ? 0 : stories[0].at) : Math.min(Number(at) || 0, stories[known].frames.length - 1));
+  if (at === undefined && name !== "now" && PLACES.includes(name)) place(name);
+  if (stories[0].D.meta.mode === "live") setInterval(() => busy || refresh(), 10000);
+  advance(.001, true); for (let i = 0; i < 700; i++) move(.04); draw(); addEventListener("resize", () => { size(); draw(); });
+  if (still) setInterval(() => { if (where === "logbook") return; for (let i = 0; i < 20; i++) move(.04); advance(.8, true); draw(); }, 800); else requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

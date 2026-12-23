@@ -1,0 +1,1569 @@
+[
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1"
+   },
+   "creationTimestamp": "2026-12-23T04:20:36Z",
+   "generation": 5,
+   "labels": {
+    "atlas.dev/scenario": "true",
+    "kueue.x-k8s.io/priority-class": "serving-high",
+    "kueue.x-k8s.io/queue-name": "serving"
+   },
+   "name": "placeholder-server",
+   "namespace": "serving",
+   "resourceVersion": "19096",
+   "uid": "af94251e-18e6-47c3-992f-3168bd0175dd"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 0,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/name": "placeholder-server"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "kueue.x-k8s.io/pod-suspending-parent": "deployment"
+     },
+     "labels": {
+      "app.kubernetes.io/name": "placeholder-server",
+      "atlas.dev/scenario": "true",
+      "kueue.x-k8s.io/managed": "true",
+      "kueue.x-k8s.io/priority-class": "serving-high",
+      "kueue.x-k8s.io/queue-name": "serving"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "command": [
+        "sleep",
+        "7200"
+       ],
+       "image": "busybox:1.37",
+       "imagePullPolicy": "IfNotPresent",
+       "name": "sleep",
+       "resources": {
+        "limits": {
+         "cpu": "10m",
+         "memory": "16Mi",
+         "nvidia.com/gpu": "1"
+        },
+        "requests": {
+         "cpu": "10m",
+         "memory": "16Mi",
+         "nvidia.com/gpu": "1"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 1
+    }
+   }
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T04:20:36Z",
+     "lastUpdateTime": "2026-12-23T04:20:36Z",
+     "message": "ReplicaSet \"placeholder-server-595bb96f46\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T04:20:53Z",
+     "lastUpdateTime": "2026-12-23T04:20:53Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    }
+   ],
+   "observedGeneration": 5,
+   "terminatingReplicas": 0
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "meta.helm.sh/release-name": "gpu-operator",
+    "meta.helm.sh/release-namespace": "gpu-operator"
+   },
+   "creationTimestamp": "2026-12-23T03:19:31Z",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "gpu-operator",
+    "app.kubernetes.io/instance": "gpu-operator",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "gpu-operator",
+    "app.kubernetes.io/version": "v26.7.3",
+    "helm.sh/chart": "gpu-operator-v26.7.3",
+    "nvidia.com/gpu-driver-upgrade-drain.skip": "true"
+   },
+   "name": "gpu-operator",
+   "namespace": "gpu-operator",
+   "resourceVersion": "2819",
+   "uid": "bf67094b-51ee-4e49-8bc4-c6f105923539"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app": "gpu-operator",
+     "app.kubernetes.io/component": "gpu-operator"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "openshift.io/scc": "restricted-readonly"
+     },
+     "labels": {
+      "app": "gpu-operator",
+      "app.kubernetes.io/component": "gpu-operator",
+      "app.kubernetes.io/instance": "gpu-operator",
+      "app.kubernetes.io/managed-by": "Helm",
+      "app.kubernetes.io/name": "gpu-operator",
+      "app.kubernetes.io/version": "v26.7.3",
+      "helm.sh/chart": "gpu-operator-v26.7.3",
+      "nvidia.com/gpu-driver-upgrade-drain.skip": "true"
+     }
+    },
+    "spec": {
+     "affinity": {
+      "nodeAffinity": {
+       "preferredDuringSchedulingIgnoredDuringExecution": [
+        {
+         "preference": {
+          "matchExpressions": [
+           {
+            "key": "node-role.kubernetes.io/control-plane",
+            "operator": "In",
+            "values": [
+             ""
+            ]
+           }
+          ]
+         },
+         "weight": 1
+        }
+       ]
+      }
+     },
+     "containers": [
+      {
+       "args": [
+        "--leader-elect",
+        "--zap-time-encoding=epoch",
+        "--zap-log-level=info"
+       ],
+       "command": [
+        "gpu-operator"
+       ],
+       "env": [
+        {
+         "name": "WATCH_NAMESPACE"
+        },
+        {
+         "name": "OPERATOR_NAMESPACE",
+         "valueFrom": {
+          "fieldRef": {
+           "apiVersion": "v1",
+           "fieldPath": "metadata.namespace"
+          }
+         }
+        },
+        {
+         "name": "DRIVER_MANAGER_IMAGE",
+         "value": "nvcr.io/nvidia/cloud-native/k8s-driver-manager:v0.12.1"
+        },
+        {
+         "name": "VALIDATOR_IMAGE",
+         "value": "nvcr.io/nvidia/gpu-operator:v26.7.3"
+        }
+       ],
+       "image": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": 8081,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 15,
+        "periodSeconds": 20,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "name": "gpu-operator",
+       "ports": [
+        {
+         "containerPort": 8080,
+         "name": "metrics",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/readyz",
+         "port": 8081,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "cpu": "500m",
+         "memory": "350Mi"
+        },
+        "requests": {
+         "cpu": "200m",
+         "memory": "100Mi"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "nodeSelector": {
+      "kubernetes.io/os": "linux"
+     },
+     "priorityClassName": "system-node-critical",
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "serviceAccount": "gpu-operator",
+     "serviceAccountName": "gpu-operator",
+     "terminationGracePeriodSeconds": 30,
+     "tolerations": [
+      {
+       "effect": "NoSchedule",
+       "key": "node-role.kubernetes.io/control-plane",
+       "operator": "Equal"
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:19:50Z",
+     "lastUpdateTime": "2026-12-23T03:19:50Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T03:19:31Z",
+     "lastUpdateTime": "2026-12-23T03:19:50Z",
+     "message": "ReplicaSet \"gpu-operator-5fb46cd57d\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "meta.helm.sh/release-name": "gpu-operator",
+    "meta.helm.sh/release-namespace": "gpu-operator"
+   },
+   "creationTimestamp": "2026-12-23T03:19:31Z",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/instance": "gpu-operator",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "node-feature-discovery",
+    "app.kubernetes.io/version": "v0.20.1",
+    "helm.sh/chart": "node-feature-discovery-0.20.1",
+    "role": "gc"
+   },
+   "name": "gpu-operator-node-feature-discovery-gc",
+   "namespace": "gpu-operator",
+   "resourceVersion": "2809",
+   "uid": "8fa8f724-8d9e-4806-ae6e-0966c60e2ad9"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/instance": "gpu-operator",
+     "app.kubernetes.io/name": "node-feature-discovery",
+     "role": "gc"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "labels": {
+      "app.kubernetes.io/instance": "gpu-operator",
+      "app.kubernetes.io/name": "node-feature-discovery",
+      "role": "gc"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "-gc-interval=1h",
+        "-port=8080"
+       ],
+       "command": [
+        "nfd-gc"
+       ],
+       "env": [
+        {
+         "name": "NODE_NAME",
+         "valueFrom": {
+          "fieldRef": {
+           "apiVersion": "v1",
+           "fieldPath": "spec.nodeName"
+          }
+         }
+        }
+       ],
+       "image": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 10,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "name": "gc",
+       "ports": [
+        {
+         "containerPort": 8080,
+         "name": "http",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "memory": "1Gi"
+        },
+        "requests": {
+         "cpu": "10m",
+         "memory": "128Mi"
+        }
+       },
+       "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+         "drop": [
+          "ALL"
+         ]
+        },
+        "readOnlyRootFilesystem": true,
+        "runAsNonRoot": true
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirstWithHostNet",
+     "priorityClassName": "system-node-critical",
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "serviceAccount": "node-feature-discovery",
+     "serviceAccountName": "node-feature-discovery",
+     "terminationGracePeriodSeconds": 30
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:19:49Z",
+     "lastUpdateTime": "2026-12-23T03:19:49Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T03:19:31Z",
+     "lastUpdateTime": "2026-12-23T03:19:49Z",
+     "message": "ReplicaSet \"gpu-operator-node-feature-discovery-gc-76b6659c8d\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "meta.helm.sh/release-name": "gpu-operator",
+    "meta.helm.sh/release-namespace": "gpu-operator"
+   },
+   "creationTimestamp": "2026-12-23T03:19:31Z",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/instance": "gpu-operator",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "node-feature-discovery",
+    "app.kubernetes.io/version": "v0.20.1",
+    "helm.sh/chart": "node-feature-discovery-0.20.1",
+    "role": "master"
+   },
+   "name": "gpu-operator-node-feature-discovery-master",
+   "namespace": "gpu-operator",
+   "resourceVersion": "2649",
+   "uid": "775dd57a-bfe2-4289-99ca-5202dc5a2924"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/instance": "gpu-operator",
+     "app.kubernetes.io/name": "node-feature-discovery",
+     "role": "master"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "checksum/config": "ad1ab8104cd940169bdcc989de06056e1b34fb0858c7ac20692864b3e52cd285"
+     },
+     "labels": {
+      "app.kubernetes.io/instance": "gpu-operator",
+      "app.kubernetes.io/name": "node-feature-discovery",
+      "role": "master"
+     }
+    },
+    "spec": {
+     "affinity": {
+      "nodeAffinity": {
+       "preferredDuringSchedulingIgnoredDuringExecution": [
+        {
+         "preference": {
+          "matchExpressions": [
+           {
+            "key": "node-role.kubernetes.io/control-plane",
+            "operator": "In",
+            "values": [
+             ""
+            ]
+           }
+          ]
+         },
+         "weight": 1
+        }
+       ]
+      }
+     },
+     "containers": [
+      {
+       "args": [
+        "-port=8080"
+       ],
+       "command": [
+        "nfd-master"
+       ],
+       "env": [
+        {
+         "name": "NODE_NAME",
+         "valueFrom": {
+          "fieldRef": {
+           "apiVersion": "v1",
+           "fieldPath": "spec.nodeName"
+          }
+         }
+        }
+       ],
+       "image": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "name": "master",
+       "ports": [
+        {
+         "containerPort": 8080,
+         "name": "http",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 10,
+        "httpGet": {
+         "path": "/healthz",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "memory": "4Gi"
+        },
+        "requests": {
+         "cpu": "100m",
+         "memory": "128Mi"
+        }
+       },
+       "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+         "drop": [
+          "ALL"
+         ]
+        },
+        "readOnlyRootFilesystem": true,
+        "runAsNonRoot": true
+       },
+       "startupProbe": {
+        "failureThreshold": 30,
+        "httpGet": {
+         "path": "/healthz",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/etc/kubernetes/node-feature-discovery",
+         "name": "nfd-master-conf",
+         "readOnly": true
+        }
+       ]
+      }
+     ],
+     "dnsPolicy": "ClusterFirstWithHostNet",
+     "enableServiceLinks": false,
+     "priorityClassName": "system-node-critical",
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "serviceAccount": "node-feature-discovery",
+     "serviceAccountName": "node-feature-discovery",
+     "terminationGracePeriodSeconds": 30,
+     "tolerations": [
+      {
+       "effect": "NoSchedule",
+       "key": "node-role.kubernetes.io/control-plane",
+       "operator": "Equal"
+      }
+     ],
+     "volumes": [
+      {
+       "configMap": {
+        "defaultMode": 420,
+        "items": [
+         {
+          "key": "nfd-master.conf",
+          "path": "nfd-master.conf"
+         }
+        ],
+        "name": "gpu-operator-node-feature-discovery-master-conf"
+       },
+       "name": "nfd-master-conf"
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:19:42Z",
+     "lastUpdateTime": "2026-12-23T03:19:42Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T03:19:31Z",
+     "lastUpdateTime": "2026-12-23T03:19:42Z",
+     "message": "ReplicaSet \"gpu-operator-node-feature-discovery-master-ffd8c69c6\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1"
+   },
+   "creationTimestamp": "2026-12-23T03:09:39Z",
+   "generation": 1,
+   "labels": {
+    "eks.amazonaws.com/component": "coredns",
+    "k8s-app": "kube-dns",
+    "kubernetes.io/name": "CoreDNS"
+   },
+   "name": "coredns",
+   "namespace": "kube-system",
+   "resourceVersion": "1275",
+   "uid": "3861dc85-57c0-4d2a-91cb-5ef70acd8e8c"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 2,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "eks.amazonaws.com/component": "coredns",
+     "k8s-app": "kube-dns"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": 1
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "labels": {
+      "eks.amazonaws.com/component": "coredns",
+      "k8s-app": "kube-dns"
+     }
+    },
+    "spec": {
+     "affinity": {
+      "nodeAffinity": {
+       "requiredDuringSchedulingIgnoredDuringExecution": {
+        "nodeSelectorTerms": [
+         {
+          "matchExpressions": [
+           {
+            "key": "kubernetes.io/os",
+            "operator": "In",
+            "values": [
+             "linux"
+            ]
+           },
+           {
+            "key": "kubernetes.io/arch",
+            "operator": "In",
+            "values": [
+             "amd64",
+             "arm64"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "podAntiAffinity": {
+       "preferredDuringSchedulingIgnoredDuringExecution": [
+        {
+         "podAffinityTerm": {
+          "labelSelector": {
+           "matchExpressions": [
+            {
+             "key": "k8s-app",
+             "operator": "In",
+             "values": [
+              "kube-dns"
+             ]
+            }
+           ]
+          },
+          "topologyKey": "kubernetes.io/hostname"
+         },
+         "weight": 100
+        }
+       ]
+      }
+     },
+     "containers": [
+      {
+       "args": [
+        "-conf",
+        "/etc/coredns/Corefile"
+       ],
+       "image": "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.14.7-eksbuild.42",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 5,
+        "httpGet": {
+         "path": "/health",
+         "port": 8080,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 60,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 5
+       },
+       "name": "coredns",
+       "ports": [
+        {
+         "containerPort": 53,
+         "name": "dns",
+         "protocol": "UDP"
+        },
+        {
+         "containerPort": 53,
+         "name": "dns-tcp",
+         "protocol": "TCP"
+        },
+        {
+         "containerPort": 9153,
+         "name": "metrics",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/ready",
+         "port": 8181,
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "memory": "170Mi"
+        },
+        "requests": {
+         "cpu": "100m",
+         "memory": "70Mi"
+        }
+       },
+       "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+         "add": [
+          "NET_BIND_SERVICE"
+         ],
+         "drop": [
+          "ALL"
+         ]
+        },
+        "readOnlyRootFilesystem": true
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/etc/coredns",
+         "name": "config-volume",
+         "readOnly": true
+        }
+       ]
+      }
+     ],
+     "dnsPolicy": "Default",
+     "priorityClassName": "system-cluster-critical",
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "serviceAccount": "coredns",
+     "serviceAccountName": "coredns",
+     "terminationGracePeriodSeconds": 30,
+     "tolerations": [
+      {
+       "effect": "NoSchedule",
+       "key": "node-role.kubernetes.io/control-plane"
+      },
+      {
+       "key": "CriticalAddonsOnly",
+       "operator": "Exists"
+      }
+     ],
+     "topologySpreadConstraints": [
+      {
+       "labelSelector": {
+        "matchLabels": {
+         "k8s-app": "kube-dns"
+        }
+       },
+       "maxSkew": 1,
+       "topologyKey": "topology.kubernetes.io/zone",
+       "whenUnsatisfiable": "ScheduleAnyway"
+      }
+     ],
+     "volumes": [
+      {
+       "configMap": {
+        "defaultMode": 420,
+        "items": [
+         {
+          "key": "Corefile",
+          "path": "Corefile"
+         }
+        ],
+        "name": "coredns"
+       },
+       "name": "config-volume"
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 2,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:13:49Z",
+     "lastUpdateTime": "2026-12-23T03:13:49Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T03:09:39Z",
+     "lastUpdateTime": "2026-12-23T03:13:49Z",
+     "message": "ReplicaSet \"coredns-6c57f695c6\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 2,
+   "replicas": 2,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 2
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "meta.helm.sh/release-name": "kueue",
+    "meta.helm.sh/release-namespace": "kueue-system"
+   },
+   "creationTimestamp": "2026-12-23T03:21:01Z",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "controller",
+    "app.kubernetes.io/instance": "kueue",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "kueue",
+    "app.kubernetes.io/version": "v0.21.2",
+    "control-plane": "controller-manager",
+    "helm.sh/chart": "kueue-0.21.2"
+   },
+   "name": "kueue-controller-manager",
+   "namespace": "kueue-system",
+   "resourceVersion": "3605",
+   "uid": "08a47c65-2ed3-417c-b57b-2a8dcd705944"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/instance": "kueue",
+     "app.kubernetes.io/name": "kueue",
+     "control-plane": "controller-manager"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "charts.kueue.x-k8s.io/config-checksum": "7c19560a48ea60b986ec835bd5aca0725c49ba0caacefe062e664b1ef31d1699",
+      "kubectl.kubernetes.io/default-container": "manager"
+     },
+     "labels": {
+      "app.kubernetes.io/instance": "kueue",
+      "app.kubernetes.io/name": "kueue",
+      "control-plane": "controller-manager"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "--config=/controller_manager_config.yaml",
+        "--zap-log-level=2"
+       ],
+       "command": [
+        "/manager"
+       ],
+       "image": "registry.k8s.io/kueue/kueue:v0.21.2",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": 8081,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 15,
+        "periodSeconds": 20,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "name": "manager",
+       "ports": [
+        {
+         "containerPort": 8082,
+         "name": "visibility",
+         "protocol": "TCP"
+        },
+        {
+         "containerPort": 9443,
+         "name": "webhook-server",
+         "protocol": "TCP"
+        },
+        {
+         "containerPort": 8443,
+         "name": "metrics",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/readyz",
+         "port": 8081,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {
+        "limits": {
+         "cpu": "2",
+         "memory": "512Mi"
+        },
+        "requests": {
+         "cpu": "500m",
+         "memory": "512Mi"
+        }
+       },
+       "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+         "drop": [
+          "ALL"
+         ]
+        },
+        "readOnlyRootFilesystem": true
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/tmp/k8s-webhook-server/serving-certs",
+         "name": "cert",
+         "readOnly": true
+        },
+        {
+         "mountPath": "/visibility",
+         "name": "visibility"
+        },
+        {
+         "mountPath": "/visibility-certs",
+         "name": "visibility-certs",
+         "readOnly": true
+        },
+        {
+         "mountPath": "/controller_manager_config.yaml",
+         "name": "manager-config",
+         "subPath": "controller_manager_config.yaml"
+        }
+       ]
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {
+      "runAsNonRoot": true,
+      "seccompProfile": {
+       "type": "RuntimeDefault"
+      }
+     },
+     "serviceAccount": "kueue-controller-manager",
+     "serviceAccountName": "kueue-controller-manager",
+     "terminationGracePeriodSeconds": 10,
+     "volumes": [
+      {
+       "name": "cert",
+       "secret": {
+        "defaultMode": 420,
+        "secretName": "kueue-webhook-server-cert"
+       }
+      },
+      {
+       "configMap": {
+        "defaultMode": 420,
+        "name": "kueue-manager-config"
+       },
+       "name": "manager-config"
+      },
+      {
+       "emptyDir": {},
+       "name": "visibility"
+      },
+      {
+       "name": "visibility-certs",
+       "secret": {
+        "defaultMode": 420,
+        "secretName": "kueue-visibility-server-cert"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:21:17Z",
+     "lastUpdateTime": "2026-12-23T03:21:17Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T03:21:01Z",
+     "lastUpdateTime": "2026-12-23T03:21:17Z",
+     "message": "ReplicaSet \"kueue-controller-manager-7c9484447d\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "meta.helm.sh/release-name": "prometheus",
+    "meta.helm.sh/release-namespace": "monitoring"
+   },
+   "creationTimestamp": "2026-12-23T03:20:16Z",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "metrics",
+    "app.kubernetes.io/instance": "prometheus",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "kube-state-metrics",
+    "app.kubernetes.io/part-of": "kube-state-metrics",
+    "app.kubernetes.io/version": "2.21.0",
+    "helm.sh/chart": "kube-state-metrics-9.2.0"
+   },
+   "name": "prometheus-kube-state-metrics",
+   "namespace": "monitoring",
+   "resourceVersion": "3226",
+   "uid": "8b1a7968-3054-4ea1-a3dd-bcdec3f9630b"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/instance": "prometheus",
+     "app.kubernetes.io/name": "kube-state-metrics"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "labels": {
+      "app.kubernetes.io/component": "metrics",
+      "app.kubernetes.io/instance": "prometheus",
+      "app.kubernetes.io/managed-by": "Helm",
+      "app.kubernetes.io/name": "kube-state-metrics",
+      "app.kubernetes.io/part-of": "kube-state-metrics",
+      "app.kubernetes.io/version": "2.21.0"
+     }
+    },
+    "spec": {
+     "automountServiceAccountToken": true,
+     "containers": [
+      {
+       "args": [
+        "--port=8080",
+        "--resources=certificatesigningrequests,configmaps,cronjobs,daemonsets,deployments,endpointslices,horizontalpodautoscalers,ingresses,jobs,leases,limitranges,mutatingwebhookconfigurations,namespaces,networkpolicies,nodes,persistentvolumeclaims,persistentvolumes,poddisruptionbudgets,pods,replicasets,replicationcontrollers,resourcequotas,secrets,services,statefulsets,storageclasses,validatingwebhookconfigurations,volumeattachments"
+       ],
+       "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/livez",
+         "port": "http",
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 5
+       },
+       "name": "kube-state-metrics",
+       "ports": [
+        {
+         "containerPort": 8080,
+         "name": "http",
+         "protocol": "TCP"
+        },
+        {
+         "containerPort": 8081,
+         "name": "metrics",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/readyz",
+         "port": "metrics",
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 5
+       },
+       "resources": {},
+       "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+         "drop": [
+          "ALL"
+         ]
+        },
+        "readOnlyRootFilesystem": true
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "nodeSelector": {
+      "kubernetes.io/os": "linux"
+     },
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {
+      "fsGroup": 65534,
+      "runAsGroup": 65534,
+      "runAsNonRoot": true,
+      "runAsUser": 65534,
+      "seccompProfile": {
+       "type": "RuntimeDefault"
+      }
+     },
+     "serviceAccount": "prometheus-kube-state-metrics",
+     "serviceAccountName": "prometheus-kube-state-metrics",
+     "terminationGracePeriodSeconds": 30
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:20:31Z",
+     "lastUpdateTime": "2026-12-23T03:20:31Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T03:20:16Z",
+     "lastUpdateTime": "2026-12-23T03:20:31Z",
+     "message": "ReplicaSet \"prometheus-kube-state-metrics-5577f96d7c\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "meta.helm.sh/release-name": "prometheus",
+    "meta.helm.sh/release-namespace": "monitoring"
+   },
+   "creationTimestamp": "2026-12-23T03:20:16Z",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "server",
+    "app.kubernetes.io/instance": "prometheus",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "prometheus",
+    "app.kubernetes.io/part-of": "prometheus",
+    "app.kubernetes.io/version": "v3.17.0",
+    "helm.sh/chart": "prometheus-31.3.1"
+   },
+   "name": "prometheus-server",
+   "namespace": "monitoring",
+   "resourceVersion": "3320",
+   "uid": "16d069fa-97e6-43e4-96f6-e3f30002d0bf"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app.kubernetes.io/component": "server",
+     "app.kubernetes.io/instance": "prometheus",
+     "app.kubernetes.io/name": "prometheus"
+    }
+   },
+   "strategy": {
+    "type": "Recreate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "kubectl.kubernetes.io/default-container": "prometheus-server"
+     },
+     "labels": {
+      "app.kubernetes.io/component": "server",
+      "app.kubernetes.io/instance": "prometheus",
+      "app.kubernetes.io/name": "prometheus",
+      "app.kubernetes.io/part-of": "prometheus",
+      "app.kubernetes.io/version": "v3.17.0"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "args": [
+        "--watched-dir=/etc/config",
+        "--listen-address=0.0.0.0:8080",
+        "--reload-url=http://127.0.0.1:9090/-/reload"
+       ],
+       "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": "metrics",
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 2,
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "name": "prometheus-server-configmap-reload",
+       "ports": [
+        {
+         "containerPort": 8080,
+         "name": "metrics",
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/healthz",
+         "port": "metrics",
+         "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 1
+       },
+       "resources": {},
+       "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+         "drop": [
+          "ALL"
+         ]
+        },
+        "readOnlyRootFilesystem": true
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/etc/config",
+         "name": "config-volume",
+         "readOnly": true
+        }
+       ]
+      },
+      {
+       "args": [
+        "--storage.tsdb.retention.time=2d",
+        "--config.file=/etc/config/prometheus.yml",
+        "--storage.tsdb.path=/data",
+        "--web.console.libraries=/etc/prometheus/console_libraries",
+        "--web.console.templates=/etc/prometheus/consoles",
+        "--web.enable-lifecycle"
+       ],
+       "image": "quay.io/prometheus/prometheus:v3.17.0",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/-/healthy",
+         "port": 9090,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 30,
+        "periodSeconds": 15,
+        "successThreshold": 1,
+        "timeoutSeconds": 10
+       },
+       "name": "prometheus-server",
+       "ports": [
+        {
+         "containerPort": 9090,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+         "path": "/-/ready",
+         "port": 9090,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 30,
+        "periodSeconds": 5,
+        "successThreshold": 1,
+        "timeoutSeconds": 4
+       },
+       "resources": {
+        "limits": {
+         "memory": "1536Mi"
+        },
+        "requests": {
+         "cpu": "200m",
+         "memory": "512Mi"
+        }
+       },
+       "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+         "drop": [
+          "ALL"
+         ]
+        },
+        "readOnlyRootFilesystem": true
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File",
+       "volumeMounts": [
+        {
+         "mountPath": "/etc/config",
+         "name": "config-volume"
+        },
+        {
+         "mountPath": "/data",
+         "name": "storage-volume"
+        }
+       ]
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "enableServiceLinks": true,
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {
+      "fsGroup": 65534,
+      "runAsGroup": 65534,
+      "runAsNonRoot": true,
+      "runAsUser": 65534,
+      "seccompProfile": {
+       "type": "RuntimeDefault"
+      }
+     },
+     "serviceAccount": "prometheus-server",
+     "serviceAccountName": "prometheus-server",
+     "terminationGracePeriodSeconds": 300,
+     "volumes": [
+      {
+       "configMap": {
+        "defaultMode": 420,
+        "name": "prometheus-server"
+       },
+       "name": "config-volume"
+      },
+      {
+       "emptyDir": {},
+       "name": "storage-volume"
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:20:54Z",
+     "lastUpdateTime": "2026-12-23T03:20:54Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-12-23T03:20:16Z",
+     "lastUpdateTime": "2026-12-23T03:20:54Z",
+     "message": "ReplicaSet \"prometheus-server-86474695c4\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ }
+]

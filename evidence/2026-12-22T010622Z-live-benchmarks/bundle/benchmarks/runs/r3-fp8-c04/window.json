@@ -1,0 +1,106 @@
+{
+ "window": {
+  "start": 1797913601.5119421,
+  "end": 1797913718.0,
+  "seconds": 117,
+  "scrape_interval_s": 15
+ },
+ "results": {
+  "gpu_utilization_mean": {
+   "query": "avg_over_time(DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"dcgm-exporter\",node=\"ip-10-42-20-25.ec2.internal\"}[117s])",
+   "result": [
+    {
+     "metric": {
+      "DCGM_FI_SYSTEM_DRIVER_VERSION": "580.196.11",
+      "UUID": "GPU-cb4d0a6f-8e78-be89-c878-a293032ff624",
+      "app_kubernetes_io_name": "bench-fp8",
+      "container": "vllm",
+      "device": "nvidia0",
+      "gpu": "0",
+      "hostname": "ip-10-42-20-25.ec2.internal",
+      "instance": "10.42.30.65:9400",
+      "job": "dcgm-exporter",
+      "kueue_x_k8s_io_queue_name": "serving",
+      "modelName": "NVIDIA L4",
+      "namespace": "serving",
+      "node": "ip-10-42-20-25.ec2.internal",
+      "pci_bus_id": "00000000:31:00.0",
+      "pod": "bench-fp8-8595dc8cb8-lngzr"
+     },
+     "value": [
+      1797913718,
+      "1"
+     ]
+    }
+   ]
+  },
+  "gpu_utilization_max": {
+   "query": "max_over_time(DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"dcgm-exporter\",node=\"ip-10-42-20-25.ec2.internal\"}[117s])",
+   "result": [
+    {
+     "metric": {
+      "DCGM_FI_SYSTEM_DRIVER_VERSION": "580.196.11",
+      "UUID": "GPU-cb4d0a6f-8e78-be89-c878-a293032ff624",
+      "app_kubernetes_io_name": "bench-fp8",
+      "container": "vllm",
+      "device": "nvidia0",
+      "gpu": "0",
+      "hostname": "ip-10-42-20-25.ec2.internal",
+      "instance": "10.42.30.65:9400",
+      "job": "dcgm-exporter",
+      "kueue_x_k8s_io_queue_name": "serving",
+      "modelName": "NVIDIA L4",
+      "namespace": "serving",
+      "node": "ip-10-42-20-25.ec2.internal",
+      "pci_bus_id": "00000000:31:00.0",
+      "pod": "bench-fp8-8595dc8cb8-lngzr"
+     },
+     "value": [
+      1797913718,
+      "1"
+     ]
+    }
+   ]
+  },
+  "gpu_memory_used_max": {
+   "query": "max_over_time(DCGM_FI_DEV_FB_USED_BYTES{job=\"dcgm-exporter\",node=\"ip-10-42-20-25.ec2.internal\"}[117s])",
+   "result": [
+    {
+     "metric": {
+      "DCGM_FI_SYSTEM_DRIVER_VERSION": "580.196.11",
+      "UUID": "GPU-cb4d0a6f-8e78-be89-c878-a293032ff624",
+      "app_kubernetes_io_name": "bench-fp8",
+      "container": "vllm",
+      "device": "nvidia0",
+      "gpu": "0",
+      "hostname": "ip-10-42-20-25.ec2.internal",
+      "instance": "10.42.30.65:9400",
+      "job": "dcgm-exporter",
+      "kueue_x_k8s_io_queue_name": "serving",
+      "modelName": "NVIDIA L4",
+      "namespace": "serving",
+      "node": "ip-10-42-20-25.ec2.internal",
+      "pci_bus_id": "00000000:31:00.0",
+      "pod": "bench-fp8-8595dc8cb8-lngzr"
+     },
+     "value": [
+      1797913718,
+      "20552089600"
+     ]
+    }
+   ]
+  },
+  "client_cpu_cores": {
+   "query": "sum(rate(container_cpu_usage_seconds_total{namespace=\"serving\",pod=~\"bench-r3-fp8-c04-.*\",container=\"bench\"}[117s]))",
+   "result": [
+    {
+     "metric": {},
+     "value": [
+      1797913718,
+      "0.015371926636217831"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,186 @@
+# Benchmark servers: the reference model in BF16 and FP8, one GPU each.
+# Identical apart from the model; the image is pinned by digest and each model by revision.
+# The run script reads these arguments back from the cluster into every run's manifest.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bench-bf16
+  namespace: serving
+  labels:
+    app.kubernetes.io/name: bench-bf16
+    atlas.dev/role: benchmark-server
+    kueue.x-k8s.io/queue-name: serving
+    kueue.x-k8s.io/priority-class: serving-high
+spec:
+  replicas: 1
+  # Image pull (10 GB), model download (up to 16.4 GB) and load exceed the 10-minute default; at that deadline
+  # `rollout status` reports failure although the pod is still starting (2026-12-21 22:32 UTC session).
+  progressDeadlineSeconds: 3600
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bench-bf16
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bench-bf16
+        atlas.dev/role: benchmark-server
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: /metrics
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+          command: [vllm, serve]
+          args:
+            - Qwen/Qwen3-8B
+            - --revision=b968826d9c46dd6066d109eabc6255188de91218
+            - --served-model-name=qwen3-8b
+            - --max-model-len=4096
+            - --gpu-memory-utilization=0.90
+            - --port=8000
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: 1
+            limits:
+              memory: 13Gi # 16 GiB node; the 16.4 GB BF16 weights are memory-mapped, not held in RAM
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /root/.cache/huggingface
+            - name: dshm
+              mountPath: /dev/shm
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+            failureThreshold: 120 # image pull and a 16 GB download happen first
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+      volumes:
+        - name: hf-cache
+          emptyDir:
+            sizeLimit: 40Gi
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bench-bf16
+  namespace: serving
+  labels:
+    app.kubernetes.io/name: bench-bf16
+spec:
+  selector:
+    app.kubernetes.io/name: bench-bf16
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bench-fp8
+  namespace: serving
+  labels:
+    app.kubernetes.io/name: bench-fp8
+    atlas.dev/role: benchmark-server
+    kueue.x-k8s.io/queue-name: serving
+    kueue.x-k8s.io/priority-class: serving-high
+spec:
+  replicas: 1
+  # Image pull (10 GB), model download (up to 16.4 GB) and load exceed the 10-minute default; at that deadline
+  # `rollout status` reports failure although the pod is still starting (2026-12-21 22:32 UTC session).
+  progressDeadlineSeconds: 3600
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bench-fp8
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bench-fp8
+        atlas.dev/role: benchmark-server
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: /metrics
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+          command: [vllm, serve]
+          args:
+            - Qwen/Qwen3-8B-FP8
+            - --revision=220b46e3b2180893580a4454f21f22d3ebb187d3
+            - --served-model-name=qwen3-8b-fp8
+            - --max-model-len=4096
+            - --gpu-memory-utilization=0.90
+            - --port=8000
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: 1
+            limits:
+              memory: 13Gi # 16 GiB node; the 16.4 GB BF16 weights are memory-mapped, not held in RAM
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /root/.cache/huggingface
+            - name: dshm
+              mountPath: /dev/shm
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+            failureThreshold: 120 # image pull and a 16 GB download happen first
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+      volumes:
+        - name: hf-cache
+          emptyDir:
+            sizeLimit: 40Gi
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bench-fp8
+  namespace: serving
+  labels:
+    app.kubernetes.io/name: bench-fp8
+spec:
+  selector:
+    app.kubernetes.io/name: bench-fp8
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

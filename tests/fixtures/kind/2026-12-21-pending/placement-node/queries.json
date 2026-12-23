@@ -1,0 +1,16 @@
+{
+ "DCGM_FI_DEV_BOARD_POWER_WATTS{job=\"dcgm-exporter\"}": [],
+ "DCGM_FI_DEV_FB_USED_BYTES{job=\"dcgm-exporter\"}": [],
+ "DCGM_FI_DEV_FB_USED_BYTES{job=\"dcgm-exporter\"} + DCGM_FI_DEV_FB_FREE_BYTES{job=\"dcgm-exporter\"}": [],
+ "DCGM_FI_DEV_GPU_TEMP_CELSIUS{job=\"dcgm-exporter\"}": [],
+ "DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"dcgm-exporter\"}": [],
+ "histogram_quantile(0.5, sum by (namespace, app_kubernetes_io_name, le) (rate(vllm:inter_token_latency_seconds_bucket{job=\"kubernetes-pods\"}[5m])))": [],
+ "histogram_quantile(0.5, sum by (namespace, app_kubernetes_io_name, le) (rate(vllm:time_to_first_token_seconds_bucket{job=\"kubernetes-pods\"}[5m])))": [],
+ "histogram_quantile(0.95, sum by (namespace, app_kubernetes_io_name, le) (rate(vllm:inter_token_latency_seconds_bucket{job=\"kubernetes-pods\"}[5m])))": [],
+ "histogram_quantile(0.95, sum by (namespace, app_kubernetes_io_name, le) (rate(vllm:time_to_first_token_seconds_bucket{job=\"kubernetes-pods\"}[5m])))": [],
+ "max by (namespace, app_kubernetes_io_name) (timestamp(vllm:num_requests_waiting{job=\"kubernetes-pods\"}))": [],
+ "max by (namespace, app_kubernetes_io_name) (vllm:kv_cache_usage_perc{job=\"kubernetes-pods\"})": [],
+ "sum by (namespace, app_kubernetes_io_name) (rate(vllm:generation_tokens_total{job=\"kubernetes-pods\"}[5m]))": [],
+ "sum by (namespace, app_kubernetes_io_name) (vllm:num_requests_waiting{job=\"kubernetes-pods\"})": [],
+ "timestamp(DCGM_FI_DEV_GPU_TEMP_CELSIUS{job=\"dcgm-exporter\"})": []
+}

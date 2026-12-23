@@ -1,0 +1,4453 @@
+[
+ {
+  "metadata": {
+   "annotations": {
+    "kueue.x-k8s.io/workload": "job-quota-1-4008e"
+   },
+   "creationTimestamp": "2026-12-21T03:21:35Z",
+   "finalizers": [
+    "batch.kubernetes.io/job-tracking"
+   ],
+   "generateName": "quota-1-",
+   "generation": 1,
+   "labels": {
+    "batch.kubernetes.io/controller-uid": "a27fc819-f884-426e-af0b-563514446750",
+    "batch.kubernetes.io/job-name": "quota-1",
+    "controller-uid": "a27fc819-f884-426e-af0b-563514446750",
+    "job-name": "quota-1",
+    "kueue.x-k8s.io/cluster-queue-name": "batch",
+    "kueue.x-k8s.io/local-queue-name": "batch",
+    "kueue.x-k8s.io/podset": "main"
+   },
+   "name": "quota-1-4jwcr",
+   "namespace": "batch",
+   "ownerReferences": [
+    {
+     "apiVersion": "batch/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "Job",
+     "name": "quota-1",
+     "uid": "a27fc819-f884-426e-af0b-563514446750"
+    }
+   ],
+   "resourceVersion": "90221",
+   "uid": "aade261b-8b19-4a8a-8158-bbda1f7c22c4"
+  },
+  "spec": {
+   "containers": [
+    {
+     "command": [
+      "sleep",
+      "3600"
+     ],
+     "image": "busybox:1.37",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "sleep",
+     "resources": {
+      "limits": {
+       "memory": "16Mi",
+       "nvidia.com/gpu": "1"
+      },
+      "requests": {
+       "cpu": "10m",
+       "memory": "16Mi",
+       "nvidia.com/gpu": "1"
+      }
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-p75gf",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-worker2",
+   "nodeSelector": {
+    "node.kubernetes.io/instance-type": "g6.xlarge"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Never",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "default",
+   "serviceAccountName": "default",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoSchedule",
+     "key": "nvidia.com/gpu",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "10m",
+    "memory": "16Mi",
+    "nvidia.com/gpu": "1"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:36Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:35Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:36Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:36Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:35Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.4",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.1.17",
+   "podIPs": [
+    {
+     "ip": "10.244.1.17"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "limits": {
+     "memory": "16Mi",
+     "nvidia.com/gpu": "1"
+    },
+    "requests": {
+     "cpu": "10m",
+     "memory": "16Mi",
+     "nvidia.com/gpu": "1"
+    }
+   },
+   "startTime": "2026-12-21T03:21:35Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "kueue.x-k8s.io/workload": "job-quota-2-1d488"
+   },
+   "creationTimestamp": "2026-12-21T03:21:35Z",
+   "finalizers": [
+    "batch.kubernetes.io/job-tracking"
+   ],
+   "generateName": "quota-2-",
+   "generation": 1,
+   "labels": {
+    "batch.kubernetes.io/controller-uid": "f2810077-2e7f-40d6-ad40-2ea1dbe7911b",
+    "batch.kubernetes.io/job-name": "quota-2",
+    "controller-uid": "f2810077-2e7f-40d6-ad40-2ea1dbe7911b",
+    "job-name": "quota-2",
+    "kueue.x-k8s.io/cluster-queue-name": "batch",
+    "kueue.x-k8s.io/local-queue-name": "batch",
+    "kueue.x-k8s.io/podset": "main"
+   },
+   "name": "quota-2-8rtb8",
+   "namespace": "batch",
+   "ownerReferences": [
+    {
+     "apiVersion": "batch/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "Job",
+     "name": "quota-2",
+     "uid": "f2810077-2e7f-40d6-ad40-2ea1dbe7911b"
+    }
+   ],
+   "resourceVersion": "90220",
+   "uid": "1421d3b8-b5c8-4a7f-ba21-51681370b19d"
+  },
+  "spec": {
+   "containers": [
+    {
+     "command": [
+      "sleep",
+      "3600"
+     ],
+     "image": "busybox:1.37",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "sleep",
+     "resources": {
+      "limits": {
+       "memory": "16Mi",
+       "nvidia.com/gpu": "1"
+      },
+      "requests": {
+       "cpu": "10m",
+       "memory": "16Mi",
+       "nvidia.com/gpu": "1"
+      }
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-26hzw",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-worker2",
+   "nodeSelector": {
+    "node.kubernetes.io/instance-type": "g6.xlarge"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Never",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "default",
+   "serviceAccountName": "default",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoSchedule",
+     "key": "nvidia.com/gpu",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "10m",
+    "memory": "16Mi",
+    "nvidia.com/gpu": "1"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:36Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:35Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:36Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:36Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-21T03:21:35Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.4",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.1.18",
+   "podIPs": [
+    {
+     "ip": "10.244.1.18"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "limits": {
+     "memory": "16Mi",
+     "nvidia.com/gpu": "1"
+    },
+    "requests": {
+     "cpu": "10m",
+     "memory": "16Mi",
+     "nvidia.com/gpu": "1"
+    }
+   },
+   "startTime": "2026-12-21T03:21:35Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:52Z",
+   "generateName": "coredns-589f44dc88-",
+   "generation": 1,
+   "labels": {
+    "k8s-app": "kube-dns",
+    "pod-template-hash": "589f44dc88"
+   },
+   "name": "coredns-589f44dc88-56lrb",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "ReplicaSet",
+     "name": "coredns-589f44dc88",
+     "uid": "ba423b12-491a-4ba6-b8fa-543eabf84016"
+    }
+   ],
+   "resourceVersion": "606",
+   "uid": "01255a7b-c97c-4688-aaa6-6b701a5b823b"
+  },
+  "spec": {
+   "affinity": {
+    "podAntiAffinity": {
+     "preferredDuringSchedulingIgnoredDuringExecution": [
+      {
+       "podAffinityTerm": {
+        "labelSelector": {
+         "matchExpressions": [
+          {
+           "key": "k8s-app",
+           "operator": "In",
+           "values": [
+            "kube-dns"
+           ]
+          }
+         ]
+        },
+        "topologyKey": "kubernetes.io/hostname"
+       },
+       "weight": 100
+      }
+     ]
+    }
+   },
+   "containers": [
+    {
+     "args": [
+      "-conf",
+      "/etc/coredns/Corefile"
+     ],
+     "image": "registry.k8s.io/coredns/coredns:v1.14.2",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 5,
+      "httpGet": {
+       "path": "/health",
+       "port": "liveness-probe",
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 60,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "name": "coredns",
+     "ports": [
+      {
+       "containerPort": 53,
+       "name": "dns",
+       "protocol": "UDP"
+      },
+      {
+       "containerPort": 53,
+       "name": "dns-tcp",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 9153,
+       "name": "metrics",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 8080,
+       "name": "liveness-probe",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 8181,
+       "name": "readiness-probe",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/ready",
+       "port": "readiness-probe",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 1
+     },
+     "resources": {
+      "limits": {
+       "memory": "170Mi"
+      },
+      "requests": {
+       "cpu": "100m",
+       "memory": "70Mi"
+      }
+     },
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "add": [
+        "NET_BIND_SERVICE"
+       ],
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/coredns",
+       "name": "config-volume",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-9wqpx",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "Default",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-control-plane",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000000000,
+   "priorityClassName": "system-cluster-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "coredns",
+   "serviceAccountName": "coredns",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "key": "CriticalAddonsOnly",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node-role.kubernetes.io/control-plane"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "100m",
+    "memory": "70Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:04Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:04Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.0.4",
+   "podIPs": [
+    {
+     "ip": "10.244.0.4"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "limits": {
+     "memory": "170Mi"
+    },
+    "requests": {
+     "cpu": "79m",
+     "memory": "70Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:39:03Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:52Z",
+   "generateName": "coredns-589f44dc88-",
+   "generation": 1,
+   "labels": {
+    "k8s-app": "kube-dns",
+    "pod-template-hash": "589f44dc88"
+   },
+   "name": "coredns-589f44dc88-kzpkl",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "ReplicaSet",
+     "name": "coredns-589f44dc88",
+     "uid": "ba423b12-491a-4ba6-b8fa-543eabf84016"
+    }
+   ],
+   "resourceVersion": "605",
+   "uid": "3c0505ea-d870-4edd-8f9c-d4e13c6f752e"
+  },
+  "spec": {
+   "affinity": {
+    "podAntiAffinity": {
+     "preferredDuringSchedulingIgnoredDuringExecution": [
+      {
+       "podAffinityTerm": {
+        "labelSelector": {
+         "matchExpressions": [
+          {
+           "key": "k8s-app",
+           "operator": "In",
+           "values": [
+            "kube-dns"
+           ]
+          }
+         ]
+        },
+        "topologyKey": "kubernetes.io/hostname"
+       },
+       "weight": 100
+      }
+     ]
+    }
+   },
+   "containers": [
+    {
+     "args": [
+      "-conf",
+      "/etc/coredns/Corefile"
+     ],
+     "image": "registry.k8s.io/coredns/coredns:v1.14.2",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 5,
+      "httpGet": {
+       "path": "/health",
+       "port": "liveness-probe",
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 60,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "name": "coredns",
+     "ports": [
+      {
+       "containerPort": 53,
+       "name": "dns",
+       "protocol": "UDP"
+      },
+      {
+       "containerPort": 53,
+       "name": "dns-tcp",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 9153,
+       "name": "metrics",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 8080,
+       "name": "liveness-probe",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 8181,
+       "name": "readiness-probe",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/ready",
+       "port": "readiness-probe",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 1
+     },
+     "resources": {
+      "limits": {
+       "memory": "170Mi"
+      },
+      "requests": {
+       "cpu": "100m",
+       "memory": "70Mi"
+      }
+     },
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "add": [
+        "NET_BIND_SERVICE"
+       ],
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/coredns",
+       "name": "config-volume",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-r9qz8",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "Default",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-control-plane",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000000000,
+   "priorityClassName": "system-cluster-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "coredns",
+   "serviceAccountName": "coredns",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "key": "CriticalAddonsOnly",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node-role.kubernetes.io/control-plane"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "100m",
+    "memory": "70Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:04Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:04Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.0.2",
+   "podIPs": [
+    {
+     "ip": "10.244.0.2"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "limits": {
+     "memory": "170Mi"
+    },
+    "requests": {
+     "cpu": "79m",
+     "memory": "70Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:39:03Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "kubeadm.kubernetes.io/etcd.advertise-client-urls": "https://172.18.0.2:2379",
+    "kubernetes.io/config.hash": "7a6ebcda6eea3d802663c939719db9ae",
+    "kubernetes.io/config.mirror": "7a6ebcda6eea3d802663c939719db9ae",
+    "kubernetes.io/config.seen": "2026-12-20T15:38:44.012302676Z",
+    "kubernetes.io/config.source": "file"
+   },
+   "creationTimestamp": "2026-12-20T15:38:44Z",
+   "generation": 1,
+   "labels": {
+    "component": "etcd",
+    "tier": "control-plane"
+   },
+   "name": "etcd-atlas-control-plane",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "v1",
+     "controller": true,
+     "kind": "Node",
+     "name": "atlas-control-plane",
+     "uid": "9c537719-7668-4e7f-9c70-6229124abc3e"
+    }
+   ],
+   "resourceVersion": "514",
+   "uid": "4b996e2a-1af4-45a2-a54a-b02ca539d759"
+  },
+  "spec": {
+   "containers": [
+    {
+     "command": [
+      "etcd",
+      "--advertise-client-urls=https://172.18.0.2:2379",
+      "--cert-file=/etc/kubernetes/pki/etcd/server.crt",
+      "--client-cert-auth=true",
+      "--data-dir=/var/lib/etcd",
+      "--feature-gates=InitialCorruptCheck=true",
+      "--initial-advertise-peer-urls=https://172.18.0.2:2380",
+      "--initial-cluster=atlas-control-plane=https://172.18.0.2:2380",
+      "--key-file=/etc/kubernetes/pki/etcd/server.key",
+      "--listen-client-urls=https://127.0.0.1:2379,https://172.18.0.2:2379",
+      "--listen-metrics-urls=http://127.0.0.1:2381",
+      "--listen-peer-urls=https://172.18.0.2:2380",
+      "--name=atlas-control-plane",
+      "--peer-cert-file=/etc/kubernetes/pki/etcd/peer.crt",
+      "--peer-client-cert-auth=true",
+      "--peer-key-file=/etc/kubernetes/pki/etcd/peer.key",
+      "--peer-trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt",
+      "--snapshot-count=10000",
+      "--trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt",
+      "--watch-progress-notify-interval=5s"
+     ],
+     "image": "registry.k8s.io/etcd:3.6.8-0",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 8,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/livez",
+       "port": "probe-port",
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "name": "etcd",
+     "ports": [
+      {
+       "containerPort": 2381,
+       "hostPort": 2381,
+       "name": "probe-port",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/readyz",
+       "port": "probe-port",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 1,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "resources": {
+      "requests": {
+       "cpu": "100m",
+       "memory": "100Mi"
+      }
+     },
+     "startupProbe": {
+      "failureThreshold": 24,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/readyz",
+       "port": "probe-port",
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/var/lib/etcd",
+       "name": "etcd-data"
+      },
+      {
+       "mountPath": "/etc/kubernetes/pki/etcd",
+       "name": "etcd-certs"
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-control-plane",
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "seccompProfile": {
+     "type": "RuntimeDefault"
+    }
+   },
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoExecute",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "100m",
+    "memory": "100Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "phase": "Running",
+   "podIP": "172.18.0.2",
+   "podIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "requests": {
+     "cpu": "100m",
+     "memory": "100Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:38:44Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:52Z",
+   "generateName": "kindnet-",
+   "generation": 1,
+   "labels": {
+    "app": "kindnet",
+    "controller-revision-hash": "58b56bfcc6",
+    "k8s-app": "kindnet",
+    "pod-template-generation": "1",
+    "tier": "node"
+   },
+   "name": "kindnet-fvv8v",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "kindnet",
+     "uid": "a9c6b912-40b5-413c-83ae-cc687be9dba6"
+    }
+   ],
+   "resourceVersion": "1054",
+   "uid": "cab27bf5-27ff-465e-a314-b8e5f132598e"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-control-plane"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "containers": [
+    {
+     "env": [
+      {
+       "name": "HOST_IP",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "status.hostIP"
+        }
+       }
+      },
+      {
+       "name": "POD_IP",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "status.podIP"
+        }
+       }
+      },
+      {
+       "name": "POD_SUBNET",
+       "value": "<redacted>"
+      },
+      {
+       "name": "CONTROL_PLANE_ENDPOINT",
+       "value": "<redacted>"
+      }
+     ],
+     "image": "docker.io/kindest/kindnetd:v20260528-9350166c",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "kindnet-cni",
+     "resources": {
+      "limits": {
+       "cpu": "100m",
+       "memory": "50Mi"
+      },
+      "requests": {
+       "cpu": "100m",
+       "memory": "50Mi"
+      }
+     },
+     "securityContext": {
+      "capabilities": {
+       "add": [
+        "NET_RAW",
+        "NET_ADMIN"
+       ]
+      },
+      "privileged": false
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/cni/net.d",
+       "name": "cni-cfg"
+      },
+      {
+       "mountPath": "/run/xtables.lock",
+       "name": "xtables-lock"
+      },
+      {
+       "mountPath": "/lib/modules",
+       "name": "lib-modules",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/nri",
+       "name": "nri-plugin"
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-xs9jw",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-control-plane",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "kindnet",
+   "serviceAccountName": "kindnet",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "100m",
+    "memory": "50Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.2",
+   "podIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "qosClass": "Guaranteed",
+   "resources": {
+    "limits": {
+     "cpu": "100m",
+     "memory": "50Mi"
+    },
+    "requests": {
+     "cpu": "79m",
+     "memory": "50Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:38:52Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:56Z",
+   "generateName": "kindnet-",
+   "generation": 1,
+   "labels": {
+    "app": "kindnet",
+    "controller-revision-hash": "58b56bfcc6",
+    "k8s-app": "kindnet",
+    "pod-template-generation": "1",
+    "tier": "node"
+   },
+   "name": "kindnet-ljn7h",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "kindnet",
+     "uid": "a9c6b912-40b5-413c-83ae-cc687be9dba6"
+    }
+   ],
+   "resourceVersion": "1086",
+   "uid": "35a94d33-8949-4460-9779-2a111bd0bcb3"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-worker2"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "containers": [
+    {
+     "env": [
+      {
+       "name": "HOST_IP",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "status.hostIP"
+        }
+       }
+      },
+      {
+       "name": "POD_IP",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "status.podIP"
+        }
+       }
+      },
+      {
+       "name": "POD_SUBNET",
+       "value": "<redacted>"
+      },
+      {
+       "name": "CONTROL_PLANE_ENDPOINT",
+       "value": "<redacted>"
+      }
+     ],
+     "image": "docker.io/kindest/kindnetd:v20260528-9350166c",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "kindnet-cni",
+     "resources": {
+      "limits": {
+       "cpu": "100m",
+       "memory": "50Mi"
+      },
+      "requests": {
+       "cpu": "100m",
+       "memory": "50Mi"
+      }
+     },
+     "securityContext": {
+      "capabilities": {
+       "add": [
+        "NET_RAW",
+        "NET_ADMIN"
+       ]
+      },
+      "privileged": false
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/cni/net.d",
+       "name": "cni-cfg"
+      },
+      {
+       "mountPath": "/run/xtables.lock",
+       "name": "xtables-lock"
+      },
+      {
+       "mountPath": "/lib/modules",
+       "name": "lib-modules",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/nri",
+       "name": "nri-plugin"
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-d2mzb",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-worker2",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "kindnet",
+   "serviceAccountName": "kindnet",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "100m",
+    "memory": "50Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.4",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.4",
+   "podIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "qosClass": "Guaranteed",
+   "resources": {
+    "limits": {
+     "cpu": "100m",
+     "memory": "50Mi"
+    },
+    "requests": {
+     "cpu": "79m",
+     "memory": "50Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:38:56Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:56Z",
+   "generateName": "kindnet-",
+   "generation": 1,
+   "labels": {
+    "app": "kindnet",
+    "controller-revision-hash": "58b56bfcc6",
+    "k8s-app": "kindnet",
+    "pod-template-generation": "1",
+    "tier": "node"
+   },
+   "name": "kindnet-rvsk5",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "kindnet",
+     "uid": "a9c6b912-40b5-413c-83ae-cc687be9dba6"
+    }
+   ],
+   "resourceVersion": "1064",
+   "uid": "ea1cf598-65d9-4799-9d0d-311ad1f7e18c"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-worker"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "containers": [
+    {
+     "env": [
+      {
+       "name": "HOST_IP",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "status.hostIP"
+        }
+       }
+      },
+      {
+       "name": "POD_IP",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "status.podIP"
+        }
+       }
+      },
+      {
+       "name": "POD_SUBNET",
+       "value": "<redacted>"
+      },
+      {
+       "name": "CONTROL_PLANE_ENDPOINT",
+       "value": "<redacted>"
+      }
+     ],
+     "image": "docker.io/kindest/kindnetd:v20260528-9350166c",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "kindnet-cni",
+     "resources": {
+      "limits": {
+       "cpu": "100m",
+       "memory": "50Mi"
+      },
+      "requests": {
+       "cpu": "100m",
+       "memory": "50Mi"
+      }
+     },
+     "securityContext": {
+      "capabilities": {
+       "add": [
+        "NET_RAW",
+        "NET_ADMIN"
+       ]
+      },
+      "privileged": false
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/cni/net.d",
+       "name": "cni-cfg"
+      },
+      {
+       "mountPath": "/run/xtables.lock",
+       "name": "xtables-lock"
+      },
+      {
+       "mountPath": "/lib/modules",
+       "name": "lib-modules",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/nri",
+       "name": "nri-plugin"
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-lt26r",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-worker",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "kindnet",
+   "serviceAccountName": "kindnet",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "100m",
+    "memory": "50Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.3",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.3",
+   "podIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "qosClass": "Guaranteed",
+   "resources": {
+    "limits": {
+     "cpu": "100m",
+     "memory": "50Mi"
+    },
+    "requests": {
+     "cpu": "79m",
+     "memory": "50Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:38:56Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint": "172.18.0.2:6443",
+    "kubernetes.io/config.hash": "853b6b779a0c2d3d70698ddf6c3b4c29",
+    "kubernetes.io/config.mirror": "853b6b779a0c2d3d70698ddf6c3b4c29",
+    "kubernetes.io/config.seen": "2026-12-20T15:38:44.012304510Z",
+    "kubernetes.io/config.source": "file"
+   },
+   "creationTimestamp": "2026-12-20T15:38:44Z",
+   "generation": 1,
+   "labels": {
+    "component": "kube-apiserver",
+    "tier": "control-plane"
+   },
+   "name": "kube-apiserver-atlas-control-plane",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "v1",
+     "controller": true,
+     "kind": "Node",
+     "name": "atlas-control-plane",
+     "uid": "9c537719-7668-4e7f-9c70-6229124abc3e"
+    }
+   ],
+   "resourceVersion": "510",
+   "uid": "152a1fd5-e3de-4d5d-8332-80d55932efba"
+  },
+  "spec": {
+   "containers": [
+    {
+     "command": [
+      "kube-apiserver",
+      "--advertise-address=172.18.0.2",
+      "--allow-privileged=true",
+      "--authorization-mode=Node,RBAC",
+      "--client-ca-file=/etc/kubernetes/pki/ca.crt",
+      "--enable-admission-plugins=NodeRestriction",
+      "--enable-bootstrap-token-auth=true",
+      "--etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt",
+      "--etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt",
+      "--etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key",
+      "--etcd-servers=https://127.0.0.1:2379",
+      "--kubelet-client-certificate=/etc/kubernetes/pki/apiserver-kubelet-client.crt",
+      "--kubelet-client-key=/etc/kubernetes/pki/apiserver-kubelet-client.key",
+      "--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname",
+      "--proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt",
+      "--proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key",
+      "--requestheader-allowed-names=front-proxy-client",
+      "--requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt",
+      "--requestheader-extra-headers-prefix=X-Remote-Extra-",
+      "--requestheader-group-headers=X-Remote-Group",
+      "--requestheader-username-headers=X-Remote-User",
+      "--secure-port=6443",
+      "--service-account-issuer=https://kubernetes.default.svc.cluster.local",
+      "--service-account-key-file=/etc/kubernetes/pki/sa.pub",
+      "--service-account-signing-key-file=/etc/kubernetes/pki/sa.key",
+      "--service-cluster-ip-range=10.96.0.0/16",
+      "--tls-cert-file=/etc/kubernetes/pki/apiserver.crt",
+      "--tls-private-key-file=/etc/kubernetes/pki/apiserver.key",
+      "--runtime-config="
+     ],
+     "image": "registry.k8s.io/kube-apiserver:v1.36.1",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 8,
+      "httpGet": {
+       "host": "172.18.0.2",
+       "path": "/livez",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "name": "kube-apiserver",
+     "ports": [
+      {
+       "containerPort": 6443,
+       "hostPort": 6443,
+       "name": "probe-port",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "host": "172.18.0.2",
+       "path": "/readyz",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "periodSeconds": 1,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "resources": {
+      "requests": {
+       "cpu": "250m"
+      }
+     },
+     "startupProbe": {
+      "failureThreshold": 24,
+      "httpGet": {
+       "host": "172.18.0.2",
+       "path": "/livez",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/ssl/certs",
+       "name": "ca-certs",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/etc/ca-certificates",
+       "name": "etc-ca-certificates",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/etc/kubernetes/pki",
+       "name": "k8s-certs",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/usr/local/share/ca-certificates",
+       "name": "usr-local-share-ca-certificates",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/usr/share/ca-certificates",
+       "name": "usr-share-ca-certificates",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-control-plane",
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "seccompProfile": {
+     "type": "RuntimeDefault"
+    }
+   },
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoExecute",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "250m"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "phase": "Running",
+   "podIP": "172.18.0.2",
+   "podIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "requests": {
+     "cpu": "250m"
+    }
+   },
+   "startTime": "2026-12-20T15:38:44Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "kubernetes.io/config.hash": "6bcdb177e6f356c3616962847d4fa98c",
+    "kubernetes.io/config.mirror": "6bcdb177e6f356c3616962847d4fa98c",
+    "kubernetes.io/config.seen": "2026-12-20T15:38:44.012304926Z",
+    "kubernetes.io/config.source": "file"
+   },
+   "creationTimestamp": "2026-12-20T15:38:44Z",
+   "generation": 1,
+   "labels": {
+    "component": "kube-controller-manager",
+    "tier": "control-plane"
+   },
+   "name": "kube-controller-manager-atlas-control-plane",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "v1",
+     "controller": true,
+     "kind": "Node",
+     "name": "atlas-control-plane",
+     "uid": "9c537719-7668-4e7f-9c70-6229124abc3e"
+    }
+   ],
+   "resourceVersion": "509",
+   "uid": "b7e300a8-64d1-4254-a7d1-9f99c69c2a4d"
+  },
+  "spec": {
+   "containers": [
+    {
+     "command": [
+      "kube-controller-manager",
+      "--allocate-node-cidrs=true",
+      "--authentication-kubeconfig=/etc/kubernetes/controller-manager.conf",
+      "--authorization-kubeconfig=/etc/kubernetes/controller-manager.conf",
+      "--bind-address=127.0.0.1",
+      "--client-ca-file=/etc/kubernetes/pki/ca.crt",
+      "--cluster-cidr=10.244.0.0/16",
+      "--cluster-name=atlas",
+      "--cluster-signing-cert-file=/etc/kubernetes/pki/ca.crt",
+      "--cluster-signing-key-file=/etc/kubernetes/pki/ca.key",
+      "--controllers=*,bootstrapsigner,tokencleaner",
+      "--kubeconfig=/etc/kubernetes/controller-manager.conf",
+      "--leader-elect=true",
+      "--requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt",
+      "--root-ca-file=/etc/kubernetes/pki/ca.crt",
+      "--service-account-private-key-file=/etc/kubernetes/pki/sa.key",
+      "--service-cluster-ip-range=10.96.0.0/16",
+      "--use-service-account-credentials=true",
+      "--enable-hostpath-provisioner=true"
+     ],
+     "image": "registry.k8s.io/kube-controller-manager:v1.36.1",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 8,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/healthz",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "name": "kube-controller-manager",
+     "ports": [
+      {
+       "containerPort": 10257,
+       "hostPort": 10257,
+       "name": "probe-port",
+       "protocol": "TCP"
+      }
+     ],
+     "resources": {
+      "requests": {
+       "cpu": "200m"
+      }
+     },
+     "startupProbe": {
+      "failureThreshold": 24,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/healthz",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/ssl/certs",
+       "name": "ca-certs",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/etc/ca-certificates",
+       "name": "etc-ca-certificates",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/etc/kubernetes/pki",
+       "name": "k8s-certs",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/etc/kubernetes/controller-manager.conf",
+       "name": "kubeconfig",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/usr/local/share/ca-certificates",
+       "name": "usr-local-share-ca-certificates",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/usr/share/ca-certificates",
+       "name": "usr-share-ca-certificates",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-control-plane",
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "seccompProfile": {
+     "type": "RuntimeDefault"
+    }
+   },
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoExecute",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "200m"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "phase": "Running",
+   "podIP": "172.18.0.2",
+   "podIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "requests": {
+     "cpu": "200m"
+    }
+   },
+   "startTime": "2026-12-20T15:38:44Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:52Z",
+   "generateName": "kube-proxy-",
+   "generation": 1,
+   "labels": {
+    "controller-revision-hash": "794fc6b47c",
+    "k8s-app": "kube-proxy",
+    "pod-template-generation": "1"
+   },
+   "name": "kube-proxy-59nvl",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "kube-proxy",
+     "uid": "9c244adb-0376-4fd1-8303-91723554a31f"
+    }
+   ],
+   "resourceVersion": "437",
+   "uid": "77fe4308-e051-4890-915f-9cab998dac08"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-control-plane"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "containers": [
+    {
+     "command": [
+      "/usr/local/bin/kube-proxy",
+      "--config=/var/lib/kube-proxy/config.conf",
+      "--hostname-override=$(NODE_NAME)"
+     ],
+     "env": [
+      {
+       "name": "NODE_NAME",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "spec.nodeName"
+        }
+       }
+      }
+     ],
+     "image": "registry.k8s.io/kube-proxy:v1.36.1",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "kube-proxy",
+     "resources": {},
+     "securityContext": {
+      "privileged": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/var/lib/kube-proxy",
+       "name": "kube-proxy"
+      },
+      {
+       "mountPath": "/run/xtables.lock",
+       "name": "xtables-lock"
+      },
+      {
+       "mountPath": "/lib/modules",
+       "name": "lib-modules",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-4pwdq",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-control-plane",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "kube-proxy",
+   "serviceAccountName": "kube-proxy",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:52Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.2",
+   "podIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "qosClass": "BestEffort",
+   "resources": {},
+   "startTime": "2026-12-20T15:38:52Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:56Z",
+   "generateName": "kube-proxy-",
+   "generation": 1,
+   "labels": {
+    "controller-revision-hash": "794fc6b47c",
+    "k8s-app": "kube-proxy",
+    "pod-template-generation": "1"
+   },
+   "name": "kube-proxy-gh6v8",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "kube-proxy",
+     "uid": "9c244adb-0376-4fd1-8303-91723554a31f"
+    }
+   ],
+   "resourceVersion": "526",
+   "uid": "f4caa02a-84d4-4093-8f8e-05b585da8650"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-worker2"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "containers": [
+    {
+     "command": [
+      "/usr/local/bin/kube-proxy",
+      "--config=/var/lib/kube-proxy/config.conf",
+      "--hostname-override=$(NODE_NAME)"
+     ],
+     "env": [
+      {
+       "name": "NODE_NAME",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "spec.nodeName"
+        }
+       }
+      }
+     ],
+     "image": "registry.k8s.io/kube-proxy:v1.36.1",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "kube-proxy",
+     "resources": {},
+     "securityContext": {
+      "privileged": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/var/lib/kube-proxy",
+       "name": "kube-proxy"
+      },
+      {
+       "mountPath": "/run/xtables.lock",
+       "name": "xtables-lock"
+      },
+      {
+       "mountPath": "/lib/modules",
+       "name": "lib-modules",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-l9vnn",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-worker2",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "kube-proxy",
+   "serviceAccountName": "kube-proxy",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.4",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.4",
+   "podIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "qosClass": "BestEffort",
+   "resources": {},
+   "startTime": "2026-12-20T15:38:56Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:56Z",
+   "generateName": "kube-proxy-",
+   "generation": 1,
+   "labels": {
+    "controller-revision-hash": "794fc6b47c",
+    "k8s-app": "kube-proxy",
+    "pod-template-generation": "1"
+   },
+   "name": "kube-proxy-wfxpz",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "kube-proxy",
+     "uid": "9c244adb-0376-4fd1-8303-91723554a31f"
+    }
+   ],
+   "resourceVersion": "532",
+   "uid": "cc6cc8eb-f695-43bb-a584-cfa61e18400d"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-worker"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "containers": [
+    {
+     "command": [
+      "/usr/local/bin/kube-proxy",
+      "--config=/var/lib/kube-proxy/config.conf",
+      "--hostname-override=$(NODE_NAME)"
+     ],
+     "env": [
+      {
+       "name": "NODE_NAME",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "spec.nodeName"
+        }
+       }
+      }
+     ],
+     "image": "registry.k8s.io/kube-proxy:v1.36.1",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "kube-proxy",
+     "resources": {},
+     "securityContext": {
+      "privileged": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/var/lib/kube-proxy",
+       "name": "kube-proxy"
+      },
+      {
+       "mountPath": "/run/xtables.lock",
+       "name": "xtables-lock"
+      },
+      {
+       "mountPath": "/lib/modules",
+       "name": "lib-modules",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-zw8hx",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-worker",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "kube-proxy",
+   "serviceAccountName": "kube-proxy",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:57Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.3",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.3",
+   "podIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "qosClass": "BestEffort",
+   "resources": {},
+   "startTime": "2026-12-20T15:38:56Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "kubernetes.io/config.hash": "83efdd6d2c8288fe4ca93ec10d5ef844",
+    "kubernetes.io/config.mirror": "83efdd6d2c8288fe4ca93ec10d5ef844",
+    "kubernetes.io/config.seen": "2026-12-20T15:38:40.416048008Z",
+    "kubernetes.io/config.source": "file"
+   },
+   "creationTimestamp": "2026-12-20T15:38:43Z",
+   "generation": 1,
+   "labels": {
+    "component": "kube-scheduler",
+    "tier": "control-plane"
+   },
+   "name": "kube-scheduler-atlas-control-plane",
+   "namespace": "kube-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "v1",
+     "controller": true,
+     "kind": "Node",
+     "name": "atlas-control-plane",
+     "uid": "9c537719-7668-4e7f-9c70-6229124abc3e"
+    }
+   ],
+   "resourceVersion": "508",
+   "uid": "c54df93f-12bc-4420-9808-1615ab0d5788"
+  },
+  "spec": {
+   "containers": [
+    {
+     "command": [
+      "kube-scheduler",
+      "--authentication-kubeconfig=/etc/kubernetes/scheduler.conf",
+      "--authorization-kubeconfig=/etc/kubernetes/scheduler.conf",
+      "--bind-address=127.0.0.1",
+      "--kubeconfig=/etc/kubernetes/scheduler.conf",
+      "--leader-elect=true"
+     ],
+     "image": "registry.k8s.io/kube-scheduler:v1.36.1",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 8,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/livez",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "name": "kube-scheduler",
+     "ports": [
+      {
+       "containerPort": 10259,
+       "hostPort": 10259,
+       "name": "probe-port",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/readyz",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "periodSeconds": 1,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "resources": {
+      "requests": {
+       "cpu": "100m"
+      }
+     },
+     "startupProbe": {
+      "failureThreshold": 24,
+      "httpGet": {
+       "host": "127.0.0.1",
+       "path": "/livez",
+       "port": "probe-port",
+       "scheme": "HTTPS"
+      },
+      "initialDelaySeconds": 10,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 15
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/kubernetes/scheduler.conf",
+       "name": "kubeconfig",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "nodeName": "atlas-control-plane",
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 2000001000,
+   "priorityClassName": "system-node-critical",
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "seccompProfile": {
+     "type": "RuntimeDefault"
+    }
+   },
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoExecute",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "100m"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:56Z",
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:38:44Z",
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "phase": "Running",
+   "podIP": "172.18.0.2",
+   "podIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "requests": {
+     "cpu": "100m"
+    }
+   },
+   "startTime": "2026-12-20T15:38:44Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "charts.kueue.x-k8s.io/config-checksum": "7c19560a48ea60b986ec835bd5aca0725c49ba0caacefe062e664b1ef31d1699",
+    "kubectl.kubernetes.io/default-container": "manager"
+   },
+   "creationTimestamp": "2026-12-20T15:39:46Z",
+   "generateName": "kueue-controller-manager-7c9484447d-",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/instance": "kueue",
+    "app.kubernetes.io/name": "kueue",
+    "control-plane": "controller-manager",
+    "pod-template-hash": "7c9484447d"
+   },
+   "name": "kueue-controller-manager-7c9484447d-99wtb",
+   "namespace": "kueue-system",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "ReplicaSet",
+     "name": "kueue-controller-manager-7c9484447d",
+     "uid": "133ba2ca-85ad-4859-b8e2-c37f58af729e"
+    }
+   ],
+   "resourceVersion": "1026",
+   "uid": "ea509de9-3ced-430c-8910-d0d8200713c9"
+  },
+  "spec": {
+   "containers": [
+    {
+     "args": [
+      "--config=/controller_manager_config.yaml",
+      "--zap-log-level=2"
+     ],
+     "command": [
+      "/manager"
+     ],
+     "image": "registry.k8s.io/kueue/kueue:v0.21.2",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/healthz",
+       "port": 8081,
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 15,
+      "periodSeconds": 20,
+      "successThreshold": 1,
+      "timeoutSeconds": 1
+     },
+     "name": "manager",
+     "ports": [
+      {
+       "containerPort": 8082,
+       "name": "visibility",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 9443,
+       "name": "webhook-server",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 8443,
+       "name": "metrics",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/readyz",
+       "port": 8081,
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 5,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 1
+     },
+     "resources": {
+      "limits": {
+       "cpu": "2",
+       "memory": "512Mi"
+      },
+      "requests": {
+       "cpu": "500m",
+       "memory": "512Mi"
+      }
+     },
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/tmp/k8s-webhook-server/serving-certs",
+       "name": "cert",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/visibility",
+       "name": "visibility"
+      },
+      {
+       "mountPath": "/visibility-certs",
+       "name": "visibility-certs",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/controller_manager_config.yaml",
+       "name": "manager-config",
+       "subPath": "controller_manager_config.yaml"
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-9xtqp",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-worker",
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "runAsNonRoot": true,
+    "seccompProfile": {
+     "type": "RuntimeDefault"
+    }
+   },
+   "serviceAccount": "kueue-controller-manager",
+   "serviceAccountName": "kueue-controller-manager",
+   "terminationGracePeriodSeconds": 10,
+   "tolerations": [
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "500m",
+    "memory": "512Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:47Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:46Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:40:02Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:40:02Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:46Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.3",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.2.4",
+   "podIPs": [
+    {
+     "ip": "10.244.2.4"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "limits": {
+     "cpu": "2",
+     "memory": "512Mi"
+    },
+    "requests": {
+     "cpu": "489m",
+     "memory": "512Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:39:46Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:38:52Z",
+   "generateName": "local-path-provisioner-855c7b7774-",
+   "generation": 1,
+   "labels": {
+    "app": "local-path-provisioner",
+    "pod-template-hash": "855c7b7774"
+   },
+   "name": "local-path-provisioner-855c7b7774-bfk9w",
+   "namespace": "local-path-storage",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "ReplicaSet",
+     "name": "local-path-provisioner-855c7b7774",
+     "uid": "84fc9955-cb8e-42f9-bf7b-57bcd6072b47"
+    }
+   ],
+   "resourceVersion": "577",
+   "uid": "bc114731-7f22-424c-9508-a8103c41d000"
+  },
+  "spec": {
+   "containers": [
+    {
+     "command": [
+      "local-path-provisioner",
+      "--debug",
+      "start",
+      "--helper-image",
+      "docker.io/kindest/local-path-helper:v20260131-7181c60a",
+      "--config",
+      "/etc/config/config.json"
+     ],
+     "env": [
+      {
+       "name": "POD_NAMESPACE",
+       "valueFrom": {
+        "fieldRef": {
+         "apiVersion": "v1",
+         "fieldPath": "metadata.namespace"
+        }
+       }
+      },
+      {
+       "name": "CONFIG_MOUNT_PATH",
+       "value": "<redacted>"
+      }
+     ],
+     "image": "docker.io/kindest/local-path-provisioner:v20260521-9fb22683",
+     "imagePullPolicy": "IfNotPresent",
+     "name": "local-path-provisioner",
+     "resources": {},
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/config/",
+       "name": "config-volume"
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-4l7h8",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-control-plane",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {},
+   "serviceAccount": "local-path-provisioner-service-account",
+   "serviceAccountName": "local-path-provisioner-service-account",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoSchedule",
+     "key": "node-role.kubernetes.io/control-plane",
+     "operator": "Equal"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node-role.kubernetes.io/master",
+     "operator": "Equal"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:03Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.2",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.2"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.0.3",
+   "podIPs": [
+    {
+     "ip": "10.244.0.3"
+    }
+   ],
+   "qosClass": "BestEffort",
+   "resources": {},
+   "startTime": "2026-12-20T15:39:03Z"
+  }
+ },
+ {
+  "metadata": {
+   "creationTimestamp": "2026-12-20T15:39:05Z",
+   "generateName": "prometheus-kube-state-metrics-5577f96d7c-",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "metrics",
+    "app.kubernetes.io/instance": "prometheus",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "kube-state-metrics",
+    "app.kubernetes.io/part-of": "kube-state-metrics",
+    "app.kubernetes.io/version": "2.21.0",
+    "pod-template-hash": "5577f96d7c"
+   },
+   "name": "prometheus-kube-state-metrics-5577f96d7c-q8f4z",
+   "namespace": "monitoring",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "ReplicaSet",
+     "name": "prometheus-kube-state-metrics-5577f96d7c",
+     "uid": "4e238141-795e-4f05-9dca-1f46d9c5af7d"
+    }
+   ],
+   "resourceVersion": "756",
+   "uid": "c07677be-1451-4051-b867-ef7346ac0818"
+  },
+  "spec": {
+   "automountServiceAccountToken": true,
+   "containers": [
+    {
+     "args": [
+      "--port=8080",
+      "--resources=certificatesigningrequests,configmaps,cronjobs,daemonsets,deployments,endpointslices,horizontalpodautoscalers,ingresses,jobs,leases,limitranges,mutatingwebhookconfigurations,namespaces,networkpolicies,nodes,persistentvolumeclaims,persistentvolumes,poddisruptionbudgets,pods,replicasets,replicationcontrollers,resourcequotas,secrets,services,statefulsets,storageclasses,validatingwebhookconfigurations,volumeattachments"
+     ],
+     "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/livez",
+       "port": "http",
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 5,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "name": "kube-state-metrics",
+     "ports": [
+      {
+       "containerPort": 8080,
+       "name": "http",
+       "protocol": "TCP"
+      },
+      {
+       "containerPort": 8081,
+       "name": "metrics",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/readyz",
+       "port": "metrics",
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 5,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "resources": {},
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-5nh8d",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-worker",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "fsGroup": 65534,
+    "runAsGroup": 65534,
+    "runAsNonRoot": true,
+    "runAsUser": 65534,
+    "seccompProfile": {
+     "type": "RuntimeDefault"
+    }
+   },
+   "serviceAccount": "prometheus-kube-state-metrics",
+   "serviceAccountName": "prometheus-kube-state-metrics",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:08Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:20Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:20Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.3",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.2.2",
+   "podIPs": [
+    {
+     "ip": "10.244.2.2"
+    }
+   ],
+   "qosClass": "BestEffort",
+   "resources": {},
+   "startTime": "2026-12-20T15:39:07Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "cluster-autoscaler.kubernetes.io/safe-to-evict": "true"
+   },
+   "creationTimestamp": "2026-12-20T15:39:07Z",
+   "generateName": "prometheus-prometheus-node-exporter-",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "metrics",
+    "app.kubernetes.io/instance": "prometheus",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "prometheus-node-exporter",
+    "app.kubernetes.io/part-of": "prometheus-node-exporter",
+    "app.kubernetes.io/version": "1.13.1",
+    "controller-revision-hash": "8559f85c9",
+    "pod-template-generation": "1"
+   },
+   "name": "prometheus-prometheus-node-exporter-84npq",
+   "namespace": "monitoring",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "prometheus-prometheus-node-exporter",
+     "uid": "3bafe185-d0b6-4729-bb4a-54790b33fff1"
+    }
+   ],
+   "resourceVersion": "714",
+   "uid": "f809e8e5-8cce-4fd3-81e1-3e7ea5e94287"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-worker2"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "automountServiceAccountToken": false,
+   "containers": [
+    {
+     "args": [
+      "--path.procfs=/host/proc",
+      "--path.sysfs=/host/sys",
+      "--path.rootfs=/host/root",
+      "--path.udev.data=/host/root/run/udev/data",
+      "--web.listen-address=[$(HOST_IP)]:9100",
+      "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
+      "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$"
+     ],
+     "env": [
+      {
+       "name": "HOST_IP",
+       "value": "<redacted>"
+      }
+     ],
+     "image": "quay.io/prometheus/node-exporter:v1.13.1",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/",
+       "port": "metrics",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "name": "node-exporter",
+     "ports": [
+      {
+       "containerPort": 9100,
+       "hostPort": 9100,
+       "name": "metrics",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/",
+       "port": "metrics",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "resources": {},
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true,
+      "seccompProfile": {
+       "type": "RuntimeDefault"
+      }
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/host/proc",
+       "name": "proc",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/host/sys",
+       "name": "sys",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/host/root",
+       "mountPropagation": "HostToContainer",
+       "name": "root",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "hostPID": true,
+   "nodeName": "atlas-worker2",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "fsGroup": 65534,
+    "runAsGroup": 65534,
+    "runAsNonRoot": true,
+    "runAsUser": 65534
+   },
+   "serviceAccount": "prometheus-prometheus-node-exporter",
+   "serviceAccountName": "prometheus-prometheus-node-exporter",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoSchedule",
+     "key": "nvidia.com/gpu",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:08Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:09Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:09Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.4",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.4",
+   "podIPs": [
+    {
+     "ip": "172.18.0.4"
+    }
+   ],
+   "qosClass": "BestEffort",
+   "resources": {},
+   "startTime": "2026-12-20T15:39:07Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "cluster-autoscaler.kubernetes.io/safe-to-evict": "true"
+   },
+   "creationTimestamp": "2026-12-20T15:39:07Z",
+   "generateName": "prometheus-prometheus-node-exporter-",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "metrics",
+    "app.kubernetes.io/instance": "prometheus",
+    "app.kubernetes.io/managed-by": "Helm",
+    "app.kubernetes.io/name": "prometheus-node-exporter",
+    "app.kubernetes.io/part-of": "prometheus-node-exporter",
+    "app.kubernetes.io/version": "1.13.1",
+    "controller-revision-hash": "8559f85c9",
+    "pod-template-generation": "1"
+   },
+   "name": "prometheus-prometheus-node-exporter-l6dsr",
+   "namespace": "monitoring",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "DaemonSet",
+     "name": "prometheus-prometheus-node-exporter",
+     "uid": "3bafe185-d0b6-4729-bb4a-54790b33fff1"
+    }
+   ],
+   "resourceVersion": "725",
+   "uid": "503d34d1-e58a-4092-a822-2479a5742387"
+  },
+  "spec": {
+   "affinity": {
+    "nodeAffinity": {
+     "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+       {
+        "matchFields": [
+         {
+          "key": "metadata.name",
+          "operator": "In",
+          "values": [
+           "atlas-worker"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "automountServiceAccountToken": false,
+   "containers": [
+    {
+     "args": [
+      "--path.procfs=/host/proc",
+      "--path.sysfs=/host/sys",
+      "--path.rootfs=/host/root",
+      "--path.udev.data=/host/root/run/udev/data",
+      "--web.listen-address=[$(HOST_IP)]:9100",
+      "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
+      "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$"
+     ],
+     "env": [
+      {
+       "name": "HOST_IP",
+       "value": "<redacted>"
+      }
+     ],
+     "image": "quay.io/prometheus/node-exporter:v1.13.1",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/",
+       "port": "metrics",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "name": "node-exporter",
+     "ports": [
+      {
+       "containerPort": 9100,
+       "hostPort": 9100,
+       "name": "metrics",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/",
+       "port": "metrics",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+     },
+     "resources": {},
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true,
+      "seccompProfile": {
+       "type": "RuntimeDefault"
+      }
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/host/proc",
+       "name": "proc",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/host/sys",
+       "name": "sys",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/host/root",
+       "mountPropagation": "HostToContainer",
+       "name": "root",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "hostNetwork": true,
+   "hostPID": true,
+   "nodeName": "atlas-worker",
+   "nodeSelector": {
+    "kubernetes.io/os": "linux"
+   },
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "fsGroup": 65534,
+    "runAsGroup": 65534,
+    "runAsNonRoot": true,
+    "runAsUser": 65534
+   },
+   "serviceAccount": "prometheus-prometheus-node-exporter",
+   "serviceAccountName": "prometheus-prometheus-node-exporter",
+   "terminationGracePeriodSeconds": 30,
+   "tolerations": [
+    {
+     "effect": "NoSchedule",
+     "key": "nvidia.com/gpu",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/disk-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/memory-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/pid-pressure",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/unschedulable",
+     "operator": "Exists"
+    },
+    {
+     "effect": "NoSchedule",
+     "key": "node.kubernetes.io/network-unavailable",
+     "operator": "Exists"
+    }
+   ]
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:08Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:10Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:10Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.3",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "172.18.0.3",
+   "podIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "qosClass": "BestEffort",
+   "resources": {},
+   "startTime": "2026-12-20T15:39:07Z"
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "kubectl.kubernetes.io/default-container": "prometheus-server"
+   },
+   "creationTimestamp": "2026-12-20T15:39:05Z",
+   "generateName": "prometheus-server-86474695c4-",
+   "generation": 1,
+   "labels": {
+    "app.kubernetes.io/component": "server",
+    "app.kubernetes.io/instance": "prometheus",
+    "app.kubernetes.io/name": "prometheus",
+    "app.kubernetes.io/part-of": "prometheus",
+    "app.kubernetes.io/version": "v3.17.0",
+    "pod-template-hash": "86474695c4"
+   },
+   "name": "prometheus-server-86474695c4-dxvtl",
+   "namespace": "monitoring",
+   "ownerReferences": [
+    {
+     "apiVersion": "apps/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "ReplicaSet",
+     "name": "prometheus-server-86474695c4",
+     "uid": "ad3583a1-a181-4083-b310-a6db43f94546"
+    }
+   ],
+   "resourceVersion": "803",
+   "uid": "82d9bad0-ec6a-416d-bd42-b2187d37e54d"
+  },
+  "spec": {
+   "containers": [
+    {
+     "args": [
+      "--watched-dir=/etc/config",
+      "--listen-address=0.0.0.0:8080",
+      "--reload-url=http://127.0.0.1:9090/-/reload"
+     ],
+     "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/healthz",
+       "port": "metrics",
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 2,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 1
+     },
+     "name": "prometheus-server-configmap-reload",
+     "ports": [
+      {
+       "containerPort": 8080,
+       "name": "metrics",
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/healthz",
+       "port": "metrics",
+       "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 1
+     },
+     "resources": {},
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/config",
+       "name": "config-volume",
+       "readOnly": true
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-fzvxk",
+       "readOnly": true
+      }
+     ]
+    },
+    {
+     "args": [
+      "--storage.tsdb.retention.time=2d",
+      "--config.file=/etc/config/prometheus.yml",
+      "--storage.tsdb.path=/data",
+      "--web.console.libraries=/etc/prometheus/console_libraries",
+      "--web.console.templates=/etc/prometheus/consoles",
+      "--web.enable-lifecycle"
+     ],
+     "image": "quay.io/prometheus/prometheus:v3.17.0",
+     "imagePullPolicy": "IfNotPresent",
+     "livenessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/-/healthy",
+       "port": 9090,
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 30,
+      "periodSeconds": 15,
+      "successThreshold": 1,
+      "timeoutSeconds": 10
+     },
+     "name": "prometheus-server",
+     "ports": [
+      {
+       "containerPort": 9090,
+       "protocol": "TCP"
+      }
+     ],
+     "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+       "path": "/-/ready",
+       "port": 9090,
+       "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 30,
+      "periodSeconds": 5,
+      "successThreshold": 1,
+      "timeoutSeconds": 4
+     },
+     "resources": {
+      "limits": {
+       "memory": "1536Mi"
+      },
+      "requests": {
+       "cpu": "200m",
+       "memory": "512Mi"
+      }
+     },
+     "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+       "drop": [
+        "ALL"
+       ]
+      },
+      "readOnlyRootFilesystem": true
+     },
+     "terminationMessagePath": "/dev/termination-log",
+     "terminationMessagePolicy": "File",
+     "volumeMounts": [
+      {
+       "mountPath": "/etc/config",
+       "name": "config-volume"
+      },
+      {
+       "mountPath": "/data",
+       "name": "storage-volume"
+      },
+      {
+       "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+       "name": "kube-api-access-fzvxk",
+       "readOnly": true
+      }
+     ]
+    }
+   ],
+   "dnsPolicy": "ClusterFirst",
+   "enableServiceLinks": true,
+   "nodeName": "atlas-worker",
+   "preemptionPolicy": "PreemptLowerPriority",
+   "priority": 0,
+   "restartPolicy": "Always",
+   "schedulerName": "default-scheduler",
+   "securityContext": {
+    "fsGroup": 65534,
+    "runAsGroup": 65534,
+    "runAsNonRoot": true,
+    "runAsUser": 65534,
+    "seccompProfile": {
+     "type": "RuntimeDefault"
+    }
+   },
+   "serviceAccount": "prometheus-server",
+   "serviceAccountName": "prometheus-server",
+   "terminationGracePeriodSeconds": 300,
+   "tolerations": [
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/not-ready",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    },
+    {
+     "effect": "NoExecute",
+     "key": "node.kubernetes.io/unreachable",
+     "operator": "Exists",
+     "tolerationSeconds": 300
+    }
+   ]
+  },
+  "status": {
+   "allocatedResources": {
+    "cpu": "200m",
+    "memory": "512Mi"
+   },
+   "conditions": [
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:08Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodReadyToStartContainers"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Initialized"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:45Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "Ready"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:45Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "ContainersReady"
+    },
+    {
+     "lastProbeTime": null,
+     "lastTransitionTime": "2026-12-20T15:39:07Z",
+     "observedGeneration": 1,
+     "status": "True",
+     "type": "PodScheduled"
+    }
+   ],
+   "hostIP": "172.18.0.3",
+   "hostIPs": [
+    {
+     "ip": "172.18.0.3"
+    }
+   ],
+   "observedGeneration": 1,
+   "phase": "Running",
+   "podIP": "10.244.2.3",
+   "podIPs": [
+    {
+     "ip": "10.244.2.3"
+    }
+   ],
+   "qosClass": "Burstable",
+   "resources": {
+    "limits": {
+     "memory": "1536Mi"
+    },
+    "requests": {
+     "cpu": "181m",
+     "memory": "512Mi"
+    }
+   },
+   "startTime": "2026-12-20T15:39:07Z"
+  }
+ }
+]

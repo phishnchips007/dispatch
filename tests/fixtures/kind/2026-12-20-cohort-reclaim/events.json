@@ -1,0 +1,1449 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-6h4r9",
+    "namespace": "batch",
+    "resourceVersion": "1452",
+    "uid": "9044f621-70b1-4dc0-bb82-d48f6213e281"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Job suspended",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6h4r9.18f300a22202ad0d",
+    "namespace": "batch",
+    "resourceVersion": "1454",
+    "uid": "5b52d000-0e02-4eb4-83ec-c462cc680cb1"
+   },
+   "reason": "Suspended",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "CreatedWorkload",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.609446Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-6h4r9",
+    "namespace": "batch",
+    "resourceVersion": "1452",
+    "uid": "9044f621-70b1-4dc0-bb82-d48f6213e281"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Created Workload: batch/job-gpu-smoke-6h4r9-c50be",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6h4r9.18f300a222334fe6",
+    "namespace": "batch",
+    "resourceVersion": "1456",
+    "uid": "769f25b4-e4bd-49f7-8de0-82fb7b114157"
+   },
+   "reason": "CreatedWorkload",
+   "reportingComponent": "batch/job-kueue-controller",
+   "reportingInstance": "batch/job-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "gpu-smoke-6mhxk-ghg86",
+    "namespace": "batch",
+    "resourceVersion": "1427",
+    "uid": "49331cc6-3264-4d7c-b14f-4e5666032341"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Successfully assigned batch/gpu-smoke-6mhxk-ghg86 to atlas-worker2",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6mhxk-ghg86.18f300a21f2f200c",
+    "namespace": "batch",
+    "resourceVersion": "1432",
+    "uid": "e58d3f76-944a-4b25-b626-484b54cd1015"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-6mhxk-ghg86",
+    "namespace": "batch",
+    "resourceVersion": "1430",
+    "uid": "49331cc6-3264-4d7c-b14f-4e5666032341"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Pulling image \"busybox:1.37\"",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6mhxk-ghg86.18f300a2376cfeaf",
+    "namespace": "batch",
+    "resourceVersion": "1462",
+    "uid": "0ac987a1-74ec-4362-bcf2-20fa2e37d3bf"
+   },
+   "reason": "Pulling",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:53Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-6mhxk-ghg86",
+    "namespace": "batch",
+    "resourceVersion": "1430",
+    "uid": "49331cc6-3264-4d7c-b14f-4e5666032341"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:53Z",
+   "message": "Successfully pulled image \"busybox:1.37\" in 949ms (949ms including waiting). Image size: 1911167 bytes.",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:53Z",
+    "name": "gpu-smoke-6mhxk-ghg86.18f300a270037243",
+    "namespace": "batch",
+    "resourceVersion": "1471",
+    "uid": "87d20928-7fa6-4c1f-89b2-3a699822bc5b"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:53Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-6mhxk-ghg86",
+    "namespace": "batch",
+    "resourceVersion": "1430",
+    "uid": "49331cc6-3264-4d7c-b14f-4e5666032341"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:53Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:53Z",
+    "name": "gpu-smoke-6mhxk-ghg86.18f300a2706c3958",
+    "namespace": "batch",
+    "resourceVersion": "1472",
+    "uid": "51fd545d-5fba-4cfd-98e6-b60b1f958098"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:53Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-6mhxk-ghg86",
+    "namespace": "batch",
+    "resourceVersion": "1430",
+    "uid": "49331cc6-3264-4d7c-b14f-4e5666032341"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:53Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:53Z",
+    "name": "gpu-smoke-6mhxk-ghg86.18f300a27301e55d",
+    "namespace": "batch",
+    "resourceVersion": "1473",
+    "uid": "17b35feb-213f-4b89-ad09-25fb90714f61"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-6mhxk",
+    "namespace": "batch",
+    "resourceVersion": "1416",
+    "uid": "6b705c66-a0d6-43dc-88ea-a000d1302220"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Job suspended",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6mhxk.18f300a21d95bf6e",
+    "namespace": "batch",
+    "resourceVersion": "1418",
+    "uid": "d903a413-e803-4ffd-b63e-c8595b916dd8"
+   },
+   "reason": "Suspended",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "CreatedWorkload",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.539609Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-6mhxk",
+    "namespace": "batch",
+    "resourceVersion": "1416",
+    "uid": "6b705c66-a0d6-43dc-88ea-a000d1302220"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Created Workload: batch/job-gpu-smoke-6mhxk-a10d0",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6mhxk.18f300a21e09b359",
+    "namespace": "batch",
+    "resourceVersion": "1420",
+    "uid": "916119bd-34fc-4646-a2a1-71498741e9bc"
+   },
+   "reason": "CreatedWorkload",
+   "reportingComponent": "batch/job-kueue-controller",
+   "reportingInstance": "batch/job-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Started",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.549466Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-6mhxk",
+    "namespace": "batch",
+    "resourceVersion": "1425",
+    "uid": "6b705c66-a0d6-43dc-88ea-a000d1302220"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by clusterQueue batch",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6mhxk.18f300a21ea00d95",
+    "namespace": "batch",
+    "resourceVersion": "1426",
+    "uid": "dffa5ff3-8f25-4704-94f0-e62442b016d8"
+   },
+   "reason": "Started",
+   "reportingComponent": "batch/job-kueue-controller",
+   "reportingInstance": "batch/job-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-6mhxk",
+    "namespace": "batch",
+    "resourceVersion": "1425",
+    "uid": "6b705c66-a0d6-43dc-88ea-a000d1302220"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Created pod: gpu-smoke-6mhxk-ghg86",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6mhxk.18f300a21efb69ee",
+    "namespace": "batch",
+    "resourceVersion": "1428",
+    "uid": "e1034fcd-979a-4d89-9f48-0405c7d256d3"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-6mhxk",
+    "namespace": "batch",
+    "resourceVersion": "1425",
+    "uid": "6b705c66-a0d6-43dc-88ea-a000d1302220"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Job resumed",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-6mhxk.18f300a21efba52d",
+    "namespace": "batch",
+    "resourceVersion": "1431",
+    "uid": "02ad60bd-0f14-4f0e-a7ef-f804d1f4d52d"
+   },
+   "reason": "Resumed",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "gpu-smoke-nzlr4-986sq",
+    "namespace": "batch",
+    "resourceVersion": "1445",
+    "uid": "9b9e00bb-f69c-4942-82b3-1819d72fff3b"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Successfully assigned batch/gpu-smoke-nzlr4-986sq to atlas-worker2",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-nzlr4-986sq.18f300a220fa7802",
+    "namespace": "batch",
+    "resourceVersion": "1450",
+    "uid": "404f86fa-a5b0-4105-b224-860913436144"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-nzlr4-986sq",
+    "namespace": "batch",
+    "resourceVersion": "1447",
+    "uid": "9b9e00bb-f69c-4942-82b3-1819d72fff3b"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Pulling image \"busybox:1.37\"",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-nzlr4-986sq.18f300a2379c57f1",
+    "namespace": "batch",
+    "resourceVersion": "1464",
+    "uid": "fbb2d0b3-e236-4c23-b99b-5615ecd5d56b"
+   },
+   "reason": "Pulling",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-nzlr4-986sq",
+    "namespace": "batch",
+    "resourceVersion": "1447",
+    "uid": "9b9e00bb-f69c-4942-82b3-1819d72fff3b"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:54Z",
+   "message": "Successfully pulled image \"busybox:1.37\" in 289ms (1.236s including waiting). Image size: 1911167 bytes.",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:54Z",
+    "name": "gpu-smoke-nzlr4-986sq.18f300a2814bee65",
+    "namespace": "batch",
+    "resourceVersion": "1475",
+    "uid": "1bbd5e60-ef5e-43f8-b873-9c61dbfafb7d"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-nzlr4-986sq",
+    "namespace": "batch",
+    "resourceVersion": "1447",
+    "uid": "9b9e00bb-f69c-4942-82b3-1819d72fff3b"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:54Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:54Z",
+    "name": "gpu-smoke-nzlr4-986sq.18f300a281e42601",
+    "namespace": "batch",
+    "resourceVersion": "1476",
+    "uid": "50fc9f1f-0c33-42be-b96a-10fa1e46c50d"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-nzlr4-986sq",
+    "namespace": "batch",
+    "resourceVersion": "1447",
+    "uid": "9b9e00bb-f69c-4942-82b3-1819d72fff3b"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:54Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:54Z",
+    "name": "gpu-smoke-nzlr4-986sq.18f300a284862523",
+    "namespace": "batch",
+    "resourceVersion": "1477",
+    "uid": "7ec1bba6-c602-431b-b5a0-64b55ed3c867"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:21Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{nvidia-smi}",
+    "kind": "Pod",
+    "name": "gpu-smoke-nzlr4-986sq",
+    "namespace": "batch",
+    "resourceVersion": "1447",
+    "uid": "9b9e00bb-f69c-4942-82b3-1819d72fff3b"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:21Z",
+   "message": "Stopping container nvidia-smi",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "gpu-smoke-nzlr4-986sq.18f300a8e7d73d78",
+    "namespace": "batch",
+    "resourceVersion": "1569",
+    "uid": "d3f0c075-c00f-4a1c-b319-b8e5478cbf4c"
+   },
+   "reason": "Killing",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 3,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-nzlr4",
+    "namespace": "batch",
+    "resourceVersion": "1434",
+    "uid": "30b4106c-cbe4-42e8-91ae-8498326189f4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:22Z",
+   "message": "Job suspended",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-nzlr4.18f300a21fcd5d7d",
+    "namespace": "batch",
+    "resourceVersion": "1574",
+    "uid": "23622125-2912-4012-ae9c-243c2c0c79c7"
+   },
+   "reason": "Suspended",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "CreatedWorkload",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.572847Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-nzlr4",
+    "namespace": "batch",
+    "resourceVersion": "1434",
+    "uid": "30b4106c-cbe4-42e8-91ae-8498326189f4"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Created Workload: batch/job-gpu-smoke-nzlr4-26081",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-nzlr4.18f300a22004d6fc",
+    "namespace": "batch",
+    "resourceVersion": "1438",
+    "uid": "5b96db58-69ac-43f5-888a-1c8b02a2adac"
+   },
+   "reason": "CreatedWorkload",
+   "reportingComponent": "batch/job-kueue-controller",
+   "reportingInstance": "batch/job-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Started",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.584073Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-nzlr4",
+    "namespace": "batch",
+    "resourceVersion": "1443",
+    "uid": "30b4106c-cbe4-42e8-91ae-8498326189f4"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by clusterQueue batch",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-nzlr4.18f300a220b01dd4",
+    "namespace": "batch",
+    "resourceVersion": "1444",
+    "uid": "0d928985-5449-4a18-9950-057d23270c16"
+   },
+   "reason": "Started",
+   "reportingComponent": "batch/job-kueue-controller",
+   "reportingInstance": "batch/job-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-nzlr4",
+    "namespace": "batch",
+    "resourceVersion": "1443",
+    "uid": "30b4106c-cbe4-42e8-91ae-8498326189f4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Created pod: gpu-smoke-nzlr4-986sq",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-nzlr4.18f300a220d78100",
+    "namespace": "batch",
+    "resourceVersion": "1446",
+    "uid": "1018d421-36bc-4254-8dea-9b173b514682"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:42:52Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-nzlr4",
+    "namespace": "batch",
+    "resourceVersion": "1443",
+    "uid": "30b4106c-cbe4-42e8-91ae-8498326189f4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:42:52Z",
+   "message": "Job resumed",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "gpu-smoke-nzlr4.18f300a220d7db55",
+    "namespace": "batch",
+    "resourceVersion": "1449",
+    "uid": "192ab893-f809-4391-89a0-bb6b8df701b2"
+   },
+   "reason": "Resumed",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:21Z",
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-nzlr4",
+    "namespace": "batch",
+    "resourceVersion": "1560",
+    "uid": "30b4106c-cbe4-42e8-91ae-8498326189f4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:21Z",
+   "message": "Deleted pod: gpu-smoke-nzlr4-986sq",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "gpu-smoke-nzlr4.18f300a8e7d43a79",
+    "namespace": "batch",
+    "resourceVersion": "1568",
+    "uid": "3309df82-ff05-4ed1-a7a9-3ab417f2323b"
+   },
+   "reason": "SuccessfulDelete",
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "job-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Stopped",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:22.713447Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "name": "gpu-smoke-nzlr4",
+    "namespace": "batch",
+    "resourceVersion": "1577",
+    "uid": "30b4106c-cbe4-42e8-91ae-8498326189f4"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Preempted to accommodate a workload (UID: 4388e750-b461-496f-97a8-f6e080a192bd, JobUID: 6fd61494-3540-4938-9dc7-30dab0c5e100) due to reclamation within the cohort; preemptor path: /atlas/serving; preemptee path: /atlas/batch",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:22Z",
+    "name": "gpu-smoke-nzlr4.18f300a92489e2a5",
+    "namespace": "batch",
+    "resourceVersion": "1578",
+    "uid": "1225d776-80f3-4d83-af36-2ab7c5dc93ac"
+   },
+   "reason": "Stopped",
+   "reportingComponent": "batch/job-kueue-controller",
+   "reportingInstance": "batch/job-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "WaitingForQuota",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.615534Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-6h4r9-c50be",
+    "namespace": "batch",
+    "resourceVersion": "1455",
+    "uid": "0981b2d4-7a79-4328-854b-282b281512f5"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor l4, 1 more needed",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "job-gpu-smoke-6h4r9-c50be.18f300a222902f20",
+    "namespace": "batch",
+    "resourceVersion": "1459",
+    "uid": "592856e2-35dc-4b15-ab67-23787cb57261"
+   },
+   "reason": "WaitingForQuota",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "WaitingForQuota",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:23.721215Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-6h4r9-c50be",
+    "namespace": "batch",
+    "resourceVersion": "1458",
+    "uid": "0981b2d4-7a79-4328-854b-282b281512f5"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor l4, 1 more needed",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:23Z",
+    "name": "job-gpu-smoke-6h4r9-c50be.18f300a9609b34b8",
+    "namespace": "batch",
+    "resourceVersion": "1596",
+    "uid": "df869cfd-52b1-4b2c-980a-31a83aba01d7"
+   },
+   "reason": "WaitingForQuota",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.546858Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-6mhxk-a10d0",
+    "namespace": "batch",
+    "resourceVersion": "1422",
+    "uid": "c47fb2de-386a-4c8f-90d1-22a0e1718c07"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue batch, wait time since queued was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "job-gpu-smoke-6mhxk-a10d0.18f300a21e7844b0",
+    "namespace": "batch",
+    "resourceVersion": "1423",
+    "uid": "1c1f88e5-e574-4f60-b7ec-bdf9eb1a9b48"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.546871Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-6mhxk-a10d0",
+    "namespace": "batch",
+    "resourceVersion": "1422",
+    "uid": "c47fb2de-386a-4c8f-90d1-22a0e1718c07"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue batch, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "job-gpu-smoke-6mhxk-a10d0.18f300a21e78740d",
+    "namespace": "batch",
+    "resourceVersion": "1424",
+    "uid": "6c5f366c-c6af-41a5-9d13-e420161b3a2f"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.576212Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-nzlr4-26081",
+    "namespace": "batch",
+    "resourceVersion": "1439",
+    "uid": "30f724f9-2129-4af3-80f5-44bdecdf9f56"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue batch, wait time since queued was 1s; Flavors considered: main: l4(Fit;borrow=1)",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "job-gpu-smoke-nzlr4-26081.18f300a220382c19",
+    "namespace": "batch",
+    "resourceVersion": "1441",
+    "uid": "cf8d65f5-5e4f-4244-a890-5101a101dd40"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:42:52.576223Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-nzlr4-26081",
+    "namespace": "batch",
+    "resourceVersion": "1439",
+    "uid": "30f724f9-2129-4af3-80f5-44bdecdf9f56"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue batch, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:42:52Z",
+    "name": "job-gpu-smoke-nzlr4-26081.18f300a220385135",
+    "namespace": "batch",
+    "resourceVersion": "1440",
+    "uid": "b2447669-343e-423c-8ac8-f32a3cccfcd8"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "EvictedDueToPreempted",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:21.684206Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-nzlr4-26081",
+    "namespace": "batch",
+    "resourceVersion": "1556",
+    "uid": "30f724f9-2129-4af3-80f5-44bdecdf9f56"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Preempted to accommodate a workload (UID: 4388e750-b461-496f-97a8-f6e080a192bd, JobUID: 6fd61494-3540-4938-9dc7-30dab0c5e100) due to reclamation within the cohort; preemptor path: /atlas/serving; preemptee path: /atlas/batch",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "job-gpu-smoke-nzlr4-26081.18f300a8e730ea34",
+    "namespace": "batch",
+    "resourceVersion": "1557",
+    "uid": "5c68656e-909f-4865-b622-2a028462b9bd"
+   },
+   "reason": "EvictedDueToPreempted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Preempted",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:21.684226Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-gpu-smoke-nzlr4-26081",
+    "namespace": "batch",
+    "resourceVersion": "1485",
+    "uid": "30f724f9-2129-4af3-80f5-44bdecdf9f56"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Preempted to accommodate a workload (UID: 4388e750-b461-496f-97a8-f6e080a192bd, JobUID: 6fd61494-3540-4938-9dc7-30dab0c5e100) due to reclamation within the cohort; preemptor path: /atlas/serving; preemptee path: /atlas/batch; preemptor effective priority: 1000 (base: 1000, boost: 0); preemptee effective priority: 100 (base: 100, boost: 0)",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "job-gpu-smoke-nzlr4-26081.18f300a8e731394e",
+    "namespace": "batch",
+    "resourceVersion": "1559",
+    "uid": "7aa02334-d9d2-4a11-9898-d8589067f676"
+   },
+   "reason": "Preempted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "CreatedWorkload",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:21.674688Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "fake-serving-5c48b68f48-8cq7j",
+    "namespace": "serving",
+    "resourceVersion": "1547",
+    "uid": "286e9a67-d308-4bcd-956b-999ab34b3ad1"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Created Workload: serving/pod-fake-serving-5c48b68f48-8cq7j-33d74",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "fake-serving-5c48b68f48-8cq7j.18f300a8e69fc6ee",
+    "namespace": "serving",
+    "resourceVersion": "1554",
+    "uid": "594837f6-6857-44da-9316-ff2602e511ae"
+   },
+   "reason": "CreatedWorkload",
+   "reportingComponent": "pod-kueue-controller",
+   "reportingInstance": "pod-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Started",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:22.736402Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "fake-serving-5c48b68f48-8cq7j",
+    "namespace": "serving",
+    "resourceVersion": "1585",
+    "uid": "286e9a67-d308-4bcd-956b-999ab34b3ad1"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by clusterQueue serving",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:22Z",
+    "name": "fake-serving-5c48b68f48-8cq7j.18f300a925e82526",
+    "namespace": "serving",
+    "resourceVersion": "1586",
+    "uid": "c536d249-def9-4196-87f0-a1dba8d2af65"
+   },
+   "reason": "Started",
+   "reportingComponent": "pod-kueue-controller",
+   "reportingInstance": "pod-kueue-controller-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:22Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "fake-serving-5c48b68f48-8cq7j",
+    "namespace": "serving",
+    "resourceVersion": "1585",
+    "uid": "286e9a67-d308-4bcd-956b-999ab34b3ad1"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:22Z",
+   "message": "0/3 nodes are available: 1 Insufficient nvidia.com/gpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:22Z",
+    "name": "fake-serving-5c48b68f48-8cq7j.18f300a925f3b9fe",
+    "namespace": "serving",
+    "resourceVersion": "1588",
+    "uid": "0e44325b-deab-464d-aaab-5c067a0c160c"
+   },
+   "reason": "FailedScheduling",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "type": "Warning"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:51Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "fake-serving-5c48b68f48-8cq7j",
+    "namespace": "serving",
+    "resourceVersion": "1587",
+    "uid": "286e9a67-d308-4bcd-956b-999ab34b3ad1"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:51Z",
+   "message": "Successfully assigned serving/fake-serving-5c48b68f48-8cq7j to atlas-worker2",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:51Z",
+    "name": "fake-serving-5c48b68f48-8cq7j.18f300afe99124ca",
+    "namespace": "serving",
+    "resourceVersion": "1659",
+    "uid": "cdbaa313-033f-4177-be11-60245f1e6578"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{c}",
+    "kind": "Pod",
+    "name": "fake-serving-5c48b68f48-8cq7j",
+    "namespace": "serving",
+    "resourceVersion": "1658",
+    "uid": "286e9a67-d308-4bcd-956b-999ab34b3ad1"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:52Z",
+   "message": "Container image \"busybox:1.37\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:52Z",
+    "name": "fake-serving-5c48b68f48-8cq7j.18f300affffdb6e4",
+    "namespace": "serving",
+    "resourceVersion": "1662",
+    "uid": "d6ad4a67-b013-429b-9774-49e9dee1c116"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{c}",
+    "kind": "Pod",
+    "name": "fake-serving-5c48b68f48-8cq7j",
+    "namespace": "serving",
+    "resourceVersion": "1658",
+    "uid": "286e9a67-d308-4bcd-956b-999ab34b3ad1"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:52Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:52Z",
+    "name": "fake-serving-5c48b68f48-8cq7j.18f300b00078dd19",
+    "namespace": "serving",
+    "resourceVersion": "1664",
+    "uid": "5a9f43a0-1030-46b0-9e11-36adfbf3b43c"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{c}",
+    "kind": "Pod",
+    "name": "fake-serving-5c48b68f48-8cq7j",
+    "namespace": "serving",
+    "resourceVersion": "1658",
+    "uid": "286e9a67-d308-4bcd-956b-999ab34b3ad1"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:52Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:52Z",
+    "name": "fake-serving-5c48b68f48-8cq7j.18f300b001cbe376",
+    "namespace": "serving",
+    "resourceVersion": "1665",
+    "uid": "8974e70c-d47a-4c3d-a22f-0b2059602781"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "atlas-worker2",
+   "source": {
+    "component": "kubelet",
+    "host": "atlas-worker2"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:21Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "fake-serving-5c48b68f48",
+    "namespace": "serving",
+    "resourceVersion": "1543",
+    "uid": "a681ad5f-5ab6-421b-a59f-ede0705a2e9a"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:21Z",
+   "message": "Created pod: fake-serving-5c48b68f48-8cq7j",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "fake-serving-5c48b68f48.18f300a8d9807d64",
+    "namespace": "serving",
+    "resourceVersion": "1550",
+    "uid": "b1daf8c5-292c-4d39-b5f3-4414e9907150"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-20T15:43:21Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "fake-serving",
+    "namespace": "serving",
+    "resourceVersion": "1542",
+    "uid": "6fd61494-3540-4938-9dc7-30dab0c5e100"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-20T15:43:21Z",
+   "message": "Scaled up replica set fake-serving-5c48b68f48 from 0 to 1",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "fake-serving.18f300a8d92e50ef",
+    "namespace": "serving",
+    "resourceVersion": "1545",
+    "uid": "b492e881-eafc-40d4-9c48-557e8754b96e"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "PreemptedWorkload",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:21.684231Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74",
+    "namespace": "serving",
+    "resourceVersion": "1553",
+    "uid": "4388e750-b461-496f-97a8-f6e080a192bd"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Preempted workload batch/job-gpu-smoke-nzlr4-26081 (UID: 30f724f9-2129-4af3-80f5-44bdecdf9f56) in ClusterQueue batch; preemptor effective priority: 1000 (base: 1000, boost: 0); preemptee effective priority: 100 (base: 100, boost: 0)",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74.18f300a8e7315717",
+    "namespace": "serving",
+    "resourceVersion": "1558",
+    "uid": "308c3d2d-619a-4b6f-9274-3ae3df85fe4a"
+   },
+   "reason": "PreemptedWorkload",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "WaitingForPreemptedWorkloads",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:21.690685Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74",
+    "namespace": "serving",
+    "resourceVersion": "1555",
+    "uid": "4388e750-b461-496f-97a8-f6e080a192bd"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor l4, 1 more needed. Pending the preemption of 1 workload(s)",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74.18f300a8e793c361",
+    "namespace": "serving",
+    "resourceVersion": "1565",
+    "uid": "3c8355d1-fae3-462e-9f0f-1ef7b7156a64"
+   },
+   "reason": "WaitingForPreemptedWorkloads",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "WaitingForPreemptedWorkloads",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:21.690974Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74",
+    "namespace": "serving",
+    "resourceVersion": "1561",
+    "uid": "4388e750-b461-496f-97a8-f6e080a192bd"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor l4, 1 more needed. Pending the preemption of 1 workload(s)",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:21Z",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74.18f300a8e7982c73",
+    "namespace": "serving",
+    "resourceVersion": "1567",
+    "uid": "b6337457-6e3e-46a1-bbc4-41ff6da3b601"
+   },
+   "reason": "WaitingForPreemptedWorkloads",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "series": {
+    "count": 2,
+    "lastObservedTime": "2026-12-20T15:43:21.693032Z"
+   },
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:22.733711Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74",
+    "namespace": "serving",
+    "resourceVersion": "1582",
+    "uid": "4388e750-b461-496f-97a8-f6e080a192bd"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue serving, wait time since queued was 2s",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:22Z",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74.18f300a925bf12a9",
+    "namespace": "serving",
+    "resourceVersion": "1584",
+    "uid": "acb1d51b-b6bd-4db5-a10a-3b6e4678946e"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-20T15:43:22.733722Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74",
+    "namespace": "serving",
+    "resourceVersion": "1582",
+    "uid": "4388e750-b461-496f-97a8-f6e080a192bd"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue serving, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-12-20T15:43:22Z",
+    "name": "pod-fake-serving-5c48b68f48-8cq7j-33d74.18f300a925bf3cfb",
+    "namespace": "serving",
+    "resourceVersion": "1583",
+    "uid": "3ac84ee6-fcf4-4f3c-99fd-c987f846f830"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-7c9484447d-99wtb",
+   "source": {},
+   "type": "Normal"
+  }
+ ]
+}

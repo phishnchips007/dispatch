@@ -1,0 +1,31 @@
+# NVIDIA GPU Operator on the EKS AL2023 NVIDIA AMI (ADR-0003).
+# The AMI already ships the driver (580 branch) and the container toolkit, so the operator must not
+# install them. It supplies the device plugin, GPU Feature Discovery labels and DCGM Exporter.
+driver:
+  enabled: false
+toolkit:
+  enabled: false
+
+devicePlugin:
+  enabled: true
+gfd:
+  enabled: true
+
+# L4 GPUs have no MIG; nothing else here needs these.
+migManager:
+  enabled: false
+nodeStatusExporter:
+  enabled: false
+
+dcgmExporter:
+  enabled: true
+  # Prometheus is scraped with a plain scrape job (values/prometheus.yaml), not the Prometheus
+  # Operator, so there is no ServiceMonitor CRD to create.
+  serviceMonitor:
+    enabled: false
+  # Attach a bounded set of pod labels to GPU metrics so Atlas can attribute usage to workloads
+  # without blowing up label cardinality.
+  enablePodLabels: true
+  podLabelAllowlistRegex:
+    - "^app\\.kubernetes\\.io/name$"
+    - "^kueue\\.x-k8s\\.io/queue-name$"

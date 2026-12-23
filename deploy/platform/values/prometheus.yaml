@@ -1,0 +1,50 @@
+# Single Prometheus for the ephemeral cluster (ADR-0006). History disappears at teardown unless the
+# Atlas recorder captured it, so persistent storage is deliberately off (no EBS CSI driver needed).
+alertmanager:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+
+prometheus-node-exporter:
+  enabled: true
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
+
+kube-state-metrics:
+  enabled: true
+
+server:
+  global:
+    scrape_interval: 15s
+    evaluation_interval: 15s
+  retention: 2d
+  persistentVolume:
+    enabled: false
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+
+# The chart's default jobs scrape pods annotated prometheus.io/scrape=true (vLLM uses this).
+# DCGM Exporter gets an explicit job (stable job name, node label). Recorded live 2026-12-20: the
+# operator also annotates the exporter's Service, so kubernetes-service-endpoints scrapes it a second
+# time. Queries pin job="dcgm-exporter".
+extraScrapeConfigs: |
+  - job_name: dcgm-exporter
+    kubernetes_sd_configs:
+      - role: endpoints
+        namespaces:
+          names: [gpu-operator]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_service_name]
+        regex: nvidia-dcgm-exporter
+        action: keep
+      - source_labels: [__meta_kubernetes_endpoint_port_name]
+        regex: gpu-metrics
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_node_name]
+        target_label: node

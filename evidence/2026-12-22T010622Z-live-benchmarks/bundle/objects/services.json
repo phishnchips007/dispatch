@@ -1,0 +1,82 @@
+[
+ {
+  "metadata": {
+   "annotations": {},
+   "creationTimestamp": "2026-12-22T01:27:11Z",
+   "labels": {
+    "app.kubernetes.io/name": "bench-bf16"
+   },
+   "name": "bench-bf16",
+   "namespace": "serving",
+   "resourceVersion": "3975",
+   "uid": "cb527a5d-6930-48a8-a4a9-06e89d57d833"
+  },
+  "spec": {
+   "clusterIP": "172.20.98.26",
+   "clusterIPs": [
+    "172.20.98.26"
+   ],
+   "internalTrafficPolicy": "Cluster",
+   "ipFamilies": [
+    "IPv4"
+   ],
+   "ipFamilyPolicy": "SingleStack",
+   "ports": [
+    {
+     "name": "http",
+     "port": 8000,
+     "protocol": "TCP",
+     "targetPort": "http"
+    }
+   ],
+   "selector": {
+    "app.kubernetes.io/name": "bench-bf16"
+   },
+   "sessionAffinity": "None",
+   "type": "ClusterIP"
+  },
+  "status": {
+   "loadBalancer": {}
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {},
+   "creationTimestamp": "2026-12-22T01:27:12Z",
+   "labels": {
+    "app.kubernetes.io/name": "bench-fp8"
+   },
+   "name": "bench-fp8",
+   "namespace": "serving",
+   "resourceVersion": "3995",
+   "uid": "bf4229e1-a3cd-4b6b-b23c-ab6ec21a9a37"
+  },
+  "spec": {
+   "clusterIP": "172.20.128.7",
+   "clusterIPs": [
+    "172.20.128.7"
+   ],
+   "internalTrafficPolicy": "Cluster",
+   "ipFamilies": [
+    "IPv4"
+   ],
+   "ipFamilyPolicy": "SingleStack",
+   "ports": [
+    {
+     "name": "http",
+     "port": 8000,
+     "protocol": "TCP",
+     "targetPort": "http"
+    }
+   ],
+   "selector": {
+    "app.kubernetes.io/name": "bench-fp8"
+   },
+   "sessionAffinity": "None",
+   "type": "ClusterIP"
+  },
+  "status": {
+   "loadBalancer": {}
+  }
+ }
+]

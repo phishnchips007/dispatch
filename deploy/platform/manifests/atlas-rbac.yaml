@@ -1,0 +1,147 @@
+# Atlas's two Kubernetes identities (ARCHITECTURE.md §5, ADR-0001, ADR-0008).
+#
+#   atlas-reader    the API: read-only across the objects Atlas explains. No secrets, no exec,
+#                   no port-forward, no writes of any kind.
+#   atlas-executor  the executor: everything the reader has, plus exactly the patches in the action
+#                   catalogue: scale serving Deployments, set the two ClusterQueues' quota, change the
+#                   priority label on batch Jobs. Nothing can be created or deleted.
+#
+# RBAC cannot limit which fields a patch touches, so every grant is chosen so that no patch can
+# change what code runs: `deployments/scale` only changes replicas (never `deployments`, which would
+# allow swapping the image), and a Job's pod template containers are immutable after creation.
+#
+# scripts/rbac-check.sh asserts this matrix against the live API server.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: atlas-system
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: atlas-reader
+  namespace: atlas-system
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: atlas-executor
+  namespace: atlas-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: atlas-reader
+rules:
+  - apiGroups: [""]
+    resources: [nodes, pods, events, namespaces, services, endpoints, resourcequotas]
+    verbs: [get, list, watch]
+  - apiGroups: [events.k8s.io]
+    resources: [events]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, daemonsets, statefulsets]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [jobs]
+    verbs: [get, list, watch]
+  - apiGroups: [kueue.x-k8s.io]
+    resources: [clusterqueues, localqueues, workloads, resourceflavors, workloadpriorityclasses, cohorts]
+    verbs: [get, list, watch]
+  - apiGroups: [scheduling.k8s.io]
+    resources: [priorityclasses]
+    verbs: [get, list, watch]
+  - apiGroups: [nvidia.com]
+    resources: [clusterpolicies]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: atlas-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: atlas-reader
+subjects:
+  - kind: ServiceAccount
+    name: atlas-reader
+    namespace: atlas-system
+  # The executor re-reads state to check preconditions and verify outcomes.
+  - kind: ServiceAccount
+    name: atlas-executor
+    namespace: atlas-system
+---
+# set_queue_gpu_quota: only the two named ClusterQueues.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: atlas-executor-queues
+rules:
+  - apiGroups: [kueue.x-k8s.io]
+    resources: [clusterqueues]
+    resourceNames: [serving, batch]
+    verbs: [patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: atlas-executor-queues
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: atlas-executor-queues
+subjects:
+  - kind: ServiceAccount
+    name: atlas-executor
+    namespace: atlas-system
+---
+# scale_serving: the scale subresource only.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: atlas-executor
+  namespace: serving
+rules:
+  - apiGroups: [apps]
+    resources: [deployments/scale]
+    verbs: [patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: atlas-executor
+  namespace: serving
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: atlas-executor
+subjects:
+  - kind: ServiceAccount
+    name: atlas-executor
+    namespace: atlas-system
+---
+# set_workload_priority on batch Jobs.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: atlas-executor
+  namespace: batch
+rules:
+  - apiGroups: [batch]
+    resources: [jobs]
+    verbs: [patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: atlas-executor
+  namespace: batch
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: atlas-executor
+subjects:
+  - kind: ServiceAccount
+    name: atlas-executor
+    namespace: atlas-system

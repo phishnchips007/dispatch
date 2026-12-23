@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"10.42.26.103:9400","job":"dcgm-exporter","node":"ip-10-42-22-125.ec2.internal"},"value":[1797798176.079,"1"]},{"metric":{"__name__":"up","instance":"10.42.4.94:9400","job":"dcgm-exporter","node":"ip-10-42-15-43.ec2.internal"},"value":[1797798176.079,"1"]}]}}

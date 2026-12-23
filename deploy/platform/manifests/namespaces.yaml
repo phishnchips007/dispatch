@@ -1,0 +1,15 @@
+# Namespaces for the two teams sharing the GPU fleet. Kueue manages jobs and pods in these
+# namespaces only when they carry a kueue.x-k8s.io/queue-name label.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: serving
+  labels:
+    atlas.dev/team: serving
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: batch
+  labels:
+    atlas.dev/team: batch

@@ -1,0 +1,26 @@
+# Rule thresholds (ADR-0009). Every recommendation records the values it used.
+# window_minutes: how long the condition must hold before a rule fires, and how long it must be gone before the
+# recommendation clears (R4 counts evictions instead, so there it is only the clearing time).
+
+[R1] # a GPU is held but idle
+window_minutes = 10
+utilization_below = 0.05
+
+[R2-out] # a model server cannot keep up
+window_minutes = 5
+ttft_p95_target_s = 1.0 # set to suit the service
+
+[R2-in] # more replicas than the load needs
+window_minutes = 15
+capacity_used_below = 0.30
+ttft_p95_target_s = 1.0 # measured capacity counts only while the benchmark met this
+
+[R3] # a model server is short of GPU memory
+window_minutes = 5
+kv_cache_above = 0.95
+restarts_at_least = 2
+
+[R4] # a borrowed GPU keeps being taken back
+window_minutes = 10
+evictions_at_least = 2
+last_eviction_within_minutes = 60

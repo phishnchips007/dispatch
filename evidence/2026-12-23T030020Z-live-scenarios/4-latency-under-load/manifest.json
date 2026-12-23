@@ -1,0 +1,10 @@
+{
+ "captured_at": "2026-12-23T03:59:37.848109+00:00",
+ "cluster": "atlas",
+ "hardware": "EKS, 2 x g6.xlarge (1 NVIDIA L4 each)",
+ "scenario": "latency-under-load",
+ "schema_version": 1,
+ "versions": {
+  "atlas": "0.1.0"
+ }
+}

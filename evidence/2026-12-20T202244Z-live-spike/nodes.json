@@ -1,0 +1,41 @@
+[
+  {
+    "name": "ip-10-42-15-43.ec2.internal",
+    "pool": "gpu",
+    "instance_type": "g6.xlarge",
+    "fake_gpu": false,
+    "gpu_product": "NVIDIA-L4",
+    "gpu_allocatable": 1,
+    "ready": true,
+    "kubelet": "v1.36.7-eks-609cc31",
+    "os_image": "Amazon Linux 2023.12.20261215",
+    "kernel": "6.18.65-133.195.amzn2023.x86_64",
+    "container_runtime": "containerd://2.3.7+unknown"
+  },
+  {
+    "name": "ip-10-42-22-125.ec2.internal",
+    "pool": "gpu",
+    "instance_type": "g6.xlarge",
+    "fake_gpu": false,
+    "gpu_product": "NVIDIA-L4",
+    "gpu_allocatable": 1,
+    "ready": true,
+    "kubelet": "v1.36.7-eks-609cc31",
+    "os_image": "Amazon Linux 2023.12.20261215",
+    "kernel": "6.18.65-133.195.amzn2023.x86_64",
+    "container_runtime": "containerd://2.3.7+unknown"
+  },
+  {
+    "name": "ip-10-42-5-199.ec2.internal",
+    "pool": "system",
+    "instance_type": "t3.large",
+    "fake_gpu": false,
+    "gpu_product": null,
+    "gpu_allocatable": 0,
+    "ready": true,
+    "kubelet": "v1.36.7-eks-609cc31",
+    "os_image": "Amazon Linux 2023.12.20261215",
+    "kernel": "6.18.65-133.195.amzn2023.x86_64",
+    "container_runtime": "containerd://2.3.7+unknown"
+  }
+]

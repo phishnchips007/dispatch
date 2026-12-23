@@ -1,0 +1,142 @@
+[
+ {
+  "apiVersion": "kueue.x-k8s.io/v1beta2",
+  "kind": "LocalQueue",
+  "metadata": {
+   "annotations": {},
+   "creationTimestamp": "2026-12-23T03:24:22Z",
+   "generation": 1,
+   "name": "batch",
+   "namespace": "batch",
+   "resourceVersion": "4585",
+   "uid": "a8955dac-b9e6-45ad-9530-606f0913bff8"
+  },
+  "spec": {
+   "clusterQueue": "batch",
+   "stopPolicy": "None"
+  },
+  "status": {
+   "admittedWorkloads": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:24:22Z",
+     "message": "Can submit new workloads to localQueue",
+     "observedGeneration": 1,
+     "reason": "Ready",
+     "status": "True",
+     "type": "Active"
+    }
+   ],
+   "flavorsReservation": [
+    {
+     "name": "l4",
+     "resources": [
+      {
+       "name": "cpu",
+       "total": "10m"
+      },
+      {
+       "name": "memory",
+       "total": "16Mi"
+      },
+      {
+       "name": "nvidia.com/gpu",
+       "total": "1"
+      }
+     ]
+    }
+   ],
+   "flavorsUsage": [
+    {
+     "name": "l4",
+     "resources": [
+      {
+       "name": "cpu",
+       "total": "10m"
+      },
+      {
+       "name": "memory",
+       "total": "16Mi"
+      },
+      {
+       "name": "nvidia.com/gpu",
+       "total": "1"
+      }
+     ]
+    }
+   ],
+   "pendingWorkloads": 0,
+   "reservingWorkloads": 1
+  }
+ },
+ {
+  "apiVersion": "kueue.x-k8s.io/v1beta2",
+  "kind": "LocalQueue",
+  "metadata": {
+   "annotations": {},
+   "creationTimestamp": "2026-12-23T03:24:22Z",
+   "generation": 1,
+   "name": "serving",
+   "namespace": "serving",
+   "resourceVersion": "4526",
+   "uid": "1eac958f-3d5c-4132-9038-c564f2e5a7b9"
+  },
+  "spec": {
+   "clusterQueue": "serving",
+   "stopPolicy": "None"
+  },
+  "status": {
+   "admittedWorkloads": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-23T03:24:22Z",
+     "message": "Can submit new workloads to localQueue",
+     "observedGeneration": 1,
+     "reason": "Ready",
+     "status": "True",
+     "type": "Active"
+    }
+   ],
+   "flavorsReservation": [
+    {
+     "name": "l4",
+     "resources": [
+      {
+       "name": "cpu",
+       "total": "2"
+      },
+      {
+       "name": "memory",
+       "total": "8Gi"
+      },
+      {
+       "name": "nvidia.com/gpu",
+       "total": "1"
+      }
+     ]
+    }
+   ],
+   "flavorsUsage": [
+    {
+     "name": "l4",
+     "resources": [
+      {
+       "name": "cpu",
+       "total": "2"
+      },
+      {
+       "name": "memory",
+       "total": "8Gi"
+      },
+      {
+       "name": "nvidia.com/gpu",
+       "total": "1"
+      }
+     ]
+    }
+   ],
+   "pendingWorkloads": 0,
+   "reservingWorkloads": 1
+  }
+ }
+]

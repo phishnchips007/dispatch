@@ -1,0 +1,58 @@
+[
+  {
+    "name": "batch",
+    "cohort": "atlas",
+    "admitted": 0,
+    "pending": 0,
+    "usage": [
+      {
+        "name": "l4",
+        "resources": [
+          {
+            "borrowed": "0",
+            "name": "cpu",
+            "total": "0"
+          },
+          {
+            "borrowed": "0",
+            "name": "memory",
+            "total": "0"
+          },
+          {
+            "borrowed": "0",
+            "name": "nvidia.com/gpu",
+            "total": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "serving",
+    "cohort": "atlas",
+    "admitted": 1,
+    "pending": 0,
+    "usage": [
+      {
+        "name": "l4",
+        "resources": [
+          {
+            "borrowed": "0",
+            "name": "cpu",
+            "total": "2"
+          },
+          {
+            "borrowed": "0",
+            "name": "memory",
+            "total": "8Gi"
+          },
+          {
+            "borrowed": "0",
+            "name": "nvidia.com/gpu",
+            "total": "1"
+          }
+        ]
+      }
+    ]
+  }
+]

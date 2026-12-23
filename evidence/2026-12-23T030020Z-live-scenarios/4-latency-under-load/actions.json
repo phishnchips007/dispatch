@@ -1,0 +1,26 @@
+[
+ {
+  "approved_at": "2026-12-23T03:41:50.029783Z",
+  "approved_by": "scenario-script",
+  "change": {
+   "deployment": "bench-bf16",
+   "kind": "scale_serving",
+   "replicas": 2
+  },
+  "digest": "4a2c84d85e950c0638a1fcff8b1d11a9493bd9ee15c64a603bf4ea0d48180ace",
+  "id": 1,
+  "observed": {
+   "before": {
+    "replicas": 1
+   },
+   "versions": {
+    "deployment/bench-bf16": "198b1329-27bd-46b6-b84e-b624931af3be/2"
+   }
+  },
+  "proposed_at": "2026-12-23T03:41:50.024682Z",
+  "proposed_by": "scenario-script",
+  "recommendation_id": 1,
+  "started_at": "2026-12-23T03:41:51.835810Z",
+  "state": "verified"
+ }
+]

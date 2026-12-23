@@ -1,0 +1,76 @@
+Name:             gpu-smoke-97gwt-vs4ln
+Namespace:        batch
+Priority:         0
+Service Account:  default
+Node:             ip-10-42-15-43.ec2.internal/10.42.15.43
+Start Time:       Sun, 20 Dec 2026 15:22:48 -0500
+Labels:           app.kubernetes.io/name=gpu-smoke
+                  batch.kubernetes.io/controller-uid=9dbda6d0-c9d9-4f47-bc47-eb60b2a1108c
+                  batch.kubernetes.io/job-name=gpu-smoke-97gwt
+                  controller-uid=9dbda6d0-c9d9-4f47-bc47-eb60b2a1108c
+                  job-name=gpu-smoke-97gwt
+                  kueue.x-k8s.io/cluster-queue-name=batch
+                  kueue.x-k8s.io/local-queue-name=batch
+                  kueue.x-k8s.io/podset=main
+                  topology.kubernetes.io/region=us-east-1
+                  topology.kubernetes.io/zone=us-east-1a
+Annotations:      kueue.x-k8s.io/workload: job-gpu-smoke-97gwt-92d2c
+Status:           Succeeded
+IP:               10.42.13.139
+IPs:
+  IP:           10.42.13.139
+Controlled By:  Job/gpu-smoke-97gwt
+Containers:
+  nvidia-smi:
+    Container ID:  containerd://5d5f1853165610c2e3ea74e71695a85df06253d4a0977f0a4e5416a4d3f3f410
+    Image:         nvidia/cuda:13.0.2-base-ubuntu24.04
+    Image ID:      docker.io/nvidia/cuda@sha256:2ab6381d970b211fb93853796dc6707eb8a72575a375c422b17cf4d8b2641701
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      nvidia-smi
+      --query-gpu=name,driver_version,memory.total,uuid
+      --format=csv,noheader
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Sun, 20 Dec 2026 15:22:49 -0500
+      Finished:     Sun, 20 Dec 2026 15:22:49 -0500
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      memory:          128Mi
+      nvidia.com/gpu:  1
+    Requests:
+      cpu:             100m
+      memory:          128Mi
+      nvidia.com/gpu:  1
+    Environment:       <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-zjkqg (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-zjkqg:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              node.kubernetes.io/instance-type=g6.xlarge
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+                             nvidia.com/gpu:NoSchedule op=Exists
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  7s    default-scheduler  Successfully assigned batch/gpu-smoke-97gwt-vs4ln to ip-10-42-15-43.ec2.internal
+  Normal  Pulled     7s    kubelet            spec.containers{nvidia-smi}: Container image "nvidia/cuda:13.0.2-base-ubuntu24.04" already present on machine and can be accessed by the pod
+  Normal  Created    7s    kubelet            spec.containers{nvidia-smi}: Container created
+  Normal  Started    6s    kubelet            spec.containers{nvidia-smi}: Container started

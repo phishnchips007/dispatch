@@ -1,0 +1,11 @@
+{
+ "captured_at": "2026-12-21T03:24:11.108192+00:00",
+ "cluster": "kind-atlas",
+ "hardware": "kind, FAKE GPUs (2 advertised on one node)",
+ "scenario": "placement-node",
+ "schema_version": 1,
+ "versions": {
+  "atlas": "0.1.0",
+  "kueue": "v0.21.2"
+ }
+}

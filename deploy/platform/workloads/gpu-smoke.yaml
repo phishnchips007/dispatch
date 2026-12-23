@@ -1,0 +1,39 @@
+# GPU smoke test: proves the whole path works — Kueue admits the Job, the scheduler places it on a
+# GPU node (toleration comes from the ResourceFlavor), the device plugin hands it a GPU, and the
+# driver answers. The CUDA 13.0 base image matches the AMI's 580 driver branch natively.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: gpu-smoke-
+  namespace: batch
+  labels:
+    kueue.x-k8s.io/queue-name: batch
+    kueue.x-k8s.io/priority-class: batch-low
+    app.kubernetes.io/name: gpu-smoke
+spec:
+  suspend: true # Kueue un-suspends the Job when it is admitted
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gpu-smoke
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: nvidia-smi
+          image: nvidia/cuda:13.0.2-base-ubuntu24.04
+          command:
+            - nvidia-smi
+            - --query-gpu=name,driver_version,memory.total,uuid
+            - --format=csv,noheader
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              nvidia.com/gpu: 1
+            limits:
+              memory: 128Mi
+              nvidia.com/gpu: 1
+          securityContext:
+            allowPrivilegeEscalation: false

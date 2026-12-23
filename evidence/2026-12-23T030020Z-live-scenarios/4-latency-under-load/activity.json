@@ -1,0 +1,65 @@
+[
+ {
+  "action_id": null,
+  "actor": "rule:R2-out",
+  "at": "2026-12-23T03:59:11.348059Z",
+  "detail": null,
+  "event": "recommendation cleared",
+  "id": 7,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T03:54:06.705318Z",
+  "detail": "2 of 2 available",
+  "event": "verified",
+  "id": 6,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T03:41:52.082941Z",
+  "detail": "{'replicas': 1} -> {'replicas': 2}",
+  "event": "verifying",
+  "id": 5,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T03:41:51.835810Z",
+  "detail": "approved by scenario-script",
+  "event": "executing",
+  "id": 4,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "scenario-script",
+  "at": "2026-12-23T03:41:50.029783Z",
+  "detail": null,
+  "event": "approved",
+  "id": 3,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "scenario-script",
+  "at": "2026-12-23T03:41:50.024682Z",
+  "detail": null,
+  "event": "proposed",
+  "id": 2,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": null,
+  "actor": "rule:R2-out",
+  "at": "2026-12-23T03:41:48.733151Z",
+  "detail": "Requests waited and P95 time to first token stayed above 1 s for 5 min",
+  "event": "recommendation opened",
+  "id": 1,
+  "subject": "deployment/bench-bf16"
+ }
+]

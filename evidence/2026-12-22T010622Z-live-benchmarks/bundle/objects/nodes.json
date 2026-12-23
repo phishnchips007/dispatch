@@ -1,0 +1,996 @@
+[
+ {
+  "metadata": {
+   "annotations": {
+    "alpha.kubernetes.io/provided-node-ip": "10.42.20.25",
+    "nfd.node.kubernetes.io/feature-labels": "cpu-cpuid.ADX,cpu-cpuid.AESNI,cpu-cpuid.AVX,cpu-cpuid.AVX2,cpu-cpuid.CLZERO,cpu-cpuid.CMPXCHG8,cpu-cpuid.EFER_LMSLE_UNS,cpu-cpuid.FMA3,cpu-cpuid.FP256,cpu-cpuid.FXSR,cpu-cpuid.FXSROPT,cpu-cpuid.HYPERVISOR,cpu-cpuid.IBPB,cpu-cpuid.IBPB_BRTYPE,cpu-cpuid.IBRS,cpu-cpuid.IBRS_PREFERRED,cpu-cpuid.IBRS_PROVIDES_SMP,cpu-cpuid.LAHF,cpu-cpuid.MCOMMIT,cpu-cpuid.MOVBE,cpu-cpuid.MOVU,cpu-cpuid.OSXSAVE,cpu-cpuid.PSFD,cpu-cpuid.RDPRU,cpu-cpuid.SBPB,cpu-cpuid.SHA,cpu-cpuid.SPEC_CTRL_SSBD,cpu-cpuid.SSE4A,cpu-cpuid.STIBP,cpu-cpuid.STIBP_ALWAYSON,cpu-cpuid.SYSCALL,cpu-cpuid.SYSEE,cpu-cpuid.TOPEXT,cpu-cpuid.TSA_VERW_CLEAR,cpu-cpuid.VAES,cpu-cpuid.VPCLMULQDQ,cpu-cpuid.WBNOINVD,cpu-cpuid.X86_64_V1,cpu-cpuid.X86_64_V2,cpu-cpuid.X86_64_V3,cpu-cpuid.X87,cpu-cpuid.XGETBV1,cpu-cpuid.XSAVE,cpu-cpuid.XSAVEC,cpu-cpuid.XSAVEOPT,cpu-hardware_multithreading,cpu-model.family,cpu-model.hypervisor,cpu-model.id,cpu-model.vendor_id,kernel-config.NO_HZ,kernel-config.NO_HZ_FULL,kernel-version.full,kernel-version.major,kernel-version.minor,kernel-version.revision,nvidia.com/cuda.driver-version.full,nvidia.com/cuda.driver-version.major,nvidia.com/cuda.driver-version.minor,nvidia.com/cuda.driver-version.revision,nvidia.com/cuda.driver.major,nvidia.com/cuda.driver.minor,nvidia.com/cuda.driver.rev,nvidia.com/cuda.runtime-version.full,nvidia.com/cuda.runtime-version.major,nvidia.com/cuda.runtime-version.minor,nvidia.com/cuda.runtime.major,nvidia.com/cuda.runtime.minor,nvidia.com/gfd.timestamp,nvidia.com/gpu.compute.major,nvidia.com/gpu.compute.minor,nvidia.com/gpu.count,nvidia.com/gpu.family,nvidia.com/gpu.machine,nvidia.com/gpu.memory,nvidia.com/gpu.mode,nvidia.com/gpu.product,nvidia.com/gpu.replicas,nvidia.com/gpu.sharing-strategy,nvidia.com/mig.capable,nvidia.com/mig.strategy,nvidia.com/mps.capable,nvidia.com/vgpu.present,pci-10de.present,pci-1d0f.present,storage-nonrotationaldisk,system-os_release.ID,system-os_release.VERSION_ID,system-os_release.VERSION_ID.major",
+    "node.alpha.kubernetes.io/ttl": "0",
+    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+   },
+   "creationTimestamp": "2026-12-22T01:21:46Z",
+   "labels": {
+    "atlas.dev/pool": "gpu",
+    "beta.kubernetes.io/arch": "amd64",
+    "beta.kubernetes.io/instance-type": "g6.xlarge",
+    "beta.kubernetes.io/os": "linux",
+    "eks.amazonaws.com/capacityType": "ON_DEMAND",
+    "eks.amazonaws.com/nodegroup": "gpu-20261222011756096600000017",
+    "eks.amazonaws.com/nodegroup-image": "ami-06cbd68e90158f1e7",
+    "eks.amazonaws.com/sourceLaunchTemplateId": "lt-03a96d41490bdd0c8",
+    "eks.amazonaws.com/sourceLaunchTemplateVersion": "1",
+    "failure-domain.beta.kubernetes.io/region": "us-east-1",
+    "failure-domain.beta.kubernetes.io/zone": "us-east-1d",
+    "feature.node.kubernetes.io/cpu-cpuid.ADX": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AESNI": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX2": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.CLZERO": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.CMPXCHG8": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.EFER_LMSLE_UNS": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FMA3": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FP256": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FXSR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FXSROPT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.HYPERVISOR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBPB": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBPB_BRTYPE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBRS": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBRS_PREFERRED": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBRS_PROVIDES_SMP": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.LAHF": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MCOMMIT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MOVBE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MOVU": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.OSXSAVE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.PSFD": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.RDPRU": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SBPB": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SHA": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SPEC_CTRL_SSBD": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SSE4A": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.STIBP": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.STIBP_ALWAYSON": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SYSCALL": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SYSEE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.TOPEXT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.TSA_VERW_CLEAR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.VAES": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.VPCLMULQDQ": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.WBNOINVD": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V1": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V2": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V3": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X87": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XGETBV1": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVEC": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVEOPT": "true",
+    "feature.node.kubernetes.io/cpu-hardware_multithreading": "true",
+    "feature.node.kubernetes.io/cpu-model.family": "25",
+    "feature.node.kubernetes.io/cpu-model.hypervisor": "kvm",
+    "feature.node.kubernetes.io/cpu-model.id": "1",
+    "feature.node.kubernetes.io/cpu-model.vendor_id": "AMD",
+    "feature.node.kubernetes.io/kernel-config.NO_HZ": "true",
+    "feature.node.kubernetes.io/kernel-config.NO_HZ_FULL": "true",
+    "feature.node.kubernetes.io/kernel-version.full": "6.18.65-133.195.amzn2023.x86_64",
+    "feature.node.kubernetes.io/kernel-version.major": "6",
+    "feature.node.kubernetes.io/kernel-version.minor": "18",
+    "feature.node.kubernetes.io/kernel-version.revision": "65",
+    "feature.node.kubernetes.io/pci-10de.present": "true",
+    "feature.node.kubernetes.io/pci-1d0f.present": "true",
+    "feature.node.kubernetes.io/storage-nonrotationaldisk": "true",
+    "feature.node.kubernetes.io/system-os_release.ID": "amzn",
+    "feature.node.kubernetes.io/system-os_release.VERSION_ID": "2023",
+    "feature.node.kubernetes.io/system-os_release.VERSION_ID.major": "2023",
+    "k8s.io/cloud-provider-aws": "3b49d01e45b8ac17f35929a0c79d824f",
+    "kubernetes.io/arch": "amd64",
+    "kubernetes.io/hostname": "ip-10-42-20-25.ec2.internal",
+    "kubernetes.io/os": "linux",
+    "node.kubernetes.io/instance-type": "g6.xlarge",
+    "nvidia.com/cuda.driver-version.full": "580.196.11",
+    "nvidia.com/cuda.driver-version.major": "580",
+    "nvidia.com/cuda.driver-version.minor": "196",
+    "nvidia.com/cuda.driver-version.revision": "11",
+    "nvidia.com/cuda.driver.major": "580",
+    "nvidia.com/cuda.driver.minor": "196",
+    "nvidia.com/cuda.driver.rev": "11",
+    "nvidia.com/cuda.runtime-version.full": "13.0",
+    "nvidia.com/cuda.runtime-version.major": "13",
+    "nvidia.com/cuda.runtime-version.minor": "0",
+    "nvidia.com/cuda.runtime.major": "13",
+    "nvidia.com/cuda.runtime.minor": "0",
+    "nvidia.com/gfd.timestamp": "1797902560",
+    "nvidia.com/gpu.compute.major": "8",
+    "nvidia.com/gpu.compute.minor": "9",
+    "nvidia.com/gpu.count": "1",
+    "nvidia.com/gpu.deploy.client": "true",
+    "nvidia.com/gpu.deploy.container-toolkit": "true",
+    "nvidia.com/gpu.deploy.dcgm": "true",
+    "nvidia.com/gpu.deploy.dcgm-exporter": "true",
+    "nvidia.com/gpu.deploy.device-plugin": "true",
+    "nvidia.com/gpu.deploy.driver": "true",
+    "nvidia.com/gpu.deploy.gpu-feature-discovery": "true",
+    "nvidia.com/gpu.deploy.node-status-exporter": "true",
+    "nvidia.com/gpu.deploy.operator-validator": "true",
+    "nvidia.com/gpu.family": "ada-lovelace",
+    "nvidia.com/gpu.machine": "g6.xlarge",
+    "nvidia.com/gpu.memory": "23034",
+    "nvidia.com/gpu.mode": "compute",
+    "nvidia.com/gpu.present": "true",
+    "nvidia.com/gpu.product": "NVIDIA-L4",
+    "nvidia.com/gpu.replicas": "1",
+    "nvidia.com/gpu.sharing-strategy": "none",
+    "nvidia.com/mig.capable": "false",
+    "nvidia.com/mig.strategy": "single",
+    "nvidia.com/mps.capable": "false",
+    "nvidia.com/vgpu.present": "false",
+    "topology.k8s.aws/zone-id": "use1-az4",
+    "topology.kubernetes.io/region": "us-east-1",
+    "topology.kubernetes.io/zone": "us-east-1d"
+   },
+   "name": "ip-10-42-20-25.ec2.internal",
+   "resourceVersion": "54021",
+   "uid": "fb81b660-e380-4ca7-8c94-d228217acb5a"
+  },
+  "spec": {
+   "providerID": "aws:///us-east-1d/i-023ac89d07246d5b4",
+   "taints": [
+    {
+     "effect": "NoSchedule",
+     "key": "nvidia.com/gpu",
+     "value": "true"
+    }
+   ]
+  },
+  "status": {
+   "addresses": [
+    {
+     "address": "10.42.20.25",
+     "type": "InternalIP"
+    },
+    {
+     "address": "54.242.20.131",
+     "type": "ExternalIP"
+    },
+    {
+     "address": "ip-10-42-20-25.ec2.internal",
+     "type": "InternalDNS"
+    },
+    {
+     "address": "ip-10-42-20-25.ec2.internal",
+     "type": "Hostname"
+    },
+    {
+     "address": "ec2-54-242-20-131.compute-1.amazonaws.com",
+     "type": "ExternalDNS"
+    }
+   ],
+   "allocatable": {
+    "cpu": "3920m",
+    "ephemeral-storage": "95491281146",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "14719312Ki",
+    "nvidia.com/gpu": "1",
+    "pods": "58"
+   },
+   "capacity": {
+    "cpu": "4",
+    "ephemeral-storage": "104779756Ki",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "15736144Ki",
+    "nvidia.com/gpu": "1",
+    "pods": "58"
+   },
+   "conditions": [
+    {
+     "lastHeartbeatTime": "2026-12-22T04:41:58Z",
+     "lastTransitionTime": "2026-12-22T01:21:43Z",
+     "message": "kubelet has sufficient memory available",
+     "reason": "KubeletHasSufficientMemory",
+     "status": "False",
+     "type": "MemoryPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:41:58Z",
+     "lastTransitionTime": "2026-12-22T01:21:43Z",
+     "message": "kubelet has no disk pressure",
+     "reason": "KubeletHasNoDiskPressure",
+     "status": "False",
+     "type": "DiskPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:41:58Z",
+     "lastTransitionTime": "2026-12-22T01:21:43Z",
+     "message": "kubelet has sufficient PID available",
+     "reason": "KubeletHasSufficientPID",
+     "status": "False",
+     "type": "PIDPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:41:58Z",
+     "lastTransitionTime": "2026-12-22T01:21:56Z",
+     "message": "kubelet is posting ready status",
+     "reason": "KubeletReady",
+     "status": "True",
+     "type": "Ready"
+    }
+   ],
+   "daemonEndpoints": {
+    "kubeletEndpoint": {
+     "Port": 10250
+    }
+   },
+   "declaredFeatures": [
+    "ExtendWebSocketsToKubelet",
+    "InPlacePodLevelResourcesVerticalScaling",
+    "InPlacePodVerticalScalingInitContainers",
+    "RestartAllContainersOnContainerExits"
+   ],
+   "features": {
+    "supplementalGroupsPolicy": true
+   },
+   "images": [
+    {
+     "names": [
+      "docker.io/vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
+     ],
+     "sizeBytes": 9998305618
+    },
+    {
+     "names": [
+      "nvcr.io/nvidia/gpu-operator@sha256:18883be4960102f24997273572015fb380801d1c791bbe6f8a599cc67e180c29",
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+     ],
+     "sizeBytes": 148777007
+    },
+    {
+     "names": [
+      "registry.k8s.io/nfd/node-feature-discovery@sha256:6fc5c9af9176e1acb5ce57a4a1d0c0d3eb25cd34f5bdd0efefebf0efe45a8379",
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+     ],
+     "sizeBytes": 87537491
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:9ed647d25572befd726503ab26d1f8e408dc427a71b34d841f0a7a98fbba4181",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.23.3-eksbuild.2"
+     ],
+     "sizeBytes": 80183129
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:8953a237c8d42f6e670793b5aa74a61711e2e772f69fe8c1b86873bce189f41f",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.23.3-eksbuild.2"
+     ],
+     "sizeBytes": 63068742
+    },
+    {
+     "names": [
+      "nvcr.io/nvidia/k8s-device-plugin@sha256:7673383d44a84bece724d9ca8feeadf4eee69cd46475fdff614cbbca6732d463",
+      "nvcr.io/nvidia/k8s-device-plugin:v0.20.2"
+     ],
+     "sizeBytes": 55618833
+    },
+    {
+     "names": [
+      "nvcr.io/nvidia/k8s/dcgm-exporter@sha256:2490e1dfb5baaee6765ef2841813af7d978bb459a566c22c326a8fc27c64eea9",
+      "nvcr.io/nvidia/k8s/dcgm-exporter:4.7.0-4.9.0-distroless"
+     ],
+     "sizeBytes": 49115128
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:a58721354cd73c421b41f6769ec2b9e67af5624ff8b5278849905d426fdb485e",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.36.0-eksbuild.71"
+     ],
+     "sizeBytes": 35894669
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent@sha256:be6ba1ae2dcb858ad2a52170ad71e980e3b7b88f3c08bc27f2c97a7055a9fa7c",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent:v1.5.0-eksbuild.2"
+     ],
+     "sizeBytes": 35675841
+    },
+    {
+     "names": [
+      "quay.io/prometheus/node-exporter@sha256:011e2d12c5bff759b90804bda642664775d7b4b127bf5148539bb82d3f590bb7",
+      "quay.io/prometheus/node-exporter:v1.13.1"
+     ],
+     "sizeBytes": 14516559
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-west-2.amazonaws.com/eks/pause:3.10",
+      "localhost/kubernetes/pause:latest"
+     ],
+     "sizeBytes": 318731
+    }
+   ],
+   "nodeInfo": {
+    "architecture": "amd64",
+    "bootID": "c029dc0c-56f9-4721-a9ab-543670933a21",
+    "containerRuntimeVersion": "containerd://2.3.7+unknown",
+    "kernelVersion": "6.18.65-133.195.amzn2023.x86_64",
+    "kubeProxyVersion": "",
+    "kubeletVersion": "v1.36.7-eks-609cc31",
+    "machineID": "ec257d99283887aa5b9205a150d6c4af",
+    "operatingSystem": "linux",
+    "osImage": "Amazon Linux 2023.12.20261215",
+    "systemUUID": "ec257d99-2838-87aa-5b92-05a150d6c4af"
+   },
+   "runtimeHandlers": [
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": ""
+    },
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": "nvidia"
+    },
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": "runc"
+    }
+   ]
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "alpha.kubernetes.io/provided-node-ip": "10.42.30.99",
+    "nfd.node.kubernetes.io/feature-labels": "cpu-cpuid.ADX,cpu-cpuid.AESNI,cpu-cpuid.AMXFP8,cpu-cpuid.AVX,cpu-cpuid.AVX2,cpu-cpuid.AVX512BW,cpu-cpuid.AVX512CD,cpu-cpuid.AVX512DQ,cpu-cpuid.AVX512F,cpu-cpuid.AVX512VL,cpu-cpuid.CMPXCHG8,cpu-cpuid.FMA3,cpu-cpuid.FXSR,cpu-cpuid.FXSROPT,cpu-cpuid.HYPERVISOR,cpu-cpuid.LAHF,cpu-cpuid.MOVBE,cpu-cpuid.MPX,cpu-cpuid.OSXSAVE,cpu-cpuid.SYSCALL,cpu-cpuid.SYSEE,cpu-cpuid.X86_64_V1,cpu-cpuid.X86_64_V2,cpu-cpuid.X86_64_V3,cpu-cpuid.X86_64_V4,cpu-cpuid.X87,cpu-cpuid.XGETBV1,cpu-cpuid.XSAVE,cpu-cpuid.XSAVEC,cpu-cpuid.XSAVEOPT,cpu-cpuid.XSAVES,cpu-hardware_multithreading,cpu-model.family,cpu-model.hypervisor,cpu-model.id,cpu-model.vendor_id,kernel-config.NO_HZ,kernel-config.NO_HZ_FULL,kernel-version.full,kernel-version.major,kernel-version.minor,kernel-version.revision,pci-1d0f.present,storage-nonrotationaldisk,system-os_release.ID,system-os_release.VERSION_ID,system-os_release.VERSION_ID.major",
+    "node.alpha.kubernetes.io/ttl": "0",
+    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+   },
+   "creationTimestamp": "2026-12-22T01:18:58Z",
+   "labels": {
+    "atlas.dev/pool": "system",
+    "beta.kubernetes.io/arch": "amd64",
+    "beta.kubernetes.io/instance-type": "t3.large",
+    "beta.kubernetes.io/os": "linux",
+    "eks.amazonaws.com/capacityType": "ON_DEMAND",
+    "eks.amazonaws.com/nodegroup": "system-20261222011756096600000015",
+    "eks.amazonaws.com/nodegroup-image": "ami-09e654fe77b936e6f",
+    "eks.amazonaws.com/sourceLaunchTemplateId": "lt-078b2c28df3a7f428",
+    "eks.amazonaws.com/sourceLaunchTemplateVersion": "1",
+    "failure-domain.beta.kubernetes.io/region": "us-east-1",
+    "failure-domain.beta.kubernetes.io/zone": "us-east-1d",
+    "feature.node.kubernetes.io/cpu-cpuid.ADX": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AESNI": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AMXFP8": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX2": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX512BW": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX512CD": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX512DQ": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX512F": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX512VL": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.CMPXCHG8": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FMA3": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FXSR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FXSROPT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.HYPERVISOR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.LAHF": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MOVBE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MPX": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.OSXSAVE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SYSCALL": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SYSEE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V1": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V2": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V3": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V4": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X87": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XGETBV1": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVEC": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVEOPT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVES": "true",
+    "feature.node.kubernetes.io/cpu-hardware_multithreading": "true",
+    "feature.node.kubernetes.io/cpu-model.family": "6",
+    "feature.node.kubernetes.io/cpu-model.hypervisor": "kvm",
+    "feature.node.kubernetes.io/cpu-model.id": "85",
+    "feature.node.kubernetes.io/cpu-model.vendor_id": "Intel",
+    "feature.node.kubernetes.io/kernel-config.NO_HZ": "true",
+    "feature.node.kubernetes.io/kernel-config.NO_HZ_FULL": "true",
+    "feature.node.kubernetes.io/kernel-version.full": "6.18.65-133.195.amzn2023.x86_64",
+    "feature.node.kubernetes.io/kernel-version.major": "6",
+    "feature.node.kubernetes.io/kernel-version.minor": "18",
+    "feature.node.kubernetes.io/kernel-version.revision": "65",
+    "feature.node.kubernetes.io/pci-1d0f.present": "true",
+    "feature.node.kubernetes.io/storage-nonrotationaldisk": "true",
+    "feature.node.kubernetes.io/system-os_release.ID": "amzn",
+    "feature.node.kubernetes.io/system-os_release.VERSION_ID": "2023",
+    "feature.node.kubernetes.io/system-os_release.VERSION_ID.major": "2023",
+    "k8s.io/cloud-provider-aws": "3b49d01e45b8ac17f35929a0c79d824f",
+    "kubernetes.io/arch": "amd64",
+    "kubernetes.io/hostname": "ip-10-42-30-99.ec2.internal",
+    "kubernetes.io/os": "linux",
+    "node.kubernetes.io/instance-type": "t3.large",
+    "topology.k8s.aws/zone-id": "use1-az4",
+    "topology.kubernetes.io/region": "us-east-1",
+    "topology.kubernetes.io/zone": "us-east-1d"
+   },
+   "name": "ip-10-42-30-99.ec2.internal",
+   "resourceVersion": "54391",
+   "uid": "63375354-4e95-42cb-b681-853140819887"
+  },
+  "spec": {
+   "providerID": "aws:///us-east-1d/i-0dcf01914801ae4ba"
+  },
+  "status": {
+   "addresses": [
+    {
+     "address": "10.42.30.99",
+     "type": "InternalIP"
+    },
+    {
+     "address": "52.91.243.4",
+     "type": "ExternalIP"
+    },
+    {
+     "address": "ip-10-42-30-99.ec2.internal",
+     "type": "InternalDNS"
+    },
+    {
+     "address": "ip-10-42-30-99.ec2.internal",
+     "type": "Hostname"
+    },
+    {
+     "address": "ec2-52-91-243-4.compute-1.amazonaws.com",
+     "type": "ExternalDNS"
+    }
+   ],
+   "allocatable": {
+    "cpu": "1930m",
+    "ephemeral-storage": "56836575546",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "7249736Ki",
+    "pods": "35"
+   },
+   "capacity": {
+    "cpu": "2",
+    "ephemeral-storage": "62836716Ki",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "8007496Ki",
+    "pods": "35"
+   },
+   "conditions": [
+    {
+     "lastHeartbeatTime": "2026-12-22T04:43:27Z",
+     "lastTransitionTime": "2026-12-22T01:18:56Z",
+     "message": "kubelet has sufficient memory available",
+     "reason": "KubeletHasSufficientMemory",
+     "status": "False",
+     "type": "MemoryPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:43:27Z",
+     "lastTransitionTime": "2026-12-22T01:18:56Z",
+     "message": "kubelet has no disk pressure",
+     "reason": "KubeletHasNoDiskPressure",
+     "status": "False",
+     "type": "DiskPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:43:27Z",
+     "lastTransitionTime": "2026-12-22T01:18:56Z",
+     "message": "kubelet has sufficient PID available",
+     "reason": "KubeletHasSufficientPID",
+     "status": "False",
+     "type": "PIDPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:43:27Z",
+     "lastTransitionTime": "2026-12-22T01:19:11Z",
+     "message": "kubelet is posting ready status",
+     "reason": "KubeletReady",
+     "status": "True",
+     "type": "Ready"
+    }
+   ],
+   "daemonEndpoints": {
+    "kubeletEndpoint": {
+     "Port": 10250
+    }
+   },
+   "declaredFeatures": [
+    "ExtendWebSocketsToKubelet",
+    "InPlacePodLevelResourcesVerticalScaling",
+    "InPlacePodVerticalScalingInitContainers",
+    "RestartAllContainersOnContainerExits"
+   ],
+   "features": {
+    "supplementalGroupsPolicy": true
+   },
+   "images": [
+    {
+     "names": [
+      "docker.io/vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
+     ],
+     "sizeBytes": 9998305618
+    },
+    {
+     "names": [
+      "nvcr.io/nvidia/gpu-operator@sha256:18883be4960102f24997273572015fb380801d1c791bbe6f8a599cc67e180c29",
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+     ],
+     "sizeBytes": 148777007
+    },
+    {
+     "names": [
+      "quay.io/prometheus/prometheus@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438",
+      "quay.io/prometheus/prometheus:v3.17.0"
+     ],
+     "sizeBytes": 119032617
+    },
+    {
+     "names": [
+      "registry.k8s.io/nfd/node-feature-discovery@sha256:6fc5c9af9176e1acb5ce57a4a1d0c0d3eb25cd34f5bdd0efefebf0efe45a8379",
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+     ],
+     "sizeBytes": 87537491
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:9ed647d25572befd726503ab26d1f8e408dc427a71b34d841f0a7a98fbba4181",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.23.3-eksbuild.2"
+     ],
+     "sizeBytes": 80183129
+    },
+    {
+     "names": [
+      "registry.k8s.io/kueue/kueue@sha256:7df5b566a921c7ce1be9cc8813c424ea829f0cd9504d3a01d3e07d9cc7ee0d3d",
+      "registry.k8s.io/kueue/kueue:v0.21.2"
+     ],
+     "sizeBytes": 70625194
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:8953a237c8d42f6e670793b5aa74a61711e2e772f69fe8c1b86873bce189f41f",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.23.3-eksbuild.2"
+     ],
+     "sizeBytes": 63068742
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:a58721354cd73c421b41f6769ec2b9e67af5624ff8b5278849905d426fdb485e",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.36.0-eksbuild.71"
+     ],
+     "sizeBytes": 35894669
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent@sha256:be6ba1ae2dcb858ad2a52170ad71e980e3b7b88f3c08bc27f2c97a7055a9fa7c",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent:v1.5.0-eksbuild.2"
+     ],
+     "sizeBytes": 35675841
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/coredns@sha256:66ee0529e1866dde1facf171ad232c813ea2f5a979ad099ab4a6c2a667a41f4f",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.14.7-eksbuild.42"
+     ],
+     "sizeBytes": 25725713
+    },
+    {
+     "names": [
+      "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:f087de8d12aa88c73469aaec9e72371c299bab95ee662144ba7a31ce848b0b47",
+      "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
+     ],
+     "sizeBytes": 19898464
+    },
+    {
+     "names": [
+      "quay.io/prometheus-operator/prometheus-config-reloader@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d",
+      "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0"
+     ],
+     "sizeBytes": 15234729
+    },
+    {
+     "names": [
+      "quay.io/prometheus/node-exporter@sha256:011e2d12c5bff759b90804bda642664775d7b4b127bf5148539bb82d3f590bb7",
+      "quay.io/prometheus/node-exporter:v1.13.1"
+     ],
+     "sizeBytes": 14516559
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-west-2.amazonaws.com/eks/pause:3.10",
+      "localhost/kubernetes/pause:latest"
+     ],
+     "sizeBytes": 318731
+    }
+   ],
+   "nodeInfo": {
+    "architecture": "amd64",
+    "bootID": "fc6016b9-c882-4563-aa97-fa235399de3b",
+    "containerRuntimeVersion": "containerd://2.3.7+unknown",
+    "kernelVersion": "6.18.65-133.195.amzn2023.x86_64",
+    "kubeProxyVersion": "",
+    "kubeletVersion": "v1.36.7-eks-609cc31",
+    "machineID": "ec220efc44d1428f6765325390daefcc",
+    "operatingSystem": "linux",
+    "osImage": "Amazon Linux 2023.12.20261215",
+    "systemUUID": "ec220efc-44d1-428f-6765-325390daefcc"
+   },
+   "runtimeHandlers": [
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": ""
+    },
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": "runc"
+    }
+   ]
+  }
+ },
+ {
+  "metadata": {
+   "annotations": {
+    "alpha.kubernetes.io/provided-node-ip": "10.42.6.125",
+    "nfd.node.kubernetes.io/feature-labels": "cpu-cpuid.ADX,cpu-cpuid.AESNI,cpu-cpuid.AVX,cpu-cpuid.AVX2,cpu-cpuid.CLZERO,cpu-cpuid.CMPXCHG8,cpu-cpuid.EFER_LMSLE_UNS,cpu-cpuid.FMA3,cpu-cpuid.FP256,cpu-cpuid.FXSR,cpu-cpuid.FXSROPT,cpu-cpuid.HYPERVISOR,cpu-cpuid.IBPB,cpu-cpuid.IBPB_BRTYPE,cpu-cpuid.IBRS,cpu-cpuid.IBRS_PREFERRED,cpu-cpuid.IBRS_PROVIDES_SMP,cpu-cpuid.LAHF,cpu-cpuid.MCOMMIT,cpu-cpuid.MOVBE,cpu-cpuid.MOVU,cpu-cpuid.OSXSAVE,cpu-cpuid.PSFD,cpu-cpuid.RDPRU,cpu-cpuid.SBPB,cpu-cpuid.SHA,cpu-cpuid.SPEC_CTRL_SSBD,cpu-cpuid.SSE4A,cpu-cpuid.STIBP,cpu-cpuid.STIBP_ALWAYSON,cpu-cpuid.SYSCALL,cpu-cpuid.SYSEE,cpu-cpuid.TOPEXT,cpu-cpuid.TSA_VERW_CLEAR,cpu-cpuid.VAES,cpu-cpuid.VPCLMULQDQ,cpu-cpuid.WBNOINVD,cpu-cpuid.X86_64_V1,cpu-cpuid.X86_64_V2,cpu-cpuid.X86_64_V3,cpu-cpuid.X87,cpu-cpuid.XGETBV1,cpu-cpuid.XSAVE,cpu-cpuid.XSAVEC,cpu-cpuid.XSAVEOPT,cpu-hardware_multithreading,cpu-model.family,cpu-model.hypervisor,cpu-model.id,cpu-model.vendor_id,kernel-config.NO_HZ,kernel-config.NO_HZ_FULL,kernel-version.full,kernel-version.major,kernel-version.minor,kernel-version.revision,nvidia.com/cuda.driver-version.full,nvidia.com/cuda.driver-version.major,nvidia.com/cuda.driver-version.minor,nvidia.com/cuda.driver-version.revision,nvidia.com/cuda.driver.major,nvidia.com/cuda.driver.minor,nvidia.com/cuda.driver.rev,nvidia.com/cuda.runtime-version.full,nvidia.com/cuda.runtime-version.major,nvidia.com/cuda.runtime-version.minor,nvidia.com/cuda.runtime.major,nvidia.com/cuda.runtime.minor,nvidia.com/gfd.timestamp,nvidia.com/gpu.compute.major,nvidia.com/gpu.compute.minor,nvidia.com/gpu.count,nvidia.com/gpu.family,nvidia.com/gpu.machine,nvidia.com/gpu.memory,nvidia.com/gpu.mode,nvidia.com/gpu.product,nvidia.com/gpu.replicas,nvidia.com/gpu.sharing-strategy,nvidia.com/mig.capable,nvidia.com/mig.strategy,nvidia.com/mps.capable,nvidia.com/vgpu.present,pci-10de.present,pci-1d0f.present,storage-nonrotationaldisk,system-os_release.ID,system-os_release.VERSION_ID,system-os_release.VERSION_ID.major",
+    "node.alpha.kubernetes.io/ttl": "0",
+    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+   },
+   "creationTimestamp": "2026-12-22T01:21:09Z",
+   "labels": {
+    "atlas.dev/pool": "gpu",
+    "beta.kubernetes.io/arch": "amd64",
+    "beta.kubernetes.io/instance-type": "g6.xlarge",
+    "beta.kubernetes.io/os": "linux",
+    "eks.amazonaws.com/capacityType": "ON_DEMAND",
+    "eks.amazonaws.com/nodegroup": "gpu-20261222011756096600000017",
+    "eks.amazonaws.com/nodegroup-image": "ami-06cbd68e90158f1e7",
+    "eks.amazonaws.com/sourceLaunchTemplateId": "lt-03a96d41490bdd0c8",
+    "eks.amazonaws.com/sourceLaunchTemplateVersion": "1",
+    "failure-domain.beta.kubernetes.io/region": "us-east-1",
+    "failure-domain.beta.kubernetes.io/zone": "us-east-1c",
+    "feature.node.kubernetes.io/cpu-cpuid.ADX": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AESNI": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.AVX2": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.CLZERO": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.CMPXCHG8": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.EFER_LMSLE_UNS": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FMA3": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FP256": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FXSR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.FXSROPT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.HYPERVISOR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBPB": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBPB_BRTYPE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBRS": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBRS_PREFERRED": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.IBRS_PROVIDES_SMP": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.LAHF": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MCOMMIT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MOVBE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.MOVU": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.OSXSAVE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.PSFD": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.RDPRU": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SBPB": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SHA": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SPEC_CTRL_SSBD": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SSE4A": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.STIBP": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.STIBP_ALWAYSON": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SYSCALL": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.SYSEE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.TOPEXT": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.TSA_VERW_CLEAR": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.VAES": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.VPCLMULQDQ": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.WBNOINVD": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V1": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V2": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X86_64_V3": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.X87": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XGETBV1": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVE": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVEC": "true",
+    "feature.node.kubernetes.io/cpu-cpuid.XSAVEOPT": "true",
+    "feature.node.kubernetes.io/cpu-hardware_multithreading": "true",
+    "feature.node.kubernetes.io/cpu-model.family": "25",
+    "feature.node.kubernetes.io/cpu-model.hypervisor": "kvm",
+    "feature.node.kubernetes.io/cpu-model.id": "1",
+    "feature.node.kubernetes.io/cpu-model.vendor_id": "AMD",
+    "feature.node.kubernetes.io/kernel-config.NO_HZ": "true",
+    "feature.node.kubernetes.io/kernel-config.NO_HZ_FULL": "true",
+    "feature.node.kubernetes.io/kernel-version.full": "6.18.65-133.195.amzn2023.x86_64",
+    "feature.node.kubernetes.io/kernel-version.major": "6",
+    "feature.node.kubernetes.io/kernel-version.minor": "18",
+    "feature.node.kubernetes.io/kernel-version.revision": "65",
+    "feature.node.kubernetes.io/pci-10de.present": "true",
+    "feature.node.kubernetes.io/pci-1d0f.present": "true",
+    "feature.node.kubernetes.io/storage-nonrotationaldisk": "true",
+    "feature.node.kubernetes.io/system-os_release.ID": "amzn",
+    "feature.node.kubernetes.io/system-os_release.VERSION_ID": "2023",
+    "feature.node.kubernetes.io/system-os_release.VERSION_ID.major": "2023",
+    "k8s.io/cloud-provider-aws": "3b49d01e45b8ac17f35929a0c79d824f",
+    "kubernetes.io/arch": "amd64",
+    "kubernetes.io/hostname": "ip-10-42-6-125.ec2.internal",
+    "kubernetes.io/os": "linux",
+    "node.kubernetes.io/instance-type": "g6.xlarge",
+    "nvidia.com/cuda.driver-version.full": "580.196.11",
+    "nvidia.com/cuda.driver-version.major": "580",
+    "nvidia.com/cuda.driver-version.minor": "196",
+    "nvidia.com/cuda.driver-version.revision": "11",
+    "nvidia.com/cuda.driver.major": "580",
+    "nvidia.com/cuda.driver.minor": "196",
+    "nvidia.com/cuda.driver.rev": "11",
+    "nvidia.com/cuda.runtime-version.full": "13.0",
+    "nvidia.com/cuda.runtime-version.major": "13",
+    "nvidia.com/cuda.runtime-version.minor": "0",
+    "nvidia.com/cuda.runtime.major": "13",
+    "nvidia.com/cuda.runtime.minor": "0",
+    "nvidia.com/gfd.timestamp": "1797902559",
+    "nvidia.com/gpu.compute.major": "8",
+    "nvidia.com/gpu.compute.minor": "9",
+    "nvidia.com/gpu.count": "1",
+    "nvidia.com/gpu.deploy.client": "true",
+    "nvidia.com/gpu.deploy.container-toolkit": "true",
+    "nvidia.com/gpu.deploy.dcgm": "true",
+    "nvidia.com/gpu.deploy.dcgm-exporter": "true",
+    "nvidia.com/gpu.deploy.device-plugin": "true",
+    "nvidia.com/gpu.deploy.driver": "true",
+    "nvidia.com/gpu.deploy.gpu-feature-discovery": "true",
+    "nvidia.com/gpu.deploy.node-status-exporter": "true",
+    "nvidia.com/gpu.deploy.operator-validator": "true",
+    "nvidia.com/gpu.family": "ada-lovelace",
+    "nvidia.com/gpu.machine": "g6.xlarge",
+    "nvidia.com/gpu.memory": "23034",
+    "nvidia.com/gpu.mode": "compute",
+    "nvidia.com/gpu.present": "true",
+    "nvidia.com/gpu.product": "NVIDIA-L4",
+    "nvidia.com/gpu.replicas": "1",
+    "nvidia.com/gpu.sharing-strategy": "none",
+    "nvidia.com/mig.capable": "false",
+    "nvidia.com/mig.strategy": "single",
+    "nvidia.com/mps.capable": "false",
+    "nvidia.com/vgpu.present": "false",
+    "topology.k8s.aws/zone-id": "use1-az2",
+    "topology.kubernetes.io/region": "us-east-1",
+    "topology.kubernetes.io/zone": "us-east-1c"
+   },
+   "name": "ip-10-42-6-125.ec2.internal",
+   "resourceVersion": "53330",
+   "uid": "7cae2840-f930-4730-911b-0e2cc852148f"
+  },
+  "spec": {
+   "providerID": "aws:///us-east-1c/i-003e1e62b7018f985",
+   "taints": [
+    {
+     "effect": "NoSchedule",
+     "key": "nvidia.com/gpu",
+     "value": "true"
+    }
+   ]
+  },
+  "status": {
+   "addresses": [
+    {
+     "address": "10.42.6.125",
+     "type": "InternalIP"
+    },
+    {
+     "address": "3.87.204.223",
+     "type": "ExternalIP"
+    },
+    {
+     "address": "ip-10-42-6-125.ec2.internal",
+     "type": "InternalDNS"
+    },
+    {
+     "address": "ip-10-42-6-125.ec2.internal",
+     "type": "Hostname"
+    },
+    {
+     "address": "ec2-3-87-204-223.compute-1.amazonaws.com",
+     "type": "ExternalDNS"
+    }
+   ],
+   "allocatable": {
+    "cpu": "3920m",
+    "ephemeral-storage": "95491281146",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "14719312Ki",
+    "nvidia.com/gpu": "1",
+    "pods": "58"
+   },
+   "capacity": {
+    "cpu": "4",
+    "ephemeral-storage": "104779756Ki",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "15736144Ki",
+    "nvidia.com/gpu": "1",
+    "pods": "58"
+   },
+   "conditions": [
+    {
+     "lastHeartbeatTime": "2026-12-22T04:39:17Z",
+     "lastTransitionTime": "2026-12-22T01:21:06Z",
+     "message": "kubelet has sufficient memory available",
+     "reason": "KubeletHasSufficientMemory",
+     "status": "False",
+     "type": "MemoryPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:39:17Z",
+     "lastTransitionTime": "2026-12-22T01:21:06Z",
+     "message": "kubelet has no disk pressure",
+     "reason": "KubeletHasNoDiskPressure",
+     "status": "False",
+     "type": "DiskPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:39:17Z",
+     "lastTransitionTime": "2026-12-22T01:21:06Z",
+     "message": "kubelet has sufficient PID available",
+     "reason": "KubeletHasSufficientPID",
+     "status": "False",
+     "type": "PIDPressure"
+    },
+    {
+     "lastHeartbeatTime": "2026-12-22T04:39:17Z",
+     "lastTransitionTime": "2026-12-22T01:21:20Z",
+     "message": "kubelet is posting ready status",
+     "reason": "KubeletReady",
+     "status": "True",
+     "type": "Ready"
+    }
+   ],
+   "daemonEndpoints": {
+    "kubeletEndpoint": {
+     "Port": 10250
+    }
+   },
+   "declaredFeatures": [
+    "ExtendWebSocketsToKubelet",
+    "InPlacePodLevelResourcesVerticalScaling",
+    "InPlacePodVerticalScalingInitContainers",
+    "RestartAllContainersOnContainerExits"
+   ],
+   "features": {
+    "supplementalGroupsPolicy": true
+   },
+   "images": [
+    {
+     "names": [
+      "docker.io/vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"
+     ],
+     "sizeBytes": 9998305618
+    },
+    {
+     "names": [
+      "nvcr.io/nvidia/gpu-operator@sha256:18883be4960102f24997273572015fb380801d1c791bbe6f8a599cc67e180c29",
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+     ],
+     "sizeBytes": 148777007
+    },
+    {
+     "names": [
+      "registry.k8s.io/nfd/node-feature-discovery@sha256:6fc5c9af9176e1acb5ce57a4a1d0c0d3eb25cd34f5bdd0efefebf0efe45a8379",
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+     ],
+     "sizeBytes": 87537491
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:9ed647d25572befd726503ab26d1f8e408dc427a71b34d841f0a7a98fbba4181",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.23.3-eksbuild.2"
+     ],
+     "sizeBytes": 80183129
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:8953a237c8d42f6e670793b5aa74a61711e2e772f69fe8c1b86873bce189f41f",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.23.3-eksbuild.2"
+     ],
+     "sizeBytes": 63068742
+    },
+    {
+     "names": [
+      "nvcr.io/nvidia/k8s-device-plugin@sha256:7673383d44a84bece724d9ca8feeadf4eee69cd46475fdff614cbbca6732d463",
+      "nvcr.io/nvidia/k8s-device-plugin:v0.20.2"
+     ],
+     "sizeBytes": 55618833
+    },
+    {
+     "names": [
+      "nvcr.io/nvidia/k8s/dcgm-exporter@sha256:2490e1dfb5baaee6765ef2841813af7d978bb459a566c22c326a8fc27c64eea9",
+      "nvcr.io/nvidia/k8s/dcgm-exporter:4.7.0-4.9.0-distroless"
+     ],
+     "sizeBytes": 49115128
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:a58721354cd73c421b41f6769ec2b9e67af5624ff8b5278849905d426fdb485e",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.36.0-eksbuild.71"
+     ],
+     "sizeBytes": 35894669
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent@sha256:be6ba1ae2dcb858ad2a52170ad71e980e3b7b88f3c08bc27f2c97a7055a9fa7c",
+      "<account-id>.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent:v1.5.0-eksbuild.2"
+     ],
+     "sizeBytes": 35675841
+    },
+    {
+     "names": [
+      "quay.io/prometheus/node-exporter@sha256:011e2d12c5bff759b90804bda642664775d7b4b127bf5148539bb82d3f590bb7",
+      "quay.io/prometheus/node-exporter:v1.13.1"
+     ],
+     "sizeBytes": 14516559
+    },
+    {
+     "names": [
+      "<account-id>.dkr.ecr.us-west-2.amazonaws.com/eks/pause:3.10",
+      "localhost/kubernetes/pause:latest"
+     ],
+     "sizeBytes": 318731
+    }
+   ],
+   "nodeInfo": {
+    "architecture": "amd64",
+    "bootID": "c021800f-c952-46e4-b008-a7fab3a09991",
+    "containerRuntimeVersion": "containerd://2.3.7+unknown",
+    "kernelVersion": "6.18.65-133.195.amzn2023.x86_64",
+    "kubeProxyVersion": "",
+    "kubeletVersion": "v1.36.7-eks-609cc31",
+    "machineID": "ec2c6c7192039b2b9a77f1cf44cd6eb0",
+    "operatingSystem": "linux",
+    "osImage": "Amazon Linux 2023.12.20261215",
+    "systemUUID": "ec2c6c71-9203-9b2b-9a77-f1cf44cd6eb0"
+   },
+   "runtimeHandlers": [
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": ""
+    },
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": "nvidia"
+    },
+    {
+     "features": {
+      "recursiveReadOnlyMounts": true,
+      "userNamespaces": true
+     },
+     "name": "runc"
+    }
+   ]
+  }
+ }
+]

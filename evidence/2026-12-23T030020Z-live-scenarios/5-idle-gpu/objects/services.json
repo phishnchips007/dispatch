@@ -1,0 +1,42 @@
+[
+ {
+  "metadata": {
+   "annotations": {},
+   "creationTimestamp": "2026-12-23T03:24:43Z",
+   "labels": {
+    "app.kubernetes.io/name": "bench-bf16"
+   },
+   "name": "bench-bf16",
+   "namespace": "serving",
+   "resourceVersion": "4505",
+   "uid": "dbbdfe74-bb18-493a-b1e5-3dbf888aac5d"
+  },
+  "spec": {
+   "clusterIP": "172.20.149.48",
+   "clusterIPs": [
+    "172.20.149.48"
+   ],
+   "internalTrafficPolicy": "Cluster",
+   "ipFamilies": [
+    "IPv4"
+   ],
+   "ipFamilyPolicy": "SingleStack",
+   "ports": [
+    {
+     "name": "http",
+     "port": 8000,
+     "protocol": "TCP",
+     "targetPort": "http"
+    }
+   ],
+   "selector": {
+    "app.kubernetes.io/name": "bench-bf16"
+   },
+   "sessionAffinity": "None",
+   "type": "ClusterIP"
+  },
+  "status": {
+   "loadBalancer": {}
+  }
+ }
+]

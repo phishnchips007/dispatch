@@ -1,0 +1,9 @@
+[
+  {
+    "name": "vllm-hello-5c67979777-rhtz8",
+    "node": "ip-10-42-22-125.ec2.internal",
+    "image": "docker.io/vllm/vllm-openai:v0.35.0",
+    "image_id": "docker.io/vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+    "restarts": 0
+  }
+]

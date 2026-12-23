@@ -1,0 +1,128 @@
+[
+ {
+  "apiVersion": "kueue.x-k8s.io/v1beta2",
+  "kind": "Workload",
+  "metadata": {
+   "creationTimestamp": "2026-12-21T03:24:11Z",
+   "finalizers": [
+    "kueue.x-k8s.io/resource-in-use"
+   ],
+   "generation": 1,
+   "labels": {
+    "kueue.x-k8s.io/job-uid": "7523681a-2362-4b15-ad42-126af76bcaa4"
+   },
+   "name": "job-placement-flavor-1-797ed",
+   "namespace": "batch",
+   "ownerReferences": [
+    {
+     "apiVersion": "batch/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "Job",
+     "name": "placement-flavor-1",
+     "uid": "7523681a-2362-4b15-ad42-126af76bcaa4"
+    }
+   ],
+   "resourceVersion": "90695",
+   "uid": "d6461d81-b423-4003-9079-71749dcad118"
+  },
+  "spec": {
+   "active": true,
+   "podSets": [
+    {
+     "count": 1,
+     "name": "main",
+     "template": {
+      "metadata": {
+       "labels": {
+        "batch.kubernetes.io/job-name": "placement-flavor-1"
+       }
+      },
+      "spec": {
+       "containers": [
+        {
+         "command": [
+          "sleep",
+          "3600"
+         ],
+         "image": "busybox:1.37",
+         "imagePullPolicy": "IfNotPresent",
+         "name": "sleep",
+         "resources": {
+          "limits": {
+           "memory": "16Mi",
+           "nvidia.com/gpu": "1"
+          },
+          "requests": {
+           "cpu": "10m",
+           "memory": "16Mi",
+           "nvidia.com/gpu": "1"
+          }
+         },
+         "terminationMessagePath": "/dev/termination-log",
+         "terminationMessagePolicy": "File"
+        }
+       ],
+       "dnsPolicy": "ClusterFirst",
+       "nodeSelector": {
+        "node.kubernetes.io/instance-type": "g6.2xlarge"
+       },
+       "restartPolicy": "Never",
+       "schedulerName": "default-scheduler",
+       "securityContext": {},
+       "terminationGracePeriodSeconds": 30
+      }
+     },
+     "topologyRequest": {
+      "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+     }
+    }
+   ],
+   "priority": 100,
+   "priorityClassRef": {
+    "group": "kueue.x-k8s.io",
+    "kind": "WorkloadPriorityClass",
+    "name": "batch-low"
+   },
+   "queueName": "batch"
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-21T03:24:11Z",
+     "message": "Not all pods are ready or succeeded",
+     "observedGeneration": 1,
+     "reason": "WaitForStart",
+     "status": "False",
+     "type": "PodsReady"
+    },
+    {
+     "lastTransitionTime": "2026-12-21T03:24:11Z",
+     "message": "couldn't assign flavors to pod set main: flavor l4 doesn't match node affinity",
+     "observedGeneration": 1,
+     "reason": "NoMatchingFlavor",
+     "status": "False",
+     "type": "QuotaReserved"
+    },
+    {
+     "lastTransitionTime": "2026-12-21T03:24:11Z",
+     "message": "The workload has no reservation",
+     "observedGeneration": 1,
+     "reason": "NoReservation",
+     "status": "False",
+     "type": "Admitted"
+    }
+   ],
+   "resourceRequests": [
+    {
+     "name": "main",
+     "resources": {
+      "cpu": "10m",
+      "memory": "16Mi",
+      "nvidia.com/gpu": "1"
+     }
+    }
+   ]
+  }
+ }
+]

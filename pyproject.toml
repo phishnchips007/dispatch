@@ -1,0 +1,38 @@
+[project]
+name = "atlas"
+version = "0.1.0"
+description = "Control plane for a shared NVIDIA GPU cluster"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.3",
+    "httpx2>=2.18.1",
+    "pyyaml>=6.0.5",
+    "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not recorded and not kind and not live'"
+markers = [
+    "recorded: runs on data recorded from real sessions",
+    "kind: needs a local kind cluster with Kueue",
+    "live: needs an approved AWS session (deploy/.session.env)",
+]

@@ -1,0 +1,11 @@
+{
+ "captured_at": "2026-12-21T03:57:06.033173+00:00",
+ "cluster": "atlas",
+ "hardware": "EKS, 2 x g6.xlarge (1 NVIDIA L4 each)",
+ "scenario": "placement-flavor",
+ "schema_version": 1,
+ "versions": {
+  "atlas": "0.1.0",
+  "kueue": "v0.21.2"
+ }
+}

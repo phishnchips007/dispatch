@@ -1,0 +1,130 @@
+[
+  {
+    "name": "gpu-feature-discovery-8bk7z",
+    "node": "ip-10-42-15-43.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/k8s-device-plugin:v0.20.2"
+    ]
+  },
+  {
+    "name": "gpu-feature-discovery-rjwc7",
+    "node": "ip-10-42-22-125.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/k8s-device-plugin:v0.20.2"
+    ]
+  },
+  {
+    "name": "gpu-operator-5fb46cd57d-8qwkl",
+    "node": "ip-10-42-5-199.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+    ]
+  },
+  {
+    "name": "gpu-operator-node-feature-discovery-gc-76b6659c8d-cch8f",
+    "node": "ip-10-42-5-199.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+    ]
+  },
+  {
+    "name": "gpu-operator-node-feature-discovery-master-ffd8c69c6-rd4cp",
+    "node": "ip-10-42-5-199.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+    ]
+  },
+  {
+    "name": "gpu-operator-node-feature-discovery-worker-9j49t",
+    "node": "ip-10-42-15-43.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+    ]
+  },
+  {
+    "name": "gpu-operator-node-feature-discovery-worker-cfzhh",
+    "node": "ip-10-42-22-125.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+    ]
+  },
+  {
+    "name": "gpu-operator-node-feature-discovery-worker-zqvlv",
+    "node": "ip-10-42-5-199.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+    ]
+  },
+  {
+    "name": "nvidia-cuda-validator-5kr66",
+    "node": "ip-10-42-15-43.ec2.internal",
+    "phase": "Succeeded",
+    "images": [
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+    ]
+  },
+  {
+    "name": "nvidia-cuda-validator-xbzln",
+    "node": "ip-10-42-22-125.ec2.internal",
+    "phase": "Succeeded",
+    "images": [
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+    ]
+  },
+  {
+    "name": "nvidia-dcgm-exporter-mn2f5",
+    "node": "ip-10-42-15-43.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/k8s/dcgm-exporter:4.7.0-4.9.0-distroless"
+    ]
+  },
+  {
+    "name": "nvidia-dcgm-exporter-vwcqc",
+    "node": "ip-10-42-22-125.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/k8s/dcgm-exporter:4.7.0-4.9.0-distroless"
+    ]
+  },
+  {
+    "name": "nvidia-device-plugin-daemonset-67v24",
+    "node": "ip-10-42-15-43.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/k8s-device-plugin:v0.20.2"
+    ]
+  },
+  {
+    "name": "nvidia-device-plugin-daemonset-zb9v7",
+    "node": "ip-10-42-22-125.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/k8s-device-plugin:v0.20.2"
+    ]
+  },
+  {
+    "name": "nvidia-operator-validator-kqwv9",
+    "node": "ip-10-42-22-125.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+    ]
+  },
+  {
+    "name": "nvidia-operator-validator-nr8dq",
+    "node": "ip-10-42-15-43.ec2.internal",
+    "phase": "Running",
+    "images": [
+      "nvcr.io/nvidia/gpu-operator:v26.7.3"
+    ]
+  }
+]

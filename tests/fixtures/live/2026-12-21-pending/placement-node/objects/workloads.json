@@ -1,0 +1,137 @@
+[
+ {
+  "apiVersion": "kueue.x-k8s.io/v1beta2",
+  "kind": "Workload",
+  "metadata": {
+   "creationTimestamp": "2026-12-21T03:56:22Z",
+   "finalizers": [
+    "kueue.x-k8s.io/resource-in-use"
+   ],
+   "generation": 1,
+   "labels": {
+    "kueue.x-k8s.io/job-uid": "dfcb6dd9-aae6-4363-b238-993fdee8befe"
+   },
+   "name": "job-placement-node-1-f01db",
+   "namespace": "batch",
+   "ownerReferences": [
+    {
+     "apiVersion": "batch/v1",
+     "blockOwnerDeletion": true,
+     "controller": true,
+     "kind": "Job",
+     "name": "placement-node-1",
+     "uid": "dfcb6dd9-aae6-4363-b238-993fdee8befe"
+    }
+   ],
+   "resourceVersion": "4596",
+   "uid": "0599df2b-0de3-47d0-8e33-298b67554687"
+  },
+  "spec": {
+   "active": true,
+   "podSets": [
+    {
+     "count": 1,
+     "name": "main",
+     "template": {
+      "metadata": {
+       "labels": {
+        "batch.kubernetes.io/job-name": "placement-node-1"
+       }
+      },
+      "spec": {
+       "containers": [
+        {
+         "command": [
+          "sleep",
+          "3600"
+         ],
+         "image": "busybox:1.37",
+         "imagePullPolicy": "IfNotPresent",
+         "name": "sleep",
+         "resources": {
+          "limits": {
+           "memory": "16Mi",
+           "nvidia.com/gpu": "1"
+          },
+          "requests": {
+           "cpu": "10m",
+           "memory": "16Mi",
+           "nvidia.com/gpu": "1"
+          }
+         },
+         "terminationMessagePath": "/dev/termination-log",
+         "terminationMessagePolicy": "File"
+        }
+       ],
+       "dnsPolicy": "ClusterFirst",
+       "nodeSelector": {
+        "atlas.dev/zone": "nowhere"
+       },
+       "restartPolicy": "Never",
+       "schedulerName": "default-scheduler",
+       "securityContext": {},
+       "terminationGracePeriodSeconds": 30
+      }
+     },
+     "topologyRequest": {
+      "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+     }
+    }
+   ],
+   "priority": 100,
+   "priorityClassRef": {
+    "group": "kueue.x-k8s.io",
+    "kind": "WorkloadPriorityClass",
+    "name": "batch-low"
+   },
+   "queueName": "batch"
+  },
+  "status": {
+   "admission": {
+    "clusterQueue": "batch",
+    "podSetAssignments": [
+     {
+      "count": 1,
+      "flavors": {
+       "cpu": "l4",
+       "memory": "l4",
+       "nvidia.com/gpu": "l4"
+      },
+      "name": "main",
+      "resourceUsage": {
+       "cpu": "10m",
+       "memory": "16Mi",
+       "nvidia.com/gpu": "1"
+      }
+     }
+    ]
+   },
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-21T03:56:22Z",
+     "message": "Not all pods are ready or succeeded",
+     "observedGeneration": 1,
+     "reason": "WaitForStart",
+     "status": "False",
+     "type": "PodsReady"
+    },
+    {
+     "lastTransitionTime": "2026-12-21T03:56:22Z",
+     "message": "Quota reserved in ClusterQueue batch",
+     "observedGeneration": 1,
+     "reason": "QuotaReserved",
+     "status": "True",
+     "type": "QuotaReserved"
+    },
+    {
+     "lastTransitionTime": "2026-12-21T03:56:22Z",
+     "message": "The workload is admitted",
+     "observedGeneration": 1,
+     "reason": "Admitted",
+     "status": "True",
+     "type": "Admitted"
+    }
+   ]
+  }
+ }
+]

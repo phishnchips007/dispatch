@@ -1,0 +1,23 @@
+[
+  {
+    "name": "gpu-operator",
+    "namespace": "gpu-operator",
+    "chart": "gpu-operator-v26.7.3",
+    "app_version": "v26.7.3",
+    "status": "deployed"
+  },
+  {
+    "name": "kueue",
+    "namespace": "kueue-system",
+    "chart": "kueue-0.21.2",
+    "app_version": "v0.21.2",
+    "status": "deployed"
+  },
+  {
+    "name": "prometheus",
+    "namespace": "monitoring",
+    "chart": "prometheus-31.3.1",
+    "app_version": "v3.17.0",
+    "status": "deployed"
+  }
+]

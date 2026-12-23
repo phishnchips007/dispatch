@@ -1,0 +1,71 @@
+[
+ {
+  "checked_at": "2026-12-23T04:21:03.331264Z",
+  "clear_since": null,
+  "cleared_at": null,
+  "finding": {
+   "advice": null,
+   "benefit": "batch owns the GPU instead of borrowing it, so serving can no longer take it back",
+   "change": {
+    "batch": 2,
+    "kind": "set_queue_gpu_quota",
+    "serving": 0
+   },
+   "evidence": [
+    {
+     "source": {
+      "field": "status.conditions[Preempted], status.schedulingStats.evictions",
+      "kubernetes": "Workload/batch/job-train-1-6a55b"
+     },
+     "value": {
+      "evictions": [
+       {
+        "count": 2,
+        "reason": "Preempted",
+        "underlyingCause": ""
+       }
+      ],
+      "last": {
+       "lastTransitionTime": "2026-12-23T04:20:54Z",
+       "message": "Previously: Preempted to accommodate a workload (UID: 16024a1b-f586-4d53-9756-497893e92a42, JobUID: af94251e-18e6-47c3-992f-3168bd0175dd) due to reclamation within the cohort; preemptor path: /atlas/serving; preemptee path: /atlas/batch",
+       "observedGeneration": 1,
+       "reason": "QuotaReserved",
+       "status": "False",
+       "type": "Preempted"
+      }
+     }
+    },
+    {
+     "source": {
+      "field": "nominalQuota, status.flavorsReservation (GPUs)",
+      "kubernetes": "ClusterQueues"
+     },
+     "value": {
+      "batch": {
+       "nominal": 1.0,
+       "reserved": 2.0
+      },
+      "serving": {
+       "nominal": 1.0,
+       "reserved": 0.0
+      }
+     }
+    }
+   ],
+   "problem": "Jobs on a GPU borrowed from serving keep being evicted when serving takes it back: train-1 (2 times)",
+   "risks": [
+    "serving has to wait for that GPU when it needs it again"
+   ],
+   "rule": "R4",
+   "status": "firing",
+   "target": "clusterqueue/batch",
+   "thresholds": {
+    "evictions_at_least": 2.0,
+    "last_eviction_within_minutes": 60.0,
+    "window_minutes": 10.0
+   }
+  },
+  "id": 1,
+  "opened_at": "2026-12-23T04:21:03.331264Z"
+ }
+]

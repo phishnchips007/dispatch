@@ -1,0 +1,28 @@
+[
+ {
+  "approved_at": "2026-12-23T04:21:06.279794Z",
+  "approved_by": "scenario-script",
+  "change": {
+   "batch": 2,
+   "kind": "set_queue_gpu_quota",
+   "serving": 0
+  },
+  "digest": "fc581f9972ef878b41429a23c2332d50ed491fc6cb3893daaf753477a3db96b2",
+  "id": 1,
+  "observed": {
+   "before": {
+    "batch": 1,
+    "serving": 1
+   },
+   "versions": {
+    "clusterqueue/batch": "dd9effcc-ad8e-484f-ad28-4ee195a4cd57/2",
+    "clusterqueue/serving": "6c8fbea0-16a1-4302-b383-c353741afc98/2"
+   }
+  },
+  "proposed_at": "2026-12-23T04:21:06.273921Z",
+  "proposed_by": "scenario-script",
+  "recommendation_id": 1,
+  "started_at": "2026-12-23T04:21:06.466810Z",
+  "state": "verified"
+ }
+]

@@ -1,0 +1,14 @@
+gpu-nodes	PASS	2 Ready GPU node(s), 2 nvidia.com/gpu allocatable
+gpu-product	PASS	NVIDIA-L4 (GPU Feature Discovery label)
+nvidia-device-plugin	PASS	2/2 pods ready
+nvidia-dcgm-exporter	PASS	2/2 pods ready
+cluster-policy	PASS	ClusterPolicy state=ready
+smoke-admitted	PASS	Kueue admitted to ClusterQueue batch, flavor l4
+gpu-smoke	PASS	nvidia-smi: NVIDIA L4, 580.196.11, 23034 MiB, GPU-19053999-8560-5929-d139-7f175cf42bb1
+dcgm-series	PASS	2 DCGM_FI_DEV_GPU_UTIL_RATIO series for 2 GPU(s); 28 metric names
+vllm-ready	PASS	Deployment vllm-hello available
+vllm-health	PASS	GET /health 200
+vllm-models	PASS	serves qwen3-0.6b
+vllm-completion	PASS	16 completion tokens returned
+vllm-series	PASS	108 vllm:* metric names in Prometheus
+scrub	PASS	no account ID, ARN or EKS endpoint in evidence

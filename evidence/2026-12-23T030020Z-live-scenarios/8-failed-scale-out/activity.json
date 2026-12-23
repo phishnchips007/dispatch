@@ -1,0 +1,65 @@
+[
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T04:20:18.768104Z",
+  "detail": "not verified in time: 1 of 2 available; {'replicas': 1} in place",
+  "event": "rolled_back",
+  "id": 7,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": null,
+  "actor": "rule:R1",
+  "at": "2026-12-23T04:10:28.361506Z",
+  "detail": "default/gpu-blocker held 1 GPU for 10 min without using it",
+  "event": "recommendation opened",
+  "id": 6,
+  "subject": "pod/gpu-blocker"
+ },
+ {
+  "action_id": null,
+  "actor": "rule:R1",
+  "at": "2026-12-23T04:09:57.558154Z",
+  "detail": "serving/bench-bf16-6c98458848-mjtp8 held 1 GPU for 10 min without using it",
+  "event": "recommendation opened",
+  "id": 5,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T04:00:14.970106Z",
+  "detail": "{'replicas': 1} -> {'replicas': 2}",
+  "event": "verifying",
+  "id": 4,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T04:00:14.686685Z",
+  "detail": "approved by scenario-script",
+  "event": "executing",
+  "id": 3,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "scenario-script",
+  "at": "2026-12-23T04:00:13.521338Z",
+  "detail": null,
+  "event": "approved",
+  "id": 2,
+  "subject": "deployment/bench-bf16"
+ },
+ {
+  "action_id": 1,
+  "actor": "scenario-script",
+  "at": "2026-12-23T04:00:13.518345Z",
+  "detail": null,
+  "event": "proposed",
+  "id": 1,
+  "subject": "deployment/bench-bf16"
+ }
+]

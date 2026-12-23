@@ -1,0 +1,32 @@
+[
+  {
+    "name": "gpu-feature-discovery",
+    "desired": 2,
+    "ready": 2
+  },
+  {
+    "name": "gpu-operator-node-feature-discovery-worker",
+    "desired": 3,
+    "ready": 3
+  },
+  {
+    "name": "nvidia-dcgm-exporter",
+    "desired": 2,
+    "ready": 2
+  },
+  {
+    "name": "nvidia-device-plugin-daemonset",
+    "desired": 2,
+    "ready": 2
+  },
+  {
+    "name": "nvidia-device-plugin-mps-control-daemon",
+    "desired": 0,
+    "ready": 0
+  },
+  {
+    "name": "nvidia-operator-validator",
+    "desired": 2,
+    "ready": 2
+  }
+]

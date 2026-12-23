@@ -1,0 +1,113 @@
+[
+ {
+  "checked_at": "2026-12-23T03:59:11.348059Z",
+  "clear_since": "2026-12-23T03:54:05.062490Z",
+  "cleared_at": "2026-12-23T03:59:11.348059Z",
+  "finding": {
+   "advice": "No GPU is free or can be reclaimed for another replica: free one, or reduce the load",
+   "benefit": null,
+   "change": null,
+   "evidence": [
+    {
+     "source": {
+      "prometheus": "min_over_time((sum by (namespace, app_kubernetes_io_name) (vllm:num_requests_waiting{job=\"kubernetes-pods\"}))[5m:15s])"
+     },
+     "value": {
+      "metric": {
+       "app_kubernetes_io_name": "bench-bf16",
+       "namespace": "serving"
+      },
+      "value": [
+       1797998014.795,
+       "5"
+      ]
+     }
+    },
+    {
+     "source": {
+      "prometheus": "min_over_time((histogram_quantile(0.95, sum by (namespace, app_kubernetes_io_name, le) (rate(vllm:time_to_first_token_seconds_bucket{job=\"kubernetes-pods\"}[5m]))))[5m:15s])"
+     },
+     "value": {
+      "metric": {
+       "app_kubernetes_io_name": "bench-bf16",
+       "namespace": "serving"
+      },
+      "value": [
+       1797998014.84,
+       "17.80970149253731"
+      ]
+     }
+    },
+    {
+     "source": {
+      "prometheus": "min_over_time((max by (namespace, app_kubernetes_io_name) (vllm:kv_cache_usage_perc{job=\"kubernetes-pods\"}))[5m:15s])"
+     },
+     "value": {
+      "metric": {
+       "app_kubernetes_io_name": "bench-bf16",
+       "namespace": "serving"
+      },
+      "value": [
+       1797998014.914,
+       "0.7559322033898305"
+      ]
+     }
+    },
+    {
+     "source": {
+      "prometheus": "max_over_time((sum by (namespace, app_kubernetes_io_name) (rate(vllm:generation_tokens_total{job=\"kubernetes-pods\"}[5m])))[15m:15s])"
+     },
+     "value": {
+      "metric": {
+       "app_kubernetes_io_name": "bench-bf16",
+       "namespace": "serving"
+      },
+      "value": [
+       1797998014.863,
+       "264.25614035087716"
+      ]
+     }
+    },
+    {
+     "source": {
+      "field": "nominalQuota, status.flavorsReservation (GPUs)",
+      "kubernetes": "ClusterQueues"
+     },
+     "value": {
+      "batch": {
+       "nominal": 1.0,
+       "reserved": 0.0
+      },
+      "serving": {
+       "nominal": 1.0,
+       "reserved": 2.0
+      }
+     }
+    },
+    {
+     "source": {
+      "field": "output_tokens_per_s (mean)",
+      "file": "docs/BENCHMARKS.md"
+     },
+     "value": {
+      "concurrency": 4,
+      "output_tokens_per_s": 57.70317081668816,
+      "precision": "bf16",
+      "ttft_p95_s": 0.7320287842999657
+     }
+    }
+   ],
+   "problem": "Requests waited and P95 time to first token stayed above 1 s for 5 min",
+   "risks": [],
+   "rule": "R2-out",
+   "status": "firing",
+   "target": "deployment/bench-bf16",
+   "thresholds": {
+    "ttft_p95_target_s": 1.0,
+    "window_minutes": 5.0
+   }
+  },
+  "id": 1,
+  "opened_at": "2026-12-23T03:41:48.733151Z"
+ }
+]

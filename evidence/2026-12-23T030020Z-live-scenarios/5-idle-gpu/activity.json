@@ -1,0 +1,11 @@
+[
+ {
+  "action_id": null,
+  "actor": "rule:R1",
+  "at": "2026-12-23T03:35:32.102081Z",
+  "detail": "batch/forgotten-notebook-m4gl2 held 1 GPU for 10 min without using it",
+  "event": "recommendation opened",
+  "id": 1,
+  "subject": "job/forgotten-notebook"
+ }
+]

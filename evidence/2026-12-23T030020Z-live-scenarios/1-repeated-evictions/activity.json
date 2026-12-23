@@ -1,0 +1,56 @@
+[
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T04:21:06.965438Z",
+  "detail": "batch uses 2 of 2 GPUs, 0 workloads pending",
+  "event": "verified",
+  "id": 6,
+  "subject": "clusterqueues"
+ },
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T04:21:06.839920Z",
+  "detail": "{'serving': 1, 'batch': 1} -> {'serving': 0, 'batch': 2}",
+  "event": "verifying",
+  "id": 5,
+  "subject": "clusterqueues"
+ },
+ {
+  "action_id": 1,
+  "actor": "executor",
+  "at": "2026-12-23T04:21:06.466810Z",
+  "detail": "approved by scenario-script",
+  "event": "executing",
+  "id": 4,
+  "subject": "clusterqueues"
+ },
+ {
+  "action_id": 1,
+  "actor": "scenario-script",
+  "at": "2026-12-23T04:21:06.279794Z",
+  "detail": null,
+  "event": "approved",
+  "id": 3,
+  "subject": "clusterqueues"
+ },
+ {
+  "action_id": 1,
+  "actor": "scenario-script",
+  "at": "2026-12-23T04:21:06.273921Z",
+  "detail": null,
+  "event": "proposed",
+  "id": 2,
+  "subject": "clusterqueues"
+ },
+ {
+  "action_id": null,
+  "actor": "rule:R4",
+  "at": "2026-12-23T04:21:03.331264Z",
+  "detail": "Jobs on a GPU borrowed from serving keep being evicted when serving takes it back: train-1 (2 times)",
+  "event": "recommendation opened",
+  "id": 1,
+  "subject": "clusterqueue/batch"
+ }
+]
