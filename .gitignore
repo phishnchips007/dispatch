@@ -18,3 +18,4 @@ deploy/.session.env
 .lavish/
 deploy/terraform/*/.build/
 .atlas/
+_site/

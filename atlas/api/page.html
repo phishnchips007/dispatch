@@ -95,7 +95,7 @@ async function load(base) {
   await Promise.all(PATHS.map(async p => {
     try {
       const r = await fetch(base + p), body = await r.json();
-      D[p] = r.ok ? body : { error: typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail) };
+      D[p] = body.detail === undefined ? body : { error: typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail) };
     } catch (e) { D[p] = { error: `The server does not answer (${e.message}).` }; }
   }));
   return D;

@@ -1,14 +1,15 @@
 # Dispatch in five minutes
 
-A guided walk through problems that Dispatch handled on real GPUs. It runs on a laptop from recordings: no cluster, no
-GPU, no AWS account.
+A guided walk through problems that Dispatch handled on real GPUs, played back from recordings.
+
+**[Open the demo in your browser](https://phishnchips007.github.io/dispatch/)**, no setup needed. To run it on your own computer instead:
 
 ```bash
 uv sync
 uv run uvicorn atlas.api.demo:app --port 8000
 ```
 
-Open http://127.0.0.1:8000 in a wide window. One main button leads from each screen to the next. To start over, click the
+and open http://127.0.0.1:8000. A wide window works best. One main button leads from each screen to the next. To start over, click the
 **Dispatch** name at the top left. Drag the picture to turn it.
 
 ## The walk

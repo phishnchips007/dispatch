@@ -4,15 +4,20 @@ Dispatch helps an engineer run a small, shared set of NVIDIA GPUs. It spots what
 sentence and suggests a fix. Nothing changes until a person approves it. Afterwards Dispatch checks whether the fix
 worked, and undoes it if it did not.
 
-![Dispatch: a surface that rises where requests wait and sinks under the memory in use on each GPU](docs/design/shots/dispatch.png)
+**[▶️ Try the recorded demo in your browser](https://phishnchips007.github.io/dispatch/)**, no setup needed.
+
+[![Dispatch: a surface that rises where requests wait and sinks under the memory in use on each GPU](docs/design/shots/dispatch.png)](https://phishnchips007.github.io/dispatch/)
 
 The surface is the cluster. It rises where requests wait and sinks under the memory in use on each GPU, so a choke point
 is something you see. Heights, depths and figures are measured; positions and motion are illustration.
 
 ## Try it
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), but no cluster, GPU or AWS account. The demo plays
-back sessions recorded on two NVIDIA L4 GPUs on Amazon EKS, and says so on every screen.
+**In your browser, no setup:** [phishnchips007.github.io/dispatch](https://phishnchips007.github.io/dispatch/) plays back sessions recorded on two NVIDIA L4
+GPUs on Amazon EKS, and says so on every screen. [DEMO.md](DEMO.md) is a five-minute guided walk.
+
+**On your own computer:** you need [uv](https://docs.astral.sh/uv/getting-started/installation/), but no cluster, GPU or AWS
+account.
 
 ```bash
 git clone https://github.com/phishnchips007/dispatch.git
@@ -21,7 +26,7 @@ uv sync
 uv run uvicorn atlas.api.demo:app --port 8000
 ```
 
-Open http://127.0.0.1:8000 and choose **See what went wrong**. [DEMO.md](DEMO.md) is a five-minute guided walk.
+While that is running, the demo is at `http://127.0.0.1:8000` on that computer only.
 
 ## What it did on real GPUs
 
